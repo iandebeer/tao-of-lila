@@ -64,12 +64,18 @@ invented round bundles; six line positions remain quiet until cast.
 to implementation commit `7c30f55bb695db6cf6df24682bad08cf0c1b4cde`.
 The origin is gated at
 `https://preview-web-preview-e7b45785.up.railway.app/preview`.
-No origin availability is claimed until deployment health is confirmed.
+Origin health is confirmed: the gate returns 401 for anonymous preview UI/API
+requests, and unprefixed `/game` returns 404. Cloudflare Access application
+`fcf7202e-2a11-4acb-b016-4518ee457314` protects `leela.day/preview` and its
+descendants with policy `f3dd7f3e-d1f5-48f4-839c-12d496f8a734`, containing only
+the four user-approved email addresses. Anonymous preview API requests redirect
+to Access; landing, reading and production game health remain available.
+The Worker route is awaiting Cloudflare’s GitHub connection.
 
  `https://leela.day/preview` currently serves the landing
 site's public fallback. Railway production remains `web` + Postgres in
-`brilliant-flexibility`, with `web` connected to `main`. No production service,
-database, DNS, route or environment variable has been changed.
+`brilliant-flexibility`, with `web` connected to `main`. No production game service, database, DNS or environment variable has been
+changed. The only live host rule added so far is the preview Access application.
 
 1. Create a separate Railway project/environment and a **fresh**, empty Postgres
    service. Set its database name to `leela_preview`; do not clone production.
@@ -101,8 +107,10 @@ provided preview invitation code, and creates/signs into a **preview** game
 account. The game still uses its existing user-ID/password contract.
 
 Cloudflare dashboard access is now available and Zero Trust Free was activated
-by Ian. The exact preview route and four-email policy are being configured.
-Approved deck files and live preview AI configuration remain outstanding. Hardware Safari and physical trackpad testing are pending.
+by Ian. The four-email policy is active; publishing the router awaits GitHub sign-in.
+Approved deck files and the final routed browser acceptance remain outstanding. Ian approved copying
+the local development OpenAI key into the isolated preview service; it is set
+server-side and takes effect with the next preview deployment. Hardware Safari and physical trackpad testing are pending.
 
 ## Verification and click-through
 
@@ -122,7 +130,10 @@ It does **not** validate live AI quality or claim a provider call occurred.
 `LEELA_PREVIEW_TEST_COOKIE` supplies an invitation cookie for gated HTTP tests.
 
 Browser acceptance so far: invitation entry; signup; `?` Persona creation;
-real tile; card text; Persona recovery after refresh. Automated tests cover
+real tile; card text; Persona recovery after refresh; tile 70 casting, View tile,
+refresh and Continue casting without rerolling; all six live lines; a real saved
+AI reading on the reverse. No production data was used. The pending-reading
+reload fix and concurrent provider de-duplication are also covered by tests. Automated tests cover
 59 Wind left / Water right, both touch directions, vertical lock, trackpad
 momentum, sorted bilingual changing lines, six-line resumption and saved
 reading reuse. These automated checks do not substitute for physical iPhone,

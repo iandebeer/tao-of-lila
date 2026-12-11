@@ -386,3 +386,10 @@ records provide stable IDs, sources and trigram navigation; `deck-assets.json`
 provides pre-generated fronts and responsive image sizes. Card flips and detail
 navigation never invoke the model or mutate a journey. The reading action strip
 uses the existing reflection/movement workflow and its revision guard.
+
+`Persistence.Postgres.contemplateEvent` checks event ownership before taking a
+PostgreSQL session advisory lock for that event. Cache lookup and generation run
+under that lock across tabs and service instances. The provider never runs in
+the domain core, and the saved context/response contract is unchanged. The
+durable result-to-interpretation transition consumes the automatic reading
+attempt; unfinished reloads require a status check or explicit retry.

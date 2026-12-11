@@ -4,6 +4,7 @@
   "sources": [
     "Reference snake and ladder endpoints: https://en.quantumgame.love/guide/leela-board-72-squares.html (board relationships only; commentary is original)",
     "Tao of Leela original tile commentary (MIT); data/references/leela-editorial.json",
+    "Bent Nielsen · A Companion to Yi jing Numerology and Cosmology (2003), pp. 9–10, Table 1 — later Five Phase correspondences: https://api.pageplace.de/preview/DT0400.9781136602696_A23836871/preview-9781136602696_A23836871.pdf",
     "Anonymous · 易經 · ancient text · https://www.gutenberg.org/ebooks/25501",
     "James Legge · The Yî King: judgments and line texts · 1882 · https://scarletbeast.com/lab/oracle/codex/iching.json",
     "James Legge · The Yî King: Appendix II, Great Images · 1882 · https://archive.sacred-texts.com/ich/icap2-1.htm",
@@ -28,7 +29,7 @@
         "hue": "#c9c5b4",
         "imageAsset": null,
         "symbol": null,
-        "element": null
+        "element": "Metal · 金"
       },
       "animalImageAsset": null,
       "earlierHeavenDirection": "south",
@@ -50,7 +51,7 @@
         "hue": "#c7c0ae",
         "imageAsset": null,
         "symbol": null,
-        "element": null
+        "element": "Metal · 金"
       },
       "animalImageAsset": null,
       "earlierHeavenDirection": "southeast",
@@ -72,7 +73,7 @@
         "hue": "#c6a397",
         "imageAsset": null,
         "symbol": null,
-        "element": null
+        "element": "Fire · 火"
       },
       "animalImageAsset": null,
       "earlierHeavenDirection": "east",
@@ -94,7 +95,7 @@
         "hue": "#a8b89a",
         "imageAsset": null,
         "symbol": null,
-        "element": null
+        "element": "Wood · 木"
       },
       "animalImageAsset": null,
       "earlierHeavenDirection": "northeast",
@@ -116,7 +117,7 @@
         "hue": "#a8bcb0",
         "imageAsset": null,
         "symbol": null,
-        "element": null
+        "element": "Wood · 木"
       },
       "animalImageAsset": null,
       "earlierHeavenDirection": "southwest",
@@ -138,7 +139,7 @@
         "hue": "#9bacbd",
         "imageAsset": null,
         "symbol": null,
-        "element": null
+        "element": "Water · 水"
       },
       "animalImageAsset": null,
       "earlierHeavenDirection": "west",
@@ -160,7 +161,7 @@
         "hue": "#b1ad9f",
         "imageAsset": null,
         "symbol": null,
-        "element": null
+        "element": "Earth · 土"
       },
       "animalImageAsset": null,
       "earlierHeavenDirection": "northwest",
@@ -182,7 +183,7 @@
         "hue": "#c4b28d",
         "imageAsset": null,
         "symbol": null,
-        "element": null
+        "element": "Earth · 土"
       },
       "animalImageAsset": null,
       "earlierHeavenDirection": "north",

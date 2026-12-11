@@ -535,3 +535,8 @@ status for the unmerged preview branch are documented in
 only `/preview`, gates the UI and API, and checks the isolated database before
 startup writes. Use `deployment/preview/Dockerfile` for that service; this does
 not reconfigure the production deployment.
+
+Saved journey readings serialize concurrent requests for the same event before
+checking the cache, so a retry during generation reuses the recorded response.
+Reloading an unfinished interpretation does not automatically call the model;
+Check saved reading and Retry interpretation remain explicit controls.

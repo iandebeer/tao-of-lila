@@ -1,4 +1,4 @@
-import {appPath} from './paths.js?v=7a793bf98b8ae671';
+import {appPath} from './paths.js?v=5e1cc49720e8f939';
 const terms={
   leela:{name:'Leela',description:'An ancient Indian game of self-knowledge in which movement across the board represents changing states of human experience.'},
   iching:{name:'I Ching',description:'The ancient Chinese Book of Changes, using hexagrams to reflect patterns of change and transformation.'}

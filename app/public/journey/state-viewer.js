@@ -1,6 +1,6 @@
-import {appPath} from './paths.js?v=7a793bf98b8ae671';
-import {cardShell,installCardGestures} from './card-shell.js?v=7a793bf98b8ae671';
-import {esc,paragraphs,createParagraphRenderer} from './text.js?v=7a793bf98b8ae671';
+import {appPath} from './paths.js?v=5e1cc49720e8f939';
+import {cardShell,installCardGestures} from './card-shell.js?v=5e1cc49720e8f939';
+import {esc,paragraphs,createParagraphRenderer} from './text.js?v=5e1cc49720e8f939';
 
 export function safeAsset(path){return typeof path==='string' && /^\/assets\/[a-zA-Z0-9_./-]+$/.test(path) && !path.includes('..')?path:null;}
 export function imageMarkup(path,alt){const safe=safeAsset(path);return safe?`<img class="state-art" src="${esc(appPath(safe))}" alt="${esc(alt)}" loading="lazy">`:'';}
@@ -38,7 +38,7 @@ export function referenceLinks(catalog,id,personaName=''){
 export function lineFigure(binary,count,changing=[]){return `<div class="state-lines" role="img" aria-label="Lines from bottom to top: ${Array.from({length:count},(_,i)=>binary>>i&1?'Yang':'Yin').join(', ')}">${Array.from({length:count},(_,i)=>count-1-i).map(bit=>`<div class="state-line ${binary>>bit&1?'yang':'yin'} ${changing.includes(bit+1)?'is-changing':''}"><span></span><span></span><small>${bit+1}${changing.includes(bit+1)?' •':''}</small></div>`).join('')}</div>`;}
 export function trigramMarkup(t,position){
   if(!t)return '<p>Trigram details are not yet available.</p>';
-  return `<section class="trigram-field" style="--state-hue:${colour(t.trigramVisual)}"><p class="eyebrow">${esc(position)}</p><div class="trigram-mark"><span lang="zh">${esc(t.trigramChinese)}</span>${lineFigure(t.trigramBinary,3)}</div><h3>${esc(t.trigramPinyin)} · ${esc(t.naturalImage)}</h3>${artwork(t.trigramVisual)}${imageMarkup(t.animalImageAsset,t.animal)}<dl class="association-labels"><div><dt>Family</dt><dd>${esc(t.family)}</dd></div><div><dt>Animal</dt><dd>${esc(t.animal)}</dd></div>${t.trigramVisual.element?`<div><dt>Element</dt><dd>${esc(t.trigramVisual.element)}</dd></div>`:''}<div><dt>Earlier Heaven</dt><dd>${esc(t.earlierHeavenDirection)}</dd></div><div><dt>Later Heaven</dt><dd>${esc(t.laterHeavenDirection)}</dd></div></dl></section>`;
+  return `<section class="trigram-field" style="--state-hue:${colour(t.trigramVisual)}"><p class="eyebrow">${esc(position)}</p><div class="trigram-mark"><span lang="zh">${esc(t.trigramChinese)}</span>${lineFigure(t.trigramBinary,3)}</div><h3>${esc(t.trigramPinyin)} · ${esc(t.naturalImage)}</h3>${artwork(t.trigramVisual)}${imageMarkup(t.animalImageAsset,t.animal)}<dl class="association-labels"><div><dt>Family</dt><dd>${esc(t.family)}</dd></div><div><dt>Animal</dt><dd>${esc(t.animal)}</dd></div>${t.trigramVisual.element?`<div><dt>Five Phase · later correspondence</dt><dd>${esc(t.trigramVisual.element)}</dd></div>`:''}<div><dt>Earlier Heaven</dt><dd>${esc(t.earlierHeavenDirection)}</dd></div><div><dt>Later Heaven</dt><dd>${esc(t.laterHeavenDirection)}</dd></div></dl></section>`;
 }
 function leelaReferenceMarkup(catalog,id,activeTransition={},personaName=''){
   const view=stateById(catalog,id);if(!view)throw Error('This tile is not in the state catalogue.');
@@ -107,7 +107,7 @@ export function changingLineMarkup(catalog,selection,context=null){
 export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=>'',getEncounter=()=>null}={}){
   let catalogPromise,dialog,opener,request=0,currentSelection=null,activeEncounter=null;
   installCardGestures();
-  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=7a793bf98b8ae671':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
+  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=5e1cc49720e8f939':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
   const close=()=>dialog?.close();
   document.addEventListener('click',async event=>{
     // Resolve the card's real button so text, artwork and padding all open

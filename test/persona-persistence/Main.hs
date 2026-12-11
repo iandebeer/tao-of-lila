@@ -1,6 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Main (main) where
-import Control.Exception (bracket, finally, try)
+import Control.Exception (SomeException, bracket, finally, try, throwIO)
+import Control.Concurrent (forkIO, newEmptyMVar, putMVar, takeMVar, threadDelay)
+import Data.IORef (newIORef, atomicModifyIORef', readIORef)
+import Interpretation.ContemplationModel (ContemplationModel(..))
 import Control.Monad (unless)
 import qualified Data.ByteString.Char8 as B
 import qualified Data.Text as T
@@ -10,7 +13,7 @@ import Data.String (fromString)
 import qualified Database.PostgreSQL.Simple.Newtypes as PG
 import Data.Aeson (Value (..), fromJSON, Result (..))
 import qualified Data.Aeson.KeyMap as KM
-import Domain.Contemplation (ContemplationResponse (..))
+import Domain.Contemplation (ContemplationResponse (..), ContemplationView, ModelResult(..))
 import Domain.Game
 import Domain.Journey
 import Domain.Reference
@@ -116,9 +119,36 @@ acceptance store = do
   audit <- P.personaHistory store owner (personaId a)
   assert "Player can reject inferred themes while audit remains" (null (personaThemes rejected) && not (null audit))
   -- A previous model response supplies a proposal; edits must not replace it.
-  withStore store $ \c -> do
-    _ <- execute c "INSERT INTO contemplations(game_event_id,response) VALUES(?,?)" (gameEventId (head (gameHistory after)),PG.Aeson (ContemplationResponse "context" "primary" [] "change" [] ["AI proposed question"]))
-    pure ()
+  calls <- newIORef (0 :: Int)
+  entered <- newEmptyMVar
+  release <- newEmptyMVar
+  first <- newEmptyMVar
+  second <- newEmptyMVar
+  let readingEventId = gameEventId (head (gameHistory after))
+      response = ContemplationResponse "context" "primary" [] "change" [] ["AI proposed question"]
+      model = ContemplationModel $ \_ -> do
+        n <- atomicModifyIORef' calls (\count -> (count+1,count+1))
+        if n == 1 then putMVar entered () >> takeMVar release else pure ()
+        pure (ModelResult response "fixture" "fixture" 0 0 0 0 0)
+      request slot = do
+        outcome <- try (contemplateEvent store domain model ua readingEventId) :: IO (Either SomeException ContemplationView)
+        putMVar slot outcome
+      awaitContender remaining = do
+        [Only waiting] <- withStore store (\c -> query c "SELECT EXISTS (SELECT 1 FROM pg_locks WHERE locktype='advisory' AND classid=1818584428 AND objid=? AND NOT granted)" (Only readingEventId)) :: IO [Only Bool]
+        count <- readIORef calls
+        if waiting || count > 1 then pure () else if remaining == (0 :: Int)
+          then fail "Concurrent reading request never reached the provider or its event lock"
+          else threadDelay 10000 >> awaitContender (remaining-1)
+  _ <- forkIO (request first)
+  takeMVar entered
+  _ <- forkIO (request second)
+  awaitContender 200
+  putMVar release ()
+  aReading <- takeMVar first >>= either throwIO pure
+  bReading <- takeMVar second >>= either throwIO pure
+  _ <- contemplateEvent store domain model ua readingEventId
+  count <- readIORef calls
+  assert "concurrent reading requests and reload reuse one persisted provider result" (count==1 && aReading==bReading)
   initial <- J.getJourney store domain ua
   questioning <- J.commandJourney store domain ua (JourneyCommand (revision initial) (userPersonaId ua) "question" Nothing Nothing)
   suggested <- J.commandJourney store domain ua (JourneyCommand (revision questioning) (userPersonaId ua) "suggest" Nothing Nothing)

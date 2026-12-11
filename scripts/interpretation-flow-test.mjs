@@ -27,7 +27,8 @@ demo.command('reflection');demo.command('journal','My own reflection');
 assert.equal(journey.state.workflow.workflowJournal,'My own reflection');
 // A failed request stays on interpretation with its casting intact until retry.
 const saved=demo.get();saved.workflow.workflowStage='interpretation';saved.workflow.workflowEventId=2;saved.interpretation=null;demo.restore(saved);
-fail=true;assert.equal(flow.needs(journey.state),true);
+fail=true;assert.equal(flow.needs(journey.state),false,'reloading an unfinished reading must not make another automatic model request');
+const pendingReload=createInterpretationFlow(journey);assert.equal(pendingReload.needs(journey.state),false);
 await assert.rejects(flow.request(),/output limit/);
 assert.match(flow.error,/output limit/);assert.equal(flow.needs(journey.state),false);
 assert.equal(journey.state.workflow.workflowStage,'interpretation');

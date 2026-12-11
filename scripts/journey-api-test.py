@@ -77,7 +77,7 @@ parsed = urlparse(fixture_db)
 assert parsed.hostname in ('localhost', '127.0.0.1') and parsed.path == '/leela_preview', 'Reading fixtures require the isolated local leela_preview database'
 event_id = state['workflow']['workflowEventId']
 assert isinstance(event_id, int)
-fixture = {'context': 'TEST FIXTURE: recorded encounter.', 'primary_hexagram': 'TEST FIXTURE: primary.', 'changing_lines': 'TEST FIXTURE: changes.', 'transformation': 'TEST FIXTURE: resulting.', 'possible_readings': ['TEST FIXTURE'], 'questions_for_contemplation': ['TEST FIXTURE']}
+fixture = {'context': 'TEST FIXTURE: recorded encounter.', 'primary_hexagram': 'TEST FIXTURE: primary.', 'changing_lines': ['TEST FIXTURE: changes.'], 'transformation': 'TEST FIXTURE: resulting.', 'possible_readings': ['TEST FIXTURE'], 'questions_for_contemplation': ['TEST FIXTURE']}
 body = json.dumps(fixture).replace("'", "''")
 subprocess.run(['psql', fixture_db, '-v', 'ON_ERROR_STOP=1', '-q'], input=f"INSERT INTO contemplations (game_event_id,response) VALUES ({event_id},'{body}'::jsonb);", text=True, check=True)
 command('reflection')

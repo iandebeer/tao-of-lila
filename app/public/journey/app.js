@@ -1,16 +1,16 @@
-import {appPath} from './paths.js?v=7a793bf98b8ae671';
-import {createPrivateCasting} from './private-casting.js?v=7a793bf98b8ae671';
-import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=7a793bf98b8ae671';
-import {splashMarkup,bindSplashTerms} from './splash.js?v=7a793bf98b8ae671';
-import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=7a793bf98b8ae671';
-import {localStateField} from './local-field.js?v=7a793bf98b8ae671';
-import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard} from './state-viewer.js?v=7a793bf98b8ae671';
-import {api} from './api.js?v=7a793bf98b8ae671';
-import {createInterpretationFlow} from './interpretation-flow.js?v=7a793bf98b8ae671';
-import {journey,preview,scenario} from './service.js?v=7a793bf98b8ae671';
-import {scenarios} from './demo.js?v=7a793bf98b8ae671';
-import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=7a793bf98b8ae671';
-import {mountJourneyCeremony} from './ceremony.js?v=7a793bf98b8ae671';
+import {appPath} from './paths.js?v=5e1cc49720e8f939';
+import {createPrivateCasting} from './private-casting.js?v=5e1cc49720e8f939';
+import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=5e1cc49720e8f939';
+import {splashMarkup,bindSplashTerms} from './splash.js?v=5e1cc49720e8f939';
+import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=5e1cc49720e8f939';
+import {localStateField} from './local-field.js?v=5e1cc49720e8f939';
+import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard} from './state-viewer.js?v=5e1cc49720e8f939';
+import {api} from './api.js?v=5e1cc49720e8f939';
+import {createInterpretationFlow} from './interpretation-flow.js?v=5e1cc49720e8f939';
+import {journey,preview,scenario} from './service.js?v=5e1cc49720e8f939';
+import {scenarios} from './demo.js?v=5e1cc49720e8f939';
+import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=5e1cc49720e8f939';
+import {mountJourneyCeremony} from './ceremony.js?v=5e1cc49720e8f939';
 const main=document.querySelector('main'), nav=document.querySelector('#navigation'), status=document.querySelector('#status');
 const interpretationFlow=createInterpretationFlow(journey);
 const privateCasting=createPrivateCasting();
@@ -59,7 +59,7 @@ function question(){return `<section class="narrow">${heading('An intention for 
 function casting(){const lines=w().workflowCasting.completedLines;return `<section class="ceremony-panels">${questionDisplay(w().workflowQuestion)}<div class="ceremony-stage"><svg id="scene" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yarrow stalk casting ceremony"></svg><div class="ceremony-dock"><div id="casting-lines">${castingLines()}</div><p id="casting-status"></p><p id="caption" aria-live="polite"></p>${fieldError}${buttons(action('next',`Cast line ${lines.length+1}`)+action('view-tile','View tile',true)+(preview?action('skip','Preview: complete casting',true):''))}</div></div></section>`;}
 function interpretation(){
   const r=w().workflowCasting.result;
-  const state=data.interpretation?'':interpretationFlow.error&&!interpretationFlow.pending?`<p class="error" role="alert">${esc(interpretationFlow.error)}</p>${buttons(action('generate','Retry interpretation'))}`:'<p role="status">Preparing the interpretation of your casting…</p>';
+  const state=data.interpretation?'':interpretationFlow.pending||stage()==='result'?'<p role="status">Preparing the interpretation of your casting…</p>':`<p class="${interpretationFlow.error?'error':'muted'}" role="status">${esc(interpretationFlow.error||'Your saved reading is not available yet. Reload to check its status, or retry the interpretation.')}</p>${buttons(action('reload','Check saved reading',true)+action('generate','Retry interpretation'))}`;
   return `<section data-current-encounter="${w().workflowEventId}">${questionDisplay(w().workflowQuestion)}${hexagramCard(stateCatalog,{primary:r.primaryBinaryValue,resulting:r.transformedBinaryValue,changing:r.changingLines,role:'primary'},encounter())}${readingActions(r)}${state}${fieldError}${buttons(action('view-tile','View tile',true)+(data.interpretation?action('reflection','Continue to your reflection'):''))}<details><summary>Movement from this casting</summary>${movementDerivation(r)}</details></section>`;
 }
 
@@ -149,12 +149,12 @@ function render(){
 }
 function go(route=stage()){location.hash=route;render();}
 function loadStateInfo(){
-  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=7a793bf98b8ae671':appPath('/state-views'))
+  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=5e1cc49720e8f939':appPath('/state-views'))
     .then(response=>{if(response.ok===false)throw Error('Tile references could not be loaded. Please reload to retry.');return response.json();})
     .then(catalog=>{stateCatalog=catalog;return catalog;})
     .catch(error=>{stateCatalogPromise=null;throw error;}));
 }
-async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=7a793bf98b8ae671').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
+async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=5e1cc49720e8f939').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
 async function command(action,text=null,visual=null){sync(await journey.command(action,text,visual));}
 function saveLabel(text){const node=document.querySelector('#save-state');if(node)node.textContent=text;}
 function showError(error){if(error.staleSession)return;const node=document.querySelector('#form-error')||status;node.textContent=error.message;node.classList.add('error');saveLabel('Not saved yet. Your writing is still here; retry before leaving.');}
@@ -245,7 +245,7 @@ addEventListener('pageshow',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)void saveDraft().catch(showError);});
 installStateViewer({preview,loadCatalog:loadStateInfo,getPersonaName:selectedPersonaName,getEncounter:()=>data?encounter():null});
 await loadAssets();
-try{labels=await fetch('./hexagram-labels.json?v=7a793bf98b8ae671').then(r=>r.json());}catch{}
+try{labels=await fetch('./hexagram-labels.json?v=5e1cc49720e8f939').then(r=>r.json());}catch{}
 render();
 if(!preview&&api.authenticated){const resumeRoute=location.hash.slice(1);try{await choosePersonas();try{const game=await api.game();const id=game.gameJourney.journeyPersonaId;if(personas.some(p=>p.personaId===id)){selectedPersonaId=id;await load();go(['tile','history','paused'].includes(resumeRoute)?resumeRoute:stage());}}catch(error){if(error.status!==409&&error.status!==400)throw error;}}catch(error){if(!error.staleSession&&!api.authenticated){personaLoading=false;personas=[];data=null;if(!['#login','#signup'].includes(location.hash))go('login');}showError(error);}}
 if(preview){status.textContent='Loading your saved journey…';try{await load();status.textContent='';if(location.hash && location.hash!=='#splash')go();else render();}catch(error){showError(error);}}

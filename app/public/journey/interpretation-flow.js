@@ -1,4 +1,5 @@
-// One automatic attempt per encounter per page session. Failed attempts wait
+// The durable result → interpretation transition consumes the automatic attempt.
+// Refreshing an unfinished interpretation waits for an explicit retry. Failed attempts wait
 // for an explicit retry; successful readings are retrieved from server storage.
 export function createInterpretationFlow(journey){
   const attempts=new Set();
@@ -7,7 +8,7 @@ export function createInterpretationFlow(journey){
   return {
     get pending(){return pending;},
     get error(){return error;},
-    needs(state){return state && ['result','interpretation'].includes(state.workflow.workflowStage) && (!state.interpretation || state.workflow.workflowStage==='result') && !attempts.has(key(state)) && !pending;},
+    needs(state){return state && state.workflow.workflowStage==='result' && !attempts.has(key(state)) && !pending;},
     async request(){
       if(pending)return journey.state;
       attempts.add(key(journey.state));pending=true;error='';

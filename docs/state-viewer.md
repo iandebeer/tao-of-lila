@@ -25,8 +25,12 @@ Shuo Gua (Discussion of the Trigrams), sections 8 and 10:
 https://www.themathesontrust.org/papers/fareasternreligions/Yijing-Shuo_Gua-Wilhelm-Lynn.pdf
 These are symbolic associations, not attributes of the Player. Hues are a
 Tao of Leela editorial palette, not asserted universal traditional colours.
-Element and artwork fields are nullable pending curation; natural image is
-not silently relabelled as a Five Phases element.
+Artwork remains nullable pending the approved deck. The preview branch adds
+explicit later Five Phase correspondences (separate from natural images):
+Qian/Dui Metal, Zhen/Xun Wood, Kan Water, Li Fire and Kun/Gen Earth. These
+follow Bent Nielsen, *A Companion to Yi jing Numerology and Cosmology* (2003),
+pp. 9–10, Table 1; the source URL is included in the catalogue. These later
+correlations are labeled as such, rather than attributed to the oldest text.
 
 All 64 hexagrams include Chinese names and paired Chinese/Legge Judgments,
 Images and all six line texts. Primary changing lines are also shown separately.

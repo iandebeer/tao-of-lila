@@ -3,6 +3,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {horizontalFlip,cardShell,installCardGestures} from '../app/public/journey/card-shell.js';
 import {hexagramCard,changingLineMarkup,pairSelection} from '../app/public/journey/state-viewer.js';
 const catalog=JSON.parse(readFileSync('data/state-views.json'));
+for(const [id,phase] of [[7,'Metal'],[3,'Metal'],[5,'Fire'],[1,'Wood'],[6,'Wood'],[2,'Water'],[4,'Earth'],[0,'Earth']])assert.ok(catalog.trigramViews.find(t=>t.trigramBinary===id).trigramVisual.element.startsWith(phase));
 const h=catalog.hexagramViews.find(h=>h.kingWenNumber===59);
 const markup=hexagramCard(catalog,pairSelection(h.binaryValue,h.binaryValue,[]));
 assert.ok(markup.indexOf('Upper trigram: Wind')<markup.indexOf('Full hexagram'));

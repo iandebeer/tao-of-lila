@@ -27,7 +27,7 @@ module Persistence.Postgres
   )
 where
 
-import Control.Exception (Exception, bracket, throwIO, try)
+import Control.Exception (Exception, bracket, bracket_, throwIO, try)
 import Crypto.BCrypt (hashPasswordUsingPolicy, slowerBcryptHashingPolicy, validatePassword)
 import Crypto.Random (getRandomBytes)
 import qualified Data.ByteString as BS
@@ -197,10 +197,16 @@ saveJournal store domain user eventId request = withStore store $ \connection ->
 contemplateEvent :: Store -> DomainData -> ContemplationModel -> User -> Int -> IO ContemplationView
 contemplateEvent store domain model user requestedEventId = do
   context <- contemplationContext store domain user requestedEventId
-  cached <- withStore store $ \connection -> query connection "SELECT response,source_context FROM contemplations WHERE game_event_id = ?" (Only requestedEventId) :: IO [(PG.Aeson ContemplationResponse, Maybe (PG.Aeson ContemplationContext))]
-  case cached of
-    [(PG.Aeson response, savedContext)] -> pure (ContemplationView requestedEventId (maybe context (\(PG.Aeson value) -> value) savedContext) response)
-    _ -> generateContemplation store domain model user requestedEventId
+  -- Ownership is checked before locking. A session advisory lock serializes
+  -- provider calls for this event across tabs and service instances; a retry
+  -- arriving during generation waits, then consumes the persisted response.
+  withStore store $ \connection -> bracket_
+    (query connection "SELECT 1 FROM pg_advisory_lock(1818584428, ?)" (Only requestedEventId) :: IO [Only Int])
+    (query connection "SELECT pg_advisory_unlock(1818584428, ?)" (Only requestedEventId) :: IO [Only Bool]) $ do
+      cached <- query connection "SELECT response,source_context FROM contemplations WHERE game_event_id = ?" (Only requestedEventId) :: IO [(PG.Aeson ContemplationResponse, Maybe (PG.Aeson ContemplationContext))]
+      case cached of
+        [(PG.Aeson response, savedContext)] -> pure (ContemplationView requestedEventId (maybe context (\(PG.Aeson value) -> value) savedContext) response)
+        _ -> generateContemplation store domain model user requestedEventId
 
 generateContemplation :: Store -> DomainData -> ContemplationModel -> User -> Int -> IO ContemplationView
 generateContemplation store domain model user requestedEventId = do
