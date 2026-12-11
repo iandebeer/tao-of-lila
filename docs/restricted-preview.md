@@ -57,7 +57,16 @@ invented round bundles; six line positions remain quiet until cast.
 
 ## Isolated deployment
 
-**Not yet deployed.** `https://leela.day/preview` currently serves the landing
+**Deployment in progress.** The new isolated Railway project is
+`leela-restricted-preview` (`f5a511df-eea7-407c-97f0-63d39b0e950f`), environment
+`preview` (`6d5b544b-787a-44d8-873d-d552d31b8f2e`). Its new database is named
+`leela_preview`; web service `4692de8c-ae09-4b9e-bc31-2ee59b42a3a2` is pinned
+to implementation commit `7c30f55bb695db6cf6df24682bad08cf0c1b4cde`.
+The origin is gated at
+`https://preview-web-preview-e7b45785.up.railway.app/preview`.
+No origin availability is claimed until deployment health is confirmed.
+
+ `https://leela.day/preview` currently serves the landing
 site's public fallback. Railway production remains `web` + Postgres in
 `brilliant-flexibility`, with `web` connected to `main`. No production service,
 database, DNS, route or environment variable has been changed.
@@ -91,8 +100,9 @@ Ian signs into Cloudflare Access using an approved email, enters the separately
 provided preview invitation code, and creates/signs into a **preview** game
 account. The game still uses its existing user-ID/password contract.
 
-Cloudflare routing access, approved deck files and live preview AI configuration
-remain outstanding. Hardware Safari and physical trackpad testing are pending.
+Cloudflare dashboard access is now available and Zero Trust Free was activated
+by Ian. The exact preview route and four-email policy are being configured.
+Approved deck files and live preview AI configuration remain outstanding. Hardware Safari and physical trackpad testing are pending.
 
 ## Verification and click-through
 

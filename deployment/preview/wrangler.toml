@@ -7,5 +7,5 @@ routes = [
   { pattern = "leela.day/preview", zone_name = "leela.day" },
   { pattern = "leela.day/preview/*", zone_name = "leela.day" }
 ]
-# Set PREVIEW_ORIGIN to the isolated, gated Railway HTTPS origin before deploying.
-# No production game origin or credentials belong in this file.
+[vars]
+PREVIEW_ORIGIN = "https://preview-web-preview-e7b45785.up.railway.app"

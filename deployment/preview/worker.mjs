@@ -9,6 +9,7 @@ export default {
     if(origin.protocol!=='https:'||!origin.hostname.endsWith('.up.railway.app')||origin.pathname!=='/')return new Response('Preview configuration unavailable',{status:503});
     const target=new URL(url.pathname+url.search,origin);
     const headers=new Headers(request.headers);
+    headers.delete('Host');
     headers.set('X-Forwarded-Host','leela.day');
     headers.set('X-Forwarded-Proto','https');
     const result=await fetch(target,{method:request.method,headers,body:['GET','HEAD'].includes(request.method)?undefined:request.body,redirect:'manual'});
