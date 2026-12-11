@@ -121,10 +121,13 @@ account. The game still uses its existing user-ID/password contract.
 
 Cloudflare dashboard access is now available and Zero Trust Free was activated
 by Ian. The four-email policy and restricted router are active.
-Approved deck files and the final routed browser acceptance remain outstanding. Ian approved copying
+Approved hexagram/trigram deck files remain outstanding. Ian approved copying
 the local development OpenAI key into the isolated preview service; it is set server-side and included in the healthy preview deployment.
-Signed-in remote acceptance is waiting for explicit permission to use the
-preview-only invitation code; no production credential or data is involved. Hardware Safari and physical trackpad testing are pending.
+Ian explicitly authorized remote use of the preview-only invitation code.
+Signed-in acceptance passed on the isolated deployment, including a live saved
+AI reading, reflection and acknowledged movement. No production credential or
+data was involved. Desktop Safari acceptance also passed as described below;
+physical trackpad and iPhone testing remain pending.
 
 ## Verification and click-through
 
@@ -159,6 +162,30 @@ cast one line → View tile → refresh → Continue casting → finish six → 
 primary reading → inspect each trigram and return → inspect resulting and
 changing lines → die → saved reflection → acknowledge → final destination.
 Flip twice and reload to check the persisted reading is reused.
+
+### Signed-in deployment acceptance — 11 December 2026
+
+The actual isolated HTTPS origin passed invitation entry, Secure/HttpOnly cookie
+and `/preview` redirect checks, authenticated journey HTML, card JavaScript,
+deck manifest and state API loading, with no-store/noindex headers. Disposable
+preview accounts passed Persona creation, selection, login/resume, editing,
+archive/history and cross-account ownership denial.
+
+The remote journey check passed question recovery, stale revision denial,
+prototype casting lock, six saved engine lines, immutable raw history and
+reading-gated movement. A real development-key reading was saved; a repeated
+request returned the identical saved response. Reflection and journal survived
+reload, movement used the engine's final destination, acknowledgment persisted,
+and duplicate acknowledgment returned 409. No remote reading fixture or database
+seed was used.
+
+Ian completed Cloudflare email authentication in Safari. At the final
+`leela.day/preview` URL, invitation entry redirected to the game splash. A
+disposable preview account logged in; Safari rendered a newly created fictional
+Persona, its approved Leela artwork and the reference reverse. View tile →
+reload preserved the selected Persona and line 1 as `7 · Stable Yang`;
+Continue casting resumed at line 2. This verifies desktop Safari entry and
+resumption, not physical trackpad gesture behavior or an iPhone viewport.
 
 ## Rollback
 
