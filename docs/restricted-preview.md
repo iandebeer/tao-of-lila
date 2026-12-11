@@ -68,11 +68,14 @@ Origin health is confirmed: the gate returns 401 for anonymous preview UI/API
 requests, and unprefixed `/game` returns 404. Cloudflare Access application
 `fcf7202e-2a11-4acb-b016-4518ee457314` protects `leela.day/preview` and its
 descendants with policy `f3dd7f3e-d1f5-48f4-839c-12d496f8a734`, containing only
-the four user-approved email addresses. Anonymous preview API requests redirect
+the four user-approved email addresses, including Ian’s corrected address.
+One-time PIN provider `ea7c26bc-1c26-4323-b4d7-35e873b72fc4` is enabled;
+the live entry page now offers Email → Send login code. Anonymous preview API requests redirect
 to Access; landing, reading and production game health remain available.
 Cloudflare Worker `leela-restricted-preview` was published from preview branch
 commit `e3abfe8`; build `b8111d91` uploaded the router and deployed its triggers.
-Active Worker version `4f7c8088` is Ready and receives 100% of its routed traffic.
+Initial Worker version `4f7c8088` reached Ready at 100% routed traffic;
+the documentation-only branch build also succeeded as version `a2ca9431`.
 The refreshed Domains screen confirms exactly `leela.day/preview` and
 `leela.day/preview/*`. Both workers.dev and version preview URL switches are off.
 GitHub App installation is limited to `iandebeer/tao-of-lila`; automatic builds
