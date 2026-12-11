@@ -1,0 +1,11 @@
+name = "leela-restricted-preview"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "leela.day/preview", zone_name = "leela.day" },
+  { pattern = "leela.day/preview/*", zone_name = "leela.day" }
+]
+# Set PREVIEW_ORIGIN to the isolated, gated Railway HTTPS origin before deploying.
+# No production game origin or credentials belong in this file.

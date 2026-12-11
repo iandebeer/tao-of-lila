@@ -1,14 +1,15 @@
-import {esc,createParagraphRenderer} from './text.js?v=300d94877a81596b';
-export {esc} from './text.js?v=300d94877a81596b';
-import {hexControl,stateControl} from './state-viewer.js?v=300d94877a81596b';
+import {appPath} from './paths.js?v=7a793bf98b8ae671';
+import {esc,createParagraphRenderer} from './text.js?v=7a793bf98b8ae671';
+export {esc} from './text.js?v=7a793bf98b8ae671';
+import {hexControl,stateControl,setDeckAssets} from './state-viewer.js?v=7a793bf98b8ae671';
 export const label=s=>s?`${esc(s.stateId)} · ${esc(s.stateName)}`:'The beginning of your journey';
 export const action=(id,text,secondary=false)=>`<button type="button" data-action="${id}" class="${secondary?'secondary':''}">${text}</button>`;
 export const questionDisplay=text=>`<blockquote class="question-display"><span class="eyebrow">Your question</span><p>${esc(text)}</p></blockquote>`;
 let assets={};
-export async function loadAssets(){try{assets=await fetch('./assets.json?v=300d94877a81596b').then(r=>r.json());}catch{assets={};}}
+export async function loadAssets(){try{const [existing,deck]=await Promise.all([fetch('./assets.json?v=7a793bf98b8ae671').then(r=>r.json()),fetch('./deck-assets.json?v=7a793bf98b8ae671').then(r=>r.json())]);assets={...existing,...deck};setDeckAssets(deck);}catch{assets={};}}
 export function artwork(kind,id,title){
   const path=assets[kind]?.[id];
-  return typeof path==='string' && /^\.?\.?\//.test(path)?`<img class="symbol-art" src="${esc(path)}" alt="${esc(title)}">`:`<img class="art-slot" src="./yin-yang.svg" alt="Yin–Yang">`;
+  return typeof path==='string' && /^\.?\.?\//.test(path)?`<img class="symbol-art" src="${esc(appPath(path))}" alt="${esc(title)}">`:`<img class="art-slot" src="./yin-yang.svg" alt="Yin–Yang">`;
 }
 export function hexagram(binary,number,name,changing=[],values=[],selection={}){
   const lines=Array.from({length:6},(_,i)=>5-i).map(bit=>`<div class="hex-line ${changing.includes(bit+1)?'changing':''}"><span class="line-number">${bit+1}</span><span class="${(binary>>bit)&1?'yang':'yin'}" aria-hidden="true"></span><span class="line-value">${values.find(v=>v.lineNumber===bit+1)?.lineValue??''}${changing.includes(bit+1)?' •':''}</span></div>`).join('');

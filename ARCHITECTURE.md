@@ -370,3 +370,19 @@ existing model adapter without writing casting, interpretation, or usage records
 state and JSON representation. Private requests use a dedicated I Ching prompt
 and send only primary/resulting hexagram texts, changing lines and corpus version
 to the provider, with provider storage disabled.
+
+## Restricted preview shell
+
+`API.Preview` is an optional outer WAI middleware enabled only by
+`LEELA_PREVIEW=1`. It gates the complete `/preview` namespace, strips that exact
+prefix for the existing API/static application and rejects unprefixed routes.
+The main process checks the preview database name before migration. The
+preview Docker entry point requires preview mode and its own configuration.
+A separate Cloudflare Worker mounts only the two preview routes; see
+`docs/restricted-preview.md`. Domain and movement functions are unchanged.
+
+`card-shell.js` contains presentation-only card/gesture behavior. State catalogue
+records provide stable IDs, sources and trigram navigation; `deck-assets.json`
+provides pre-generated fronts and responsive image sizes. Card flips and detail
+navigation never invoke the model or mutate a journey. The reading action strip
+uses the existing reflection/movement workflow and its revision guard.

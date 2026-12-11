@@ -1,5 +1,6 @@
 """Persona HTTP acceptance against an explicitly supplied disposable API."""
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -10,6 +11,8 @@ token = None
 
 def request(path, method='GET', body=None, expected=200):
     headers = {'Content-Type': 'application/json'}
+    if os.environ.get('LEELA_PREVIEW_TEST_COOKIE'):
+        headers['Cookie'] = os.environ['LEELA_PREVIEW_TEST_COOKIE']
     if token:
         headers['Authorization'] = 'Bearer ' + token
     req = urllib.request.Request(base + path, data=None if body is None else json.dumps(body).encode(), headers=headers, method=method)

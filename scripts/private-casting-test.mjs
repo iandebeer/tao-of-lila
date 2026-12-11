@@ -51,7 +51,7 @@ const {default:vm}=await import('node:vm');
 const {personaCards,personaEntryRoute,availablePersonas}=await import('../app/public/journey/personas.js');
 const {action,esc}=await import('../app/public/journey/components.js');
 const nodes=new Map(), handlers={};
-const node=selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',querySelector:selector=>node(selector),classList:{add(){}},focus(){},replaceChildren(){},addEventListener(){}});return nodes.get(selector);};
+const node=selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',dataset:{},setAttribute(){},querySelector:selector=>node(selector),classList:{add(){}},focus(){},replaceChildren(){},addEventListener(){}});return nodes.get(selector);};
 let hash='#personas', interpretCalls=0;
 const appTransport={authenticated:true,async request(path,method,body){
   if(path==='/personas')return [];
@@ -60,7 +60,7 @@ const appTransport={authenticated:true,async request(path,method,body){
 }};
 const appFactory=()=>createPrivateCasting({transport:appTransport,mount:options=>({dispose(){},async next(){await options.advance(initial);}})});
 const location={get hash(){return hash;},set hash(value){hash=value.startsWith('#')?value:`#${value}`;}};
-const context=vm.createContext({createPrivateCasting:appFactory,personaCards,personaEntryRoute,availablePersonas,api:appTransport,journey:{},createInterpretationFlow:()=>({}),document:{querySelector:node,querySelectorAll:()=>[],addEventListener(type,fn){handlers[type]=fn;}},location,preview:false,window:{scrollTo(){}},addEventListener(){},queueMicrotask,setTimeout,clearTimeout,loadAssets:async()=>{},fetch:async()=>({json:async()=>[]}),splashMarkup:()=>'',bindSplashTerms:()=>()=>{},bindPersonaFields(){},installStateViewer(){},action,esc});
+const context=vm.createContext({appPath:p=>p,createPrivateCasting:appFactory,personaCards,personaEntryRoute,availablePersonas,api:appTransport,journey:{},createInterpretationFlow:()=>({}),document:{querySelector:node,querySelectorAll:()=>[],addEventListener(type,fn){handlers[type]=fn;}},location,preview:false,window:{scrollTo(){}},addEventListener(){},queueMicrotask,setTimeout,clearTimeout,loadAssets:async()=>{},fetch:async()=>({json:async()=>[]}),splashMarkup:()=>'',bindSplashTerms:()=>()=>{},bindPersonaFields(){},installStateViewer(){},action,esc});
 const source=readFileSync('app/public/journey/app.js','utf8').replace(/^import .*;\n/gm,'');
 await vm.runInContext(`(async()=>{${source}\n})()`,context);
 assert.match(node('main').innerHTML,/Do a private casting/);

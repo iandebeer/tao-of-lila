@@ -16,6 +16,7 @@ common warnings
 library
   import:           warnings
   exposed-modules:  API.Server
+                  , API.Preview
                   , API.Admin
                   , Persistence.Analytics
                   , Domain.Reference
@@ -71,6 +72,7 @@ executable tao-of-lila-api
   build-depends:    base >=4.17 && <5
                   , bytestring
                   , tao-of-lila
+                  , postgresql-simple
                   , text
                   , warp
   default-language: Haskell2010
@@ -79,7 +81,8 @@ test-suite tao-of-lila-test
   import:           warnings
   type:             exitcode-stdio-1.0
   main-is:          Main.hs
-  other-modules:    StateViewHTTP
+  other-modules:    PreviewHTTP
+                  , StateViewHTTP
                   , AdminHTTP
   hs-source-dirs:   test
   build-depends:    base >=4.17 && <5

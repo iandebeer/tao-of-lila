@@ -1,63 +1,35 @@
-import { generateLine, lineAction } from './line';
-// Reuses the isolated ceremony's renderer and choreography. The host owns IO.
-import { animatePoses } from './animator';
-import { caption, statusLine } from './ceremony';
-import { layoutStalks, leatherPose } from './layout';
-import { restoreJourneyVisual } from './journey-state';
-import { applyLeather, applyPoses, mountScene, renderHexagram } from './render';
-import type { CeremonyState, EngineCastingState } from './types';
+import type { EngineCastingState } from './types';
 
 interface Host {
   svg: SVGSVGElement;
   engine: EngineCastingState;
-  saved: CeremonyState | null;
+  saved: unknown;
   advance: (previous: EngineCastingState) => Promise<EngineCastingState>;
   describe: (caption: string, status: string, action: string, complete: boolean) => void;
 }
+// A resumable projection of already committed engine facts. One request saves
+// a complete line; this renderer never replays randomness or samples stalks.
 export function mountJourneyCeremony(host: Host) {
-  let engine = host.engine;
-  let visual = restoreJourneyVisual(engine, host.saved);
-  const scene = mountScene(host.svg, visual.stalks);
-  let poses = layoutStalks(visual.stalks, visual.phase, visual.visualSeed);
-  let disposed = false;
-  let busy = false;
-  const draw = () => {
-    applyPoses(scene, poses); applyLeather(scene, visual.phase);
-    renderHexagram(scene, visual.engine.completedLines, false);
-    host.describe(caption(visual.phase, visual.engine), statusLine(visual.engine, visual.phase), lineAction(visual), visual.phase === 'hexagram-complete');
+  let engine=host.engine,disposed=false,busy=false;
+  const draw=()=>{
+    const latest=engine.completedLines[engine.completedLines.length-1],remaining=latest?.finalStalkCount??engine.workingStalks;
+    const counted=engine.totalStalks-engine.setAside-remaining;
+    const stalks=(count:number,x:number)=>Array.from({length:count},(_,i)=>`<path d="M ${x+(i%12)*13} ${145+Math.floor(i/12)*72} v 62"/>`).join('');
+    host.svg.innerHTML=`<g fill="none" stroke="#96733e" stroke-width="5" stroke-linecap="round"><path d="M 440 65 h 320"/>${stalks(counted,180)}${stalks(remaining,740)}</g><g fill="#51412b" font-family="serif" font-size="28" text-anchor="middle"><text x="600" y="40">${engine.setAside} set aside</text><text x="245" y="470">${counted} counted / removed</text><text x="810" y="470">${remaining} remaining</text></g>`;
+    const complete=Boolean(engine.result),count=engine.completedLines.length;
+    host.describe(latest?`${latest.lineValue} · ${{6:'Old yin',7:'Young yang',8:'Young yin',9:'Old yang'}[latest.lineValue]}${latest.isChanging?' · Changing':''}`:'',`${count} of 6 lines cast`,complete?'See the Hexagram':`Cast line ${count+1}`,complete);
   };
   draw();
   return {
-    dispose() { disposed = true; },
-    async next() {
-      if (busy || disposed) return;
-      busy = true;
-      try {
-        if (visual.phase === 'hexagram-complete') return;
-        const from = visual.phase;
-        host.describe('Generating a line…', statusLine(visual.engine, visual.phase), 'Generating…', false);
-        const next = await generateLine(visual, async previous => {
-          engine = await host.advance(previous);
-          return engine;
-        }, async state => {
-          visual = state;
-        }, () => disposed);
-        if (disposed) return;
-        const to = next.phase;
-        const target = layoutStalks(next.stalks, to, next.visualSeed);
-        const timing = { move: 650, settle: 100 };
-        const start = leatherPose(from), end = leatherPose(to);
-        poses = await animatePoses(poses, target, timing.move, timing.settle, (frame, t) => {
-          if (disposed) return;
-          applyPoses(scene, frame);
-          const mix = (a: number, b: number) => a + (b - a) * t;
-          const loosen = mix(start.loosen, end.loosen);
-          scene.leather.setAttribute('transform', `translate(${mix(start.x,end.x)} ${mix(start.y,end.y)}) rotate(${mix(start.rotation,end.rotation)}) scale(${1+loosen*.28}, ${1+loosen*.12})`);
-          scene.leather.setAttribute('opacity', String(mix(start.opacity,end.opacity)));
-        });
-        visual = next;
-        if (!disposed) draw();
-      } finally { busy = false; }
+    dispose(){disposed=true;},
+    async next(){
+      if(busy||disposed||engine.result)return;
+      busy=true;
+      try{
+        host.describe('Casting…',`${engine.completedLines.length} of 6 lines cast`,'Saving…',false);
+        engine=await host.advance(engine);
+        if(!disposed)draw();
+      }finally{busy=false;}
     }
   };
 }

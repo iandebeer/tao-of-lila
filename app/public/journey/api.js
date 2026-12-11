@@ -1,6 +1,7 @@
+import {previewPrefix,appPath} from './paths.js?v=7a793bf98b8ae671';
 // The adapter owns authentication and transport; views receive server projections.
-const key = 'tao-journey-token';
-const legacyToken = localStorage.getItem('tao-token');
+const key = previewPrefix?'leela-preview-token':'tao-journey-token';
+const legacyToken = previewPrefix?null:localStorage.getItem('tao-token');
 if (!sessionStorage.getItem(key) && legacyToken) sessionStorage.setItem(key, legacyToken);
 // Storage is shared even if Safari restores modules from different releases.
 const currentToken = () => sessionStorage.getItem(key);
@@ -9,13 +10,13 @@ export class ApiError extends Error {
 }
 export const api = {
   get authenticated() { return Boolean(currentToken()); },
-  logout() { sessionStorage.removeItem(key); localStorage.removeItem('tao-token'); },
+  logout() { sessionStorage.removeItem(key); if(!previewPrefix)localStorage.removeItem('tao-token'); },
   async request(path, method = 'GET', body) {
     const authenticating=path==='/auth/login'||path==='/auth/register';
     const requestToken=authenticating?null:currentToken();
     let response;
     try {
-      response = await fetch(path, {method, cache: 'no-store', headers: {
+      response = await fetch(appPath(path), {method, cache: 'no-store', headers: {
         ...(body ? {'Content-Type': 'application/json'} : {}),
         ...(requestToken ? {Authorization: `Bearer ${requestToken}`} : {})
       }, ...(body ? {body: JSON.stringify(body)} : {})});
@@ -36,7 +37,7 @@ export const api = {
   async authenticate(mode, username, password) {
     const result = await api.request(`/auth/${mode}`, 'POST', {authUsername: username.trim(), authPassword: password});
     sessionStorage.setItem(key, result.authToken);
-    localStorage.removeItem('tao-token');
+    if(!previewPrefix)localStorage.removeItem('tao-token');
   },
   game: () => api.request('/game'),
   states: () => api.request('/states'),

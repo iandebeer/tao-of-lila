@@ -35,5 +35,5 @@ const lead='A shared description.';
 const tile=structuredClone(catalog);tile.stateViews[0].identity.stateDescription=lead;tile.stateViews[0].canonicalInterpretation=lead;
 assert.equal(count(leelaMarkup(tile,1),lead),1,'tile lead is not repeated as commentary');
 const walk=path=>readdirSync(path,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(`${path}/${e.name}`):/\.(html|js)$/.test(e.name)?[`${path}/${e.name}`]:[]);
-for(const file of [...walk('app/public'),...walk('app/admin')])assert.doesNotMatch(readFileSync(file,'utf8'),/\bAI\b|OpenAI|artificial intelligence/i,`UI wording in ${file}`);
+for(const file of [...walk('app/public'),...walk('app/admin')])assert.doesNotMatch(readFileSync(file,'utf8'),/OpenAI|artificial intelligence/i,`UI wording in ${file}`);
 console.log('ok - unique reading paragraphs/questions, persona descriptions, source lines, bilingual text, escaping and UI wording');

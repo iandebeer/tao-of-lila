@@ -73,3 +73,33 @@ button:not(:disabled):active,.button:active{box-shadow:inset 0 0 0 1px #61706740
 
 /* The splash carries its own title and entry controls. */
 .masthead[hidden]{display:none}
+
+/* Shared art/text card. Actions live outside the gesture and scroll surface. */
+.card-shell{width:min(100%,32rem);margin:1rem auto;color:#352d22}
+.card-frame{border:double 5px #aa8c50;border-radius:1.25rem;background:#f8f1df;box-shadow:0 10px 35px #33220f20;overflow:hidden;aspect-ratio:977/1610;position:relative;touch-action:pan-y}
+.card-frame [hidden]{display:none!important}
+.card-frame [data-card-front]{height:100%;display:flex;flex-direction:column;position:relative;text-align:center}
+.card-front-art{width:100%;height:100%;object-fit:contain;display:block;min-height:0}
+.card-frame [data-card-back]{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:1rem}
+.card-prose{overflow-y:auto;overscroll-behavior:contain;padding:.5rem 1rem;text-align:left;scrollbar-gutter:stable;touch-action:pan-y}
+.card-prose h2{font-size:1.4rem}.card-prose h3{font-size:1.1rem}
+.card-tools{display:flex;gap:.7rem;align-items:center;margin:.6rem 0}.card-tools small{font-size:.7rem;flex:1}
+.card-front-reference{padding:1.5rem;overflow:auto}.card-front-reference>h2{font-size:1.5rem}
+.card-trigrams{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4rem;padding:.5rem;align-items:end;background:#f8f1df}
+.card-trigrams button{padding:.4rem;color:inherit;background:transparent;min-width:0;font-size:.75rem}
+.card-trigrams .state-lines{max-width:5rem;margin:.5rem auto}.card-trigrams .state-line{height:.55rem;margin:.3rem 0}.card-trigrams .state-line small{display:none}
+.card-hex-front{flex:1;min-height:0;position:relative;overflow:hidden}.card-hex-front img{object-fit:contain;width:100%;height:100%}
+.card-hex-front .card-front-reference{height:100%;display:grid;place-content:center}
+.journey-actions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.5rem;margin:.8rem 0;align-items:stretch}
+.journey-actions button{width:100%;height:100%;min-width:0;padding:.8rem .3rem;background:#f1e7d0;color:#493a22;border:1px solid #ad8a4e;border-radius:.7rem;font-size:.8rem;overflow-wrap:anywhere}
+.journey-actions .action-symbol{display:block;font-size:2rem;line-height:1.25}.journey-actions small{display:block}
+.die{display:grid;grid-template-columns:repeat(3,.4rem);grid-template-rows:repeat(3,.4rem);gap:.18rem;margin:.4rem auto;width:max-content;border:1px solid currentColor;padding:.3rem;border-radius:.25rem}.die span{border-radius:50%}.die .pip{background:currentColor}
+.casting-lines{display:flex;flex-direction:column-reverse;gap:.5rem;max-width:17rem;margin:1rem auto}.casting-lines>div{height:.7rem;display:flex;gap:1rem}.casting-lines span{background:#51412b;flex:1;border-radius:2px}.casting-lines .yang{gap:0}.casting-lines .uncast{opacity:.08}.casting-lines .changing{color:#966f28;position:relative}.casting-lines .changing:after{content:'•';position:absolute;right:-1.4rem;top:-.35rem}
+.persona-orb{width:3rem;height:3rem;padding:0;border-radius:50%;overflow:hidden;display:grid;place-content:center;font-size:1.4rem}.persona-orb img{width:3rem;height:3rem;object-fit:cover}.persona-orb .persona-avatar{margin:0}
+.persona-perspective{width:min(94vw,42rem);max-height:85dvh;overflow:auto}.persona-perspective header{display:flex;justify-content:space-between;gap:1rem}
+.ceremony-panels{width:min(100%,34rem);margin:auto}.ceremony-panels .ceremony-stage{aspect-ratio:auto}.ceremony-panels svg{width:100%;height:auto;border:double 4px #ad8a4e;border-radius:1rem;background:#f8f1df}.ceremony-panels .ceremony-dock{position:static;border:double 4px #ad8a4e;border-radius:1rem;margin-top:1rem;background:#f8f1df;color:#352d22;padding:1rem;text-align:center}
+@media(max-width:480px){.card-prose{font-size:.95rem;padding:.25rem}.card-tools{flex-wrap:wrap}.card-trigrams button{font-size:.65rem}.masthead{gap:.5rem}.journey-actions button{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){.card-shell *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.persona-orb[hidden]{display:none!important}.leela-brand-tools .persona-orb{order:0}.leela-brand-tools .brand{order:1}.leela-brand-tools [data-screen-info-key]{order:2}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

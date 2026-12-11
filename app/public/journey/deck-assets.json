@@ -1,0 +1,801 @@
+{
+  "edition": "Approved Vedic Leela fronts; original source archive in Downloads",
+  "states": {
+    "1": "/assets/leela/states/01-genesis.png",
+    "2": "/assets/leela/states/02-illusion.png",
+    "3": "/assets/leela/states/03-anger.png",
+    "4": "/assets/leela/states/04-greed.png",
+    "5": "/assets/leela/states/05-physical-plane.png",
+    "6": "/assets/leela/states/06-delusion.png",
+    "7": "/assets/leela/states/07-conceit.png",
+    "8": "/assets/leela/states/08-avarice.png",
+    "9": "/assets/leela/states/09-sensual-plane.png",
+    "10": "/assets/leela/states/10-purification.png",
+    "11": "/assets/leela/states/11-entertainment.png",
+    "12": "/assets/leela/states/12-envy.png",
+    "13": "/assets/leela/states/13-nullity.png",
+    "14": "/assets/leela/states/14-astral-plane.png",
+    "15": "/assets/leela/states/15-plane-of-fantasy.png",
+    "16": "/assets/leela/states/16-jealousy.png",
+    "17": "/assets/leela/states/17-mercy.png",
+    "18": "/assets/leela/states/18-plane-of-joy.png",
+    "19": "/assets/leela/states/19-plane-of-action.png",
+    "20": "/assets/leela/states/20-charity.png",
+    "21": "/assets/leela/states/21-atonement.png",
+    "22": "/assets/leela/states/22-plane-of-dharma.png",
+    "23": "/assets/leela/states/23-celestial-plane.png",
+    "24": "/assets/leela/states/24-bad-company.png",
+    "25": "/assets/leela/states/25-good-company.png",
+    "26": "/assets/leela/states/26-sorrow.png",
+    "27": "/assets/leela/states/27-selfless-service.png",
+    "28": "/assets/leela/states/28-apt-religion.png",
+    "29": "/assets/leela/states/29-irreligiosity.png",
+    "30": "/assets/leela/states/30-good-tendencies.png",
+    "31": "/assets/leela/states/31-plane-of-sanctity.png",
+    "32": "/assets/leela/states/32-plane-of-balance.png",
+    "33": "/assets/leela/states/33-plane-of-fragrance.png",
+    "34": "/assets/leela/states/34-plane-of-taste.png",
+    "35": "/assets/leela/states/35-purgatory.png",
+    "36": "/assets/leela/states/36-clarity-of-consciousness.png",
+    "37": "/assets/leela/states/37-true-awareness.png",
+    "38": "/assets/leela/states/38-plane-of-life-energy.png",
+    "39": "/assets/leela/states/39-plane-of-elimination.png",
+    "40": "/assets/leela/states/40-plane-of-circulation.png",
+    "41": "/assets/leela/states/41-human-plane.png",
+    "42": "/assets/leela/states/42-plane-of-fire.png",
+    "43": "/assets/leela/states/43-birth-of-man.png",
+    "44": "/assets/leela/states/44-ignorance.png",
+    "45": "/assets/leela/states/45-right-knowledge.png",
+    "46": "/assets/leela/states/46-conscience.png",
+    "47": "/assets/leela/states/47-plane-of-neutrality.png",
+    "48": "/assets/leela/states/48-solar-plane.png",
+    "49": "/assets/leela/states/49-lunar-plane.png",
+    "50": "/assets/leela/states/50-plane-of-austerity.png",
+    "51": "/assets/leela/states/51-earth.png",
+    "52": "/assets/leela/states/52-plane-of-violence.png",
+    "53": "/assets/leela/states/53-liquid-plane.png",
+    "54": "/assets/leela/states/54-spiritual-devotion.png",
+    "55": "/assets/leela/states/55-egotism.png",
+    "56": "/assets/leela/states/56-plane-of-primal-vibrations.png",
+    "57": "/assets/leela/states/57-gaseous-plane.png",
+    "58": "/assets/leela/states/58-plane-of-radiation.png",
+    "59": "/assets/leela/states/59-plane-of-reality.png",
+    "60": "/assets/leela/states/60-positive-intellect.png",
+    "61": "/assets/leela/states/61-negative-intellect.png",
+    "62": "/assets/leela/states/62-happiness.png",
+    "63": "/assets/leela/states/63-darkness.png",
+    "64": "/assets/leela/states/64-phenomenal-plane.png",
+    "65": "/assets/leela/states/65-plane-of-inner-space.png",
+    "66": "/assets/leela/states/66-plane-of-bliss.png",
+    "67": "/assets/leela/states/67-plane-of-cosmic-good.png",
+    "68": "/assets/leela/states/68-cosmic-consciousness.png",
+    "69": "/assets/leela/states/69-absolute-plane.png",
+    "70": "/assets/leela/states/70-true-nature.png",
+    "71": "/assets/leela/states/71-activity.png",
+    "72": "/assets/leela/states/72-inertia.png"
+  },
+  "hexagrams": {},
+  "trigrams": {},
+  "responsive": {
+    "/assets/leela/states/01-genesis.png": [
+      {
+        "path": "/assets/leela/states/01-genesis-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/01-genesis.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/02-illusion.png": [
+      {
+        "path": "/assets/leela/states/02-illusion-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/02-illusion.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/03-anger.png": [
+      {
+        "path": "/assets/leela/states/03-anger-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/03-anger.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/04-greed.png": [
+      {
+        "path": "/assets/leela/states/04-greed-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/04-greed.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/05-physical-plane.png": [
+      {
+        "path": "/assets/leela/states/05-physical-plane-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/05-physical-plane.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/06-delusion.png": [
+      {
+        "path": "/assets/leela/states/06-delusion-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/06-delusion.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/07-conceit.png": [
+      {
+        "path": "/assets/leela/states/07-conceit-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/07-conceit.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/08-avarice.png": [
+      {
+        "path": "/assets/leela/states/08-avarice-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/08-avarice.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/09-sensual-plane.png": [
+      {
+        "path": "/assets/leela/states/09-sensual-plane-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/09-sensual-plane.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/10-purification.png": [
+      {
+        "path": "/assets/leela/states/10-purification-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/10-purification.png",
+        "width": 606
+      }
+    ],
+    "/assets/leela/states/11-entertainment.png": [
+      {
+        "path": "/assets/leela/states/11-entertainment-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/11-entertainment.png",
+        "width": 606
+      }
+    ],
+    "/assets/leela/states/12-envy.png": [
+      {
+        "path": "/assets/leela/states/12-envy-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/12-envy.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/13-nullity.png": [
+      {
+        "path": "/assets/leela/states/13-nullity-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/13-nullity.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/14-astral-plane.png": [
+      {
+        "path": "/assets/leela/states/14-astral-plane-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/14-astral-plane.png",
+        "width": 606
+      }
+    ],
+    "/assets/leela/states/15-plane-of-fantasy.png": [
+      {
+        "path": "/assets/leela/states/15-plane-of-fantasy-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/15-plane-of-fantasy.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/16-jealousy.png": [
+      {
+        "path": "/assets/leela/states/16-jealousy-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/16-jealousy.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/17-mercy.png": [
+      {
+        "path": "/assets/leela/states/17-mercy-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/17-mercy.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/18-plane-of-joy.png": [
+      {
+        "path": "/assets/leela/states/18-plane-of-joy-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/18-plane-of-joy.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/19-plane-of-action.png": [
+      {
+        "path": "/assets/leela/states/19-plane-of-action-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/19-plane-of-action.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/20-charity.png": [
+      {
+        "path": "/assets/leela/states/20-charity-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/20-charity.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/21-atonement.png": [
+      {
+        "path": "/assets/leela/states/21-atonement-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/21-atonement.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/22-plane-of-dharma.png": [
+      {
+        "path": "/assets/leela/states/22-plane-of-dharma-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/22-plane-of-dharma.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/23-celestial-plane.png": [
+      {
+        "path": "/assets/leela/states/23-celestial-plane-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/23-celestial-plane.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/24-bad-company.png": [
+      {
+        "path": "/assets/leela/states/24-bad-company-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/24-bad-company.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/25-good-company.png": [
+      {
+        "path": "/assets/leela/states/25-good-company-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/25-good-company.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/26-sorrow.png": [
+      {
+        "path": "/assets/leela/states/26-sorrow-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/26-sorrow.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/27-selfless-service.png": [
+      {
+        "path": "/assets/leela/states/27-selfless-service-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/27-selfless-service.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/28-apt-religion.png": [
+      {
+        "path": "/assets/leela/states/28-apt-religion-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/28-apt-religion.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/29-irreligiosity.png": [
+      {
+        "path": "/assets/leela/states/29-irreligiosity-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/29-irreligiosity.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/30-good-tendencies.png": [
+      {
+        "path": "/assets/leela/states/30-good-tendencies-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/30-good-tendencies.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/31-plane-of-sanctity.png": [
+      {
+        "path": "/assets/leela/states/31-plane-of-sanctity-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/31-plane-of-sanctity.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/32-plane-of-balance.png": [
+      {
+        "path": "/assets/leela/states/32-plane-of-balance-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/32-plane-of-balance.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/33-plane-of-fragrance.png": [
+      {
+        "path": "/assets/leela/states/33-plane-of-fragrance-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/33-plane-of-fragrance.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/34-plane-of-taste.png": [
+      {
+        "path": "/assets/leela/states/34-plane-of-taste-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/34-plane-of-taste.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/35-purgatory.png": [
+      {
+        "path": "/assets/leela/states/35-purgatory-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/35-purgatory.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/36-clarity-of-consciousness.png": [
+      {
+        "path": "/assets/leela/states/36-clarity-of-consciousness-small.png",
+        "width": 305
+      },
+      {
+        "path": "/assets/leela/states/36-clarity-of-consciousness.png",
+        "width": 610
+      }
+    ],
+    "/assets/leela/states/37-true-awareness.png": [
+      {
+        "path": "/assets/leela/states/37-true-awareness-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/37-true-awareness.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/38-plane-of-life-energy.png": [
+      {
+        "path": "/assets/leela/states/38-plane-of-life-energy-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/38-plane-of-life-energy.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/39-plane-of-elimination.png": [
+      {
+        "path": "/assets/leela/states/39-plane-of-elimination-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/39-plane-of-elimination.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/40-plane-of-circulation.png": [
+      {
+        "path": "/assets/leela/states/40-plane-of-circulation-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/40-plane-of-circulation.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/41-human-plane.png": [
+      {
+        "path": "/assets/leela/states/41-human-plane-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/41-human-plane.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/42-plane-of-fire.png": [
+      {
+        "path": "/assets/leela/states/42-plane-of-fire-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/42-plane-of-fire.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/43-birth-of-man.png": [
+      {
+        "path": "/assets/leela/states/43-birth-of-man-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/43-birth-of-man.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/44-ignorance.png": [
+      {
+        "path": "/assets/leela/states/44-ignorance-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/44-ignorance.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/45-right-knowledge.png": [
+      {
+        "path": "/assets/leela/states/45-right-knowledge-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/45-right-knowledge.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/46-conscience.png": [
+      {
+        "path": "/assets/leela/states/46-conscience-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/46-conscience.png",
+        "width": 606
+      }
+    ],
+    "/assets/leela/states/47-plane-of-neutrality.png": [
+      {
+        "path": "/assets/leela/states/47-plane-of-neutrality-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/47-plane-of-neutrality.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/48-solar-plane.png": [
+      {
+        "path": "/assets/leela/states/48-solar-plane-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/48-solar-plane.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/49-lunar-plane.png": [
+      {
+        "path": "/assets/leela/states/49-lunar-plane-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/49-lunar-plane.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/50-plane-of-austerity.png": [
+      {
+        "path": "/assets/leela/states/50-plane-of-austerity-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/50-plane-of-austerity.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/51-earth.png": [
+      {
+        "path": "/assets/leela/states/51-earth-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/51-earth.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/52-plane-of-violence.png": [
+      {
+        "path": "/assets/leela/states/52-plane-of-violence-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/52-plane-of-violence.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/53-liquid-plane.png": [
+      {
+        "path": "/assets/leela/states/53-liquid-plane-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/53-liquid-plane.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/54-spiritual-devotion.png": [
+      {
+        "path": "/assets/leela/states/54-spiritual-devotion-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/54-spiritual-devotion.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/55-egotism.png": [
+      {
+        "path": "/assets/leela/states/55-egotism-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/55-egotism.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/56-plane-of-primal-vibrations.png": [
+      {
+        "path": "/assets/leela/states/56-plane-of-primal-vibrations-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/56-plane-of-primal-vibrations.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/57-gaseous-plane.png": [
+      {
+        "path": "/assets/leela/states/57-gaseous-plane-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/57-gaseous-plane.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/58-plane-of-radiation.png": [
+      {
+        "path": "/assets/leela/states/58-plane-of-radiation-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/58-plane-of-radiation.png",
+        "width": 606
+      }
+    ],
+    "/assets/leela/states/59-plane-of-reality.png": [
+      {
+        "path": "/assets/leela/states/59-plane-of-reality-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/59-plane-of-reality.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/60-positive-intellect.png": [
+      {
+        "path": "/assets/leela/states/60-positive-intellect-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/60-positive-intellect.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/61-negative-intellect.png": [
+      {
+        "path": "/assets/leela/states/61-negative-intellect-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/61-negative-intellect.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/62-happiness.png": [
+      {
+        "path": "/assets/leela/states/62-happiness-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/62-happiness.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/63-darkness.png": [
+      {
+        "path": "/assets/leela/states/63-darkness-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/63-darkness.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/64-phenomenal-plane.png": [
+      {
+        "path": "/assets/leela/states/64-phenomenal-plane-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/64-phenomenal-plane.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/65-plane-of-inner-space.png": [
+      {
+        "path": "/assets/leela/states/65-plane-of-inner-space-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/65-plane-of-inner-space.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/66-plane-of-bliss.png": [
+      {
+        "path": "/assets/leela/states/66-plane-of-bliss-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/66-plane-of-bliss.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/67-plane-of-cosmic-good.png": [
+      {
+        "path": "/assets/leela/states/67-plane-of-cosmic-good-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/67-plane-of-cosmic-good.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/68-cosmic-consciousness.png": [
+      {
+        "path": "/assets/leela/states/68-cosmic-consciousness-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/68-cosmic-consciousness.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/69-absolute-plane.png": [
+      {
+        "path": "/assets/leela/states/69-absolute-plane-small.png",
+        "width": 302
+      },
+      {
+        "path": "/assets/leela/states/69-absolute-plane.png",
+        "width": 605
+      }
+    ],
+    "/assets/leela/states/70-true-nature.png": [
+      {
+        "path": "/assets/leela/states/70-true-nature-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/70-true-nature.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/71-activity.png": [
+      {
+        "path": "/assets/leela/states/71-activity-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/71-activity.png",
+        "width": 607
+      }
+    ],
+    "/assets/leela/states/72-inertia.png": [
+      {
+        "path": "/assets/leela/states/72-inertia-small.png",
+        "width": 303
+      },
+      {
+        "path": "/assets/leela/states/72-inertia.png",
+        "width": 607
+      }
+    ]
+  }
+}

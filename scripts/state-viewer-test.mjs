@@ -39,7 +39,8 @@ assert.throws(()=>leelaMarkup(catalog,73),/catalogue/);
 assert.equal(imageMarkup(null,'optional'),'');
 assert.equal(safeAsset('javascript:alert(1)'),null);assert.equal(safeAsset('/assets/../private.png'),null);
 assert.match(imageMarkup('/assets/iching/animals/horse.png','Horse'),/horse.png/);
-assert.doesNotMatch(leelaMarkup(catalog,72),/<img/);
+assert.match(leelaMarkup(catalog,72),/72-inertia.png/);
+const noArt=structuredClone(catalog);noArt.stateViews[71].visualIdentity.imageAsset=null;assert.doesNotMatch(leelaMarkup(noArt,72),/<img/);
 for(const view of catalog.stateViews.filter(v=>!v.traditionalReference)){
   const markup=leelaMarkup(catalog,view.identity.stateId);
   assert.doesNotMatch(markup,/No traditional transition has been curated/);
@@ -65,7 +66,7 @@ globalThis.fetch=async()=>{
   return {ok:true,json:async()=>catalog};
 };
 installStateViewer({preview:true});
-const click=async(dataset)=>{const button={dataset,isConnected:true,hasAttribute:name=>name==='data-view-state'&&dataset.viewState!==undefined,focus(){restoreCount++;}};await listener({target:{closest:()=>button},preventDefault(){}});};
+const click=async(dataset)=>{const button={dataset,closest:()=>null,isConnected:true,hasAttribute:name=>name==='data-view-state'&&dataset.viewState!==undefined,focus(){restoreCount++;}};await listener({target:{closest:()=>button},preventDefault(){}});};
 await click({viewState:'55'});assert.match(activeDialog.querySelector('.state-view-content').innerHTML,/unavailable/);
 fetchMode='ok';await click({viewState:'55'});assert.equal(loadCount,2);assert.match(activeDialog.querySelector('.state-view-content').innerHTML,/Ahamkara/);
 await click({viewState:'3'});assert.equal(loadCount,2);assert.match(activeDialog.querySelector('.state-view-content').innerHTML,/Anger/);
@@ -73,7 +74,7 @@ const img={tagName:'IMG',hidden:false};activeDialog.handlers.error({target:img})
 await click({viewHex:'5',primary:'7',resulting:'5',changing:'2',role:'resulting'});assert.match(activeDialog.querySelector('.state-view-content').innerHTML,/36 ·/);
 activeDialog.close();assert.equal(activeDialog,null);assert.equal(restoreCount,1);
 // Tapping card text/artwork/padding resolves its button, without a CSS overlay.
-const cardButton={dataset:{viewState:'3'},isConnected:true,hasAttribute:()=>true,focus(){restoreCount++;}};
+const cardButton={closest:()=>null,dataset:{viewState:'3'},isConnected:true,hasAttribute:()=>true,focus(){restoreCount++;}};
 const card={querySelector:()=>cardButton};
 const cardTarget={closest:selector=>selector==='.local-state'?card:null};
 await listener({target:cardTarget,preventDefault(){}});

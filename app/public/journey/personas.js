@@ -1,5 +1,5 @@
-import {esc,createParagraphRenderer} from './text.js?v=300d94877a81596b';
-import {personaAttributesSummary,personaFieldsMarkup} from './persona-fields.js?v=300d94877a81596b';
+import {esc,createParagraphRenderer} from './text.js?v=7a793bf98b8ae671';
+import {personaAttributesSummary,personaFieldsMarkup} from './persona-fields.js?v=7a793bf98b8ae671';
 
 export const availablePersonas=personas=>personas.filter(p=>!p.personaArchived);
 export const personaEntryRoute=()=> 'personas';

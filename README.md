@@ -526,3 +526,12 @@ Startup installs these alongside the existing references; readings use PostgreSQ
 without further source searches. UI readings suppress repeated paragraphs and
 questions within an encounter, while preserving saved responses. See
 [reference corpus](docs/reference-corpus.md) for edition and update details.
+
+## Restricted card preview
+
+The card UI, deployment isolation, API mapping, asset coverage and acceptance
+status for the unmerged preview branch are documented in
+[restricted preview](docs/restricted-preview.md). Its separate server mode mounts
+only `/preview`, gates the UI and API, and checks the isolated database before
+startup writes. Use `deployment/preview/Dockerfile` for that service; this does
+not reconfigure the production deployment.

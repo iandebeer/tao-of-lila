@@ -1,0 +1,135 @@
+# Restricted Leela preview
+
+Implementation branch: `codex/restricted-leela-preview`.
+Base: `cabc44e91bc8946c97ce9ab93149ca892e20210d` on
+`codex/separate-category-of-tao`; this was the current authoritative checkout.
+No merge to `main` is part of this work. Existing pamphlet edits are excluded.
+
+## Screen and API map
+
+| UI | Existing contract | Persistence / guard |
+| --- | --- | --- |
+| Persona circle / creation / avatar | GET/POST `/personas`, POST `/personas/avatar`, POST `/personas/:id/select` | Player ownership; accepted avatar saved only with Persona |
+| Returning Persona | GET `/game`, GET `/journey-session` | Server session selection; separate preview bearer storage |
+| Question | journey commands `question`, `draft`, `begin` | Persona ID and expected revision; immutable after begin |
+| One yarrow line | journey command `line` | Saved complete line; no browser sampling or stateless journey casting |
+| Tile / Continue casting | GET `/journey-session`; presentation-only `#tile` | No rollback, reseeding or extra mutation |
+| Result / saved reading | `result`, `interpretation`, POST `/game/contemplation/:eventId` | Existing event, persisted reading and retry flow; no request on flip or detail navigation |
+| Trigram / resulting / line texts | `/state-views`, static `/journey/deck-assets.json` | Binary IDs, bilingual sources; no game writes |
+| Die / journal | `reflection`, `journal`, `movement`, `acknowledge` | Existing reading gate; engine final destination; revision rejects repeated acknowledgment |
+| Private casting | existing `/casting/*`, `/private-casting/interpret` | Memory only; no Persona/question/journal writes |
+
+The Persona panel returns to the existing question/reflection forms. It never
+edits finalized questions. Historical questions and outcomes remain attached to
+saved game events, with the existing Persona question audit. There is no new
+schema or historical question migration in this branch.
+
+The primary card's strip stays resulting → changing lines → board movement on
+all widths. The die opens reflection and the existing acknowledgment flow;
+inspection alone cannot commit movement. Zero shows Stay here. Acknowledgment
+returns the final engine-resolved tile, including snakes and ladders.
+
+## Art and interaction
+
+All 72 Leela fronts were found in Ian's local
+`~/Downloads/Tao_of_Lila_72_Individual_Tiles` archive. Its `tile-catalog.json`
+accounts for IDs 1–72. Web PNGs preserve the originals' proportions, with
+1000-pixel and 500-pixel maximum dimensions and responsive image selection.
+Seed identities and board rules are unchanged. Some approved art labels differ
+from the canonical engine names (for example Genesis/Birth and Inertia/Tamas);
+images retain the approved lettering, while accessible labels and references
+retain the engine identity.
+
+**Still missing:** the approved Chinese/Taoist 64-hexagram deck, eight trigram
+fronts, and their `deck.json`. The supplied local folder has Leela tiles only.
+Reference figures are visibly labeled as such; they are not replacement art.
+Supply those PNGs keyed by binary IDs through `deck-assets.json` (`hexagrams`
+0–63 and `trigrams` 0–7). No image is chosen by name or guessed coordinates.
+The HTML trigram plaques are independently clickable below the art area;
+final alignment against the approved complete deck still needs visual review.
+
+Double-click toggles; right swipe reveals text, left restores art. Trackpad
+wheel gestures lock their initial axis and latch through momentum. Vertical
+scrolling stays inside the reverse, with top/bottom scroll buttons. The flip
+button supports keyboard activation. Reduced-motion settings are respected.
+Casting displays an aggregate counted group from saved engine totals, not
+invented round bundles; six line positions remain quiet until cast.
+
+## Isolated deployment
+
+**Not yet deployed.** `https://leela.day/preview` currently serves the landing
+site's public fallback. Railway production remains `web` + Postgres in
+`brilliant-flexibility`, with `web` connected to `main`. No production service,
+database, DNS, route or environment variable has been changed.
+
+1. Create a separate Railway project/environment and a **fresh**, empty Postgres
+   service. Set its database name to `leela_preview`; do not clone production.
+2. Create a separate web service from this branch, using
+   `deployment/preview/Dockerfile`. Its entry point refuses to start without
+   `LEELA_PREVIEW=1`, `DATABASE_URL` and a random `PREVIEW_ACCESS_KEY` of at least
+   32 characters. Use an independently generated invitation code and separate
+   AI secrets. No production account/data/secrets are copied.
+3. The Haskell process verifies `current_database() = 'leela_preview'` **before
+   migrations or writes**. Every `/preview` UI/asset/API request requires an
+   eight-hour signed, HttpOnly, Secure, SameSite=Strict invitation cookie.
+   Unprefixed APIs return 404; `/health` exposes only gate health.
+4. Give the isolated service its own Railway HTTPS origin. Set that origin as
+   `PREVIEW_ORIGIN` in the preview Worker's configuration. Never use
+   `play.leela.day` as this origin.
+5. With authorized Cloudflare access, create Access applications covering
+   `leela.day/preview` and `leela.day/preview/*`, allowing only Ian's approved
+   tester email list. Enable the email one-time-code identity provider if needed.
+   No public/bypass policy. Keep the origin invitation gate enabled too.
+6. Deploy `deployment/preview/worker.mjs` with its accompanying `wrangler.toml`.
+   Only the exact path and descendants are routed; workers.dev and version
+   preview URLs are disabled. The landing and reading Pages projects are not
+   replaced. All preview responses disable caching and indexing.
+7. Test the deployed HTTPS entry, sign-in, assets, API denial, direct-origin gate,
+   refresh, deep links and persona isolation before sending invitations.
+
+Ian signs into Cloudflare Access using an approved email, enters the separately
+provided preview invitation code, and creates/signs into a **preview** game
+account. The game still uses its existing user-ID/password contract.
+
+Cloudflare routing access, approved deck files and live preview AI configuration
+remain outstanding. Hardware Safari and physical trackpad testing are pending.
+
+## Verification and click-through
+
+Run `cabal test`, the existing Node journey/persona/cache/reading checks, and
+`node scripts/card-interactions-test.mjs`. The stricter asset check,
+`node scripts/card-interactions-test.mjs --require-complete`, deliberately fails
+until all 64 + 8 fronts are supplied.
+
+Local validation used a separate PostgreSQL 16 cluster bound to loopback on
+port 55439. Persona/admin persistence tests used separate disposable databases.
+Persona and journey HTTP tests ran through the real gated `/preview` API.
+The journey test now verifies the reading gate; its optional
+`TAO_JOURNEY_TEST_DB` fixture is restricted to a loopback database explicitly
+named `leela_preview`. It inserts a clearly labeled test reading only there,
+then exercises journal persistence, movement and duplicate acknowledgment.
+It does **not** validate live AI quality or claim a provider call occurred.
+`LEELA_PREVIEW_TEST_COOKIE` supplies an invitation cookie for gated HTTP tests.
+
+Browser acceptance so far: invitation entry; signup; `?` Persona creation;
+real tile; card text; Persona recovery after refresh. Automated tests cover
+59 Wind left / Water right, both touch directions, vertical lock, trackpad
+momentum, sorted bilingual changing lines, six-line resumption and saved
+reading reuse. These automated checks do not substitute for physical iPhone,
+Mac Safari, or two-finger hardware tests.
+
+Click-through: enter the restricted preview → signup → `?` → create Persona
+(optionally Generate, Accept, save) → Begin casting → pose/edit question →
+cast one line → View tile → refresh → Continue casting → finish six → open
+primary reading → inspect each trigram and return → inspect resulting and
+changing lines → die → saved reflection → acknowledge → final destination.
+Flip twice and reload to check the persisted reading is reused.
+
+## Rollback
+
+Remove only the two preview Worker routes; this restores the existing Pages
+fallback at that path. Disable the two preview Access applications only after
+removing the routes. Revert/redeploy the isolated preview service to a prior
+preview commit when needed; rotate its invitation code to revoke cookies.
+Delete only the isolated preview project/database when no longer needed.
+No production rollback or production database action is necessary.
