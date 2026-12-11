@@ -61,7 +61,7 @@ invented round bundles; six line positions remain quiet until cast.
 `leela-restricted-preview` (`f5a511df-eea7-407c-97f0-63d39b0e950f`), environment
 `preview` (`6d5b544b-787a-44d8-873d-d552d31b8f2e`). Its new database is named
 `leela_preview`; web service `4692de8c-ae09-4b9e-bc31-2ee59b42a3a2` is pinned
-to implementation commit `7c30f55bb695db6cf6df24682bad08cf0c1b4cde`.
+to application commit `da37a6cd0461b77cf11e8329e427f28a1986a7cb` (healthy).
 The origin is gated at
 `https://preview-web-preview-e7b45785.up.railway.app/preview`.
 Origin health is confirmed: the gate returns 401 for anonymous preview UI/API
@@ -72,8 +72,8 @@ the four user-approved email addresses. Anonymous preview API requests redirect
 to Access; landing, reading and production game health remain available.
 The Worker route is awaiting Cloudflare’s GitHub connection.
 
- `https://leela.day/preview` currently serves the landing
-site's public fallback. Railway production remains `web` + Postgres in
+`https://leela.day/preview` currently serves the landing site fallback behind
+Cloudflare Access; the game router has not yet been published. Railway production remains `web` + Postgres in
 `brilliant-flexibility`, with `web` connected to `main`. No production game service, database, DNS or environment variable has been
 changed. The only live host rule added so far is the preview Access application.
 
@@ -109,8 +109,9 @@ account. The game still uses its existing user-ID/password contract.
 Cloudflare dashboard access is now available and Zero Trust Free was activated
 by Ian. The four-email policy is active; publishing the router awaits GitHub sign-in.
 Approved deck files and the final routed browser acceptance remain outstanding. Ian approved copying
-the local development OpenAI key into the isolated preview service; it is set
-server-side and takes effect with the next preview deployment. Hardware Safari and physical trackpad testing are pending.
+the local development OpenAI key into the isolated preview service; it is set server-side and included in the healthy preview deployment.
+Signed-in remote acceptance is waiting for explicit permission to use the
+preview-only invitation code; no production credential or data is involved. Hardware Safari and physical trackpad testing are pending.
 
 ## Verification and click-through
 
