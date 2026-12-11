@@ -57,7 +57,7 @@ invented round bundles; six line positions remain quiet until cast.
 
 ## Isolated deployment
 
-**Deployment in progress.** The new isolated Railway project is
+**Restricted preview deployed, 11 December 2026.** The new isolated Railway project is
 `leela-restricted-preview` (`f5a511df-eea7-407c-97f0-63d39b0e950f`), environment
 `preview` (`6d5b544b-787a-44d8-873d-d552d31b8f2e`). Its new database is named
 `leela_preview`; web service `4692de8c-ae09-4b9e-bc31-2ee59b42a3a2` is pinned
@@ -70,12 +70,22 @@ requests, and unprefixed `/game` returns 404. Cloudflare Access application
 descendants with policy `f3dd7f3e-d1f5-48f4-839c-12d496f8a734`, containing only
 the four user-approved email addresses. Anonymous preview API requests redirect
 to Access; landing, reading and production game health remain available.
-The Worker route is awaiting Cloudflare’s GitHub connection.
+Cloudflare Worker `leela-restricted-preview` was published from preview branch
+commit `e3abfe8`; build `b8111d91` uploaded the router and deployed its triggers.
+Active Worker version `4f7c8088` is Ready and receives 100% of its routed traffic.
+The refreshed Domains screen confirms exactly `leela.day/preview` and
+`leela.day/preview/*`. Both workers.dev and version preview URL switches are off.
+GitHub App installation is limited to `iandebeer/tao-of-lila`; automatic builds
+now select `codex/restricted-leela-preview`. The build also explicitly checks out
+that branch before invoking Wrangler with the preview configuration.
 
-`https://leela.day/preview` currently serves the landing site fallback behind
-Cloudflare Access; the game router has not yet been published. Railway production remains `web` + Postgres in
+`https://leela.day/preview` now routes to the isolated game behind Cloudflare
+Access and the origin invitation gate. Railway production remains `web` + Postgres in
 `brilliant-flexibility`, with `web` connected to `main`. No production game service, database, DNS or environment variable has been
-changed. The only live host rule added so far is the preview Access application.
+changed. Only the preview Access application and the two preview Worker routes were added.
+Anonymous GETs to preview UI, assets and API, plus an API POST, return 302 to
+Access. Direct origin preview access returns 401 and unprefixed `/game` returns
+404. Landing, reading and production game health returned 200 after deployment.
 
 1. Create a separate Railway project/environment and a **fresh**, empty Postgres
    service. Set its database name to `leela_preview`; do not clone production.
@@ -107,7 +117,7 @@ provided preview invitation code, and creates/signs into a **preview** game
 account. The game still uses its existing user-ID/password contract.
 
 Cloudflare dashboard access is now available and Zero Trust Free was activated
-by Ian. The four-email policy is active; publishing the router awaits GitHub sign-in.
+by Ian. The four-email policy and restricted router are active.
 Approved deck files and the final routed browser acceptance remain outstanding. Ian approved copying
 the local development OpenAI key into the isolated preview service; it is set server-side and included in the healthy preview deployment.
 Signed-in remote acceptance is waiting for explicit permission to use the
@@ -150,7 +160,7 @@ Flip twice and reload to check the persisted reading is reused.
 ## Rollback
 
 Remove only the two preview Worker routes; this restores the existing Pages
-fallback at that path. Disable the two preview Access applications only after
+fallback at that path. Disable the preview Access application only after
 removing the routes. Revert/redeploy the isolated preview service to a prior
 preview commit when needed; rotate its invitation code to revoke cookies.
 Delete only the isolated preview project/database when no longer needed.
