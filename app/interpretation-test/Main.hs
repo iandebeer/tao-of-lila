@@ -45,7 +45,7 @@ usage = unlines
   , "King Wen numbers: 1..64. Source-text corpus: all 64 hexagrams (Chinese and James Legge)."
   , "Leela state defaults to 1. Run from the repository root."
   , "--dry-run prints context JSON without an API key or network request."
-  , "Live mode uses OPENAI_API_KEY and OPENAI_MODEL (default: gpt-5-mini)."
+  , "Live mode uses OPENAI_API_KEY and OPENAI_MODEL (default: gpt-6.1-terra)."
   , "No database, login, casting ceremony, or game movement is needed."
   ]
 
@@ -91,7 +91,7 @@ resolveProvider = do
   case apiKey of
     Just key | not (null key) -> openAIContemplationModel OpenAIConfig
       { openAIApiKey = T.pack key
-      , openAIModelName = maybe "gpt-5-mini" T.pack model
+      , openAIModelName = maybe "gpt-6.1-terra" T.pack model
       , openAIMaxOutputTokens = 4000
       , openAIInputCostMicrosPerMillion = 0
       , openAICachedInputCostMicrosPerMillion = 0

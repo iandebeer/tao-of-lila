@@ -88,7 +88,7 @@ resolveContemplationModel = do
     Nothing -> pure disabledContemplationModel
     Just key -> openAIContemplationModel OpenAIConfig
       { openAIApiKey = T.pack key
-      , openAIModelName = T.pack (maybe "gpt-5-mini" id modelName)
+      , openAIModelName = T.pack (maybe "gpt-6.1-terra" id modelName)
       , openAIMaxOutputTokens = maxOutput
       , openAIInputCostMicrosPerMillion = inputRate
       , openAICachedInputCostMicrosPerMillion = cachedInputRate

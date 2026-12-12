@@ -130,8 +130,12 @@ at startup; each AI request selects its tile, primary/resulting hexagrams and a
 bounded Bhagavad Gita background excerpt. No reference website is contacted
 at runtime. See [reference corpus](docs/reference-corpus.md).
 The **Contemplate this casting** action is deliberately separate and requires
-`OPENAI_API_KEY`; `OPENAI_MODEL` defaults to `gpt-5-mini`. The Responses API is
+`OPENAI_API_KEY`; `OPENAI_MODEL` defaults to `gpt-6.1-terra`. The Responses API is
 called with provider storage disabled, and never calculates casting mechanics.
+A provider model/access failure is reported as a reading service configuration
+issue, separately from a temporary outage or rate limit. Retrying interpretation
+uses the existing casting; it does not require another casting. Diagnostic logs
+record only a controlled category and HTTP status, never raw provider errors.
 
 Model usage, latency, success, and cost estimates are recorded in
 `llm_requests`. Cost estimates default to zero until deployment-specific rates
@@ -190,7 +194,7 @@ cabal run tao-of-lila-interpretation-test -- 11 36 "How can I retain my innocenc
 ```
 
 Live mode requires `OPENAI_API_KEY` in the environment and uses `OPENAI_MODEL`
-(default `gpt-5-mini`). It makes one model request using the same structured
+(default `gpt-6.1-terra`). It makes one model request using the same structured
 context, prompt, response schema, and provider adapter as journey contemplation.
 It prints the interpretation and token usage. It does not create a game event,
 move a player, or write database records. Normal API token charges apply; this

@@ -18,7 +18,7 @@ import qualified Data.Aeson.KeyMap as KM
 import Data.Bits (testBit, xor)
 import qualified Data.Text.Encoding as TE
 import qualified Data.ByteString.Lazy as LBS
-import Interpretation.OpenAI (decodeContemplationResponse, requestValue, OpenAIConfig (..))
+import Interpretation.OpenAI (readingProviderFailure, decodeContemplationResponse, requestValue, OpenAIConfig (..))
 import Domain.Types
   ( DomainData (..)
   , Hexagram (..)
@@ -169,6 +169,9 @@ main = do
   assert "avatar generation needs more than a name" (isLeft (avatarPrompt draft {P.draftDescription="",P.draftContext="",P.draftAttributes=[P.PersonaAttribute "place" Null P.PlayerSpecified []]}))
   assert "generated image can be accepted as a persistent avatar" (decodeAvatar "portrait" "{\"data\":[{\"b64_json\":\"AAAA\"}]}" == Right (P.Avatar "portrait" (Just "data:image/png;base64,AAAA")))
   assert "missing generated image is rejected" (isLeft (decodeAvatar "portrait" "{\"data\":[]}"))
+  let (readingCategory, readingMessage) = readingProviderFailure 404 "{\"error\":{\"code\":\"model_not_found\",\"message\":\"PRIVATE QUESTION\"}}"
+  assert "reading model 404 is a service configuration issue with unchanged casting" (readingCategory == "model_access" && "Your casting is unchanged" `T.isInfixOf` readingMessage && not ("PRIVATE QUESTION" `T.isInfixOf` readingMessage))
+  assert "reading provider outage and rate limits are distinct" (fst (readingProviderFailure 503 "{}") == "provider_unavailable" && fst (readingProviderFailure 429 "{}") == "rate_limit")
   let providerFailure status message = avatarProviderFailure status (encode (object ["error" .= object ["message" .= (message :: T.Text)]]))
   assert "avatar organization verification is distinguished from timeouts" (avatarFailureCode (providerFailure 403 "Your organization must be verified") == "organization_verification")
   assert "retired image model is identified" (avatarFailureCode (providerFailure 400 "This model was retired") == "retired_model")

@@ -2,6 +2,7 @@
 
 module Interpretation.OpenAI
   ( OpenAIConfig (..)
+  , readingProviderFailure
   , requestValue
   , decodeContemplationResponse
   , openAIContemplationModel
@@ -11,11 +12,13 @@ where
 import Control.Exception (throwIO, try)
 import Control.Monad (unless)
 import Data.Aeson
-  ( FromJSON (..), toJSON, Value, eitherDecode, eitherDecodeStrict', encode, object, withObject
+  ( FromJSON (..), toJSON, Value (..), eitherDecode, eitherDecodeStrict', encode, object, withObject
   , (.:), (.:?), (.!=), (.=)
   )
 import qualified Data.ByteString.Lazy as LBS
 import Data.Aeson.Types (Parser)
+import qualified Data.Aeson.KeyMap as KM
+import System.IO (hPutStrLn, stderr)
 import Data.Text (Text)
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as TE
@@ -47,6 +50,7 @@ openAIContemplationModel config = do
     let request =
           baseRequest
             { method = "POST"
+            , checkResponse = \_ _ -> pure ()
             , requestHeaders =
                 [ ("authorization", "Bearer " <> TE.encodeUtf8 (openAIApiKey config))
                 , ("content-type", "application/json")
@@ -60,7 +64,7 @@ openAIContemplationModel config = do
       Right value -> pure value
     finished <- getCurrentTime
     if statusCode (responseStatus response) < 200 || statusCode (responseStatus response) >= 300
-      then throwIO (ModelError ("Reading service request failed (HTTP " <> T.pack (show (statusCode (responseStatus response))) <> "). Please try again."))
+      then reportProviderFailure (statusCode (responseStatus response)) (responseBody response)
       else case eitherDecode (responseBody response) of
         Left message -> throwIO (ModelError (responseFailureMessage message))
         Right envelope -> do
@@ -241,10 +245,37 @@ estimateCost config usage =
 
 -- HttpException may contain the request headers; never expose credentials.
 transportFailure :: HttpException -> IO a
-transportFailure exception = throwIO (ModelError message)
+transportFailure exception = case exception of
+  HttpExceptionRequest _ (StatusCodeException response body) -> reportProviderFailure (statusCode (responseStatus response)) (LBS.fromStrict body)
+  _ -> throwIO (ModelError message)
   where
     message = case exception of
       HttpExceptionRequest _ ResponseTimeout -> "The reading service took longer than 120 seconds to respond. Please try again."
       HttpExceptionRequest _ ConnectionTimeout -> "The connection to the reading service timed out. Check your connection or proxy settings."
       HttpExceptionRequest _ (ConnectionFailure _) -> "The connection to the reading service failed during network or TLS setup. Check your connection and certificate configuration."
       _ -> "The connection to the reading service was interrupted. Please try again."
+
+-- Classify only controlled fields; never expose or log raw question/persona data
+-- echoed by the provider, nor the credential-bearing HTTP request.
+readingProviderFailure :: Int -> LBS.ByteString -> (Text, Text)
+readingProviderFailure status body
+  | status == 401 = failure "credentials" "The AI reading service credentials need attention."
+  | mentions "insufficient_quota" || mentions "billing" || mentions "hard_limit" = failure "quota" "The AI reading service has reached its provider usage limit."
+  | status == 404 || status == 403 || mentions "model_not_found" || mentions "retired" || mentions "deprecated" = failure "model_access" "The AI reading service's configured model is unavailable or inaccessible. This is a service configuration issue; retrying the same request will not resolve it."
+  | status == 429 = failure "rate_limit" "The AI reading service is busy. Wait a little before retrying the interpretation."
+  | status >= 500 = failure "provider_unavailable" "The AI reading provider is temporarily unavailable. Retry the interpretation later."
+  | otherwise = failure "invalid_request" "The AI reading service rejected the interpretation request. The service configuration needs attention."
+  where
+    fields = case eitherDecode body of
+      Right (Object root) -> case KM.lookup "error" root of Just (Object value) -> value; _ -> KM.empty
+      _ -> KM.empty
+    field key = case KM.lookup key fields of Just (String value) -> T.toCaseFold value; _ -> ""
+    details = T.intercalate " " [field "code", field "type", field "message"]
+    mentions value = value `T.isInfixOf` details
+    failure category message = (category, message <> " Your casting is unchanged; you do not need to cast again.")
+
+reportProviderFailure :: Int -> LBS.ByteString -> IO a
+reportProviderFailure status body = do
+  let (category, message) = readingProviderFailure status body
+  hPutStrLn stderr ("reading_provider_failure status=" <> show status <> " category=" <> T.unpack category)
+  throwIO (ModelError message)

@@ -138,7 +138,7 @@ API startup; review and back it up before upgrading a deployment with valuable d
 | `PORT` | Defaults to `8080`. |
 | `DATABASE_URL` | Defaults to `postgresql://tao:tao@localhost:5432/tao_of_lila`. |
 | `OPENAI_API_KEY` | Enables optional external contemplation; absent means a disabled model adapter. |
-| `OPENAI_MODEL` | Current code default is `gpt-5-mini`; this is a source default, not a model recommendation. |
+| `OPENAI_MODEL` | Current code default is `gpt-6.1-terra`; this is a source default, not a model recommendation. |
 | `OPENAI_INPUT_COST_MICROS_PER_MILLION` | Configured input-cost estimate; defaults to zero. |
 | `OPENAI_CACHED_INPUT_COST_MICROS_PER_MILLION` | Configured cached-input estimate; defaults to zero. |
 | `OPENAI_OUTPUT_COST_MICROS_PER_MILLION` | Configured output-cost estimate; defaults to zero. |
