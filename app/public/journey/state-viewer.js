@@ -1,6 +1,6 @@
-import {appPath} from './paths.js?v=2b4a81cecdfeb8dd';
-import {cardShell,installCardGestures} from './card-shell.js?v=2b4a81cecdfeb8dd';
-import {esc,paragraphs,createParagraphRenderer} from './text.js?v=2b4a81cecdfeb8dd';
+import {appPath} from './paths.js?v=06a13a130bc99f36';
+import {cardShell,installCardGestures} from './card-shell.js?v=06a13a130bc99f36';
+import {esc,paragraphs,createParagraphRenderer} from './text.js?v=06a13a130bc99f36';
 
 export function safeAsset(path){return typeof path==='string' && /^\/assets\/[a-zA-Z0-9_./-]+$/.test(path) && !path.includes('..')?path:null;}
 export function imageMarkup(path,alt){const safe=safeAsset(path);return safe?`<img class="state-art" src="${esc(appPath(safe))}" alt="${esc(alt)}" loading="lazy">`:'';}
@@ -112,7 +112,7 @@ export function changingLineMarkup(catalog,selection,context=null){
 export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=>'',getEncounter=()=>null}={}){
   let catalogPromise,dialog,opener,request=0,currentSelection=null,activeEncounter=null;
   installCardGestures();
-  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=2b4a81cecdfeb8dd':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
+  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=06a13a130bc99f36':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
   const close=()=>dialog?.close();
   document.addEventListener('click',async event=>{
     // Resolve the card's real button so text, artwork and padding all open

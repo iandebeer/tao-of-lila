@@ -1,18 +1,18 @@
-import {diaryCover,installDiaryGestures,latestReading} from './diary.js?v=2b4a81cecdfeb8dd';
-import {horizontalFlip} from './card-shell.js?v=2b4a81cecdfeb8dd';
-import {appPath} from './paths.js?v=2b4a81cecdfeb8dd';
-import {createPrivateCasting} from './private-casting.js?v=2b4a81cecdfeb8dd';
-import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=2b4a81cecdfeb8dd';
-import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=2b4a81cecdfeb8dd';
-import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=2b4a81cecdfeb8dd';
-import {localStateField} from './local-field.js?v=2b4a81cecdfeb8dd';
-import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail} from './state-viewer.js?v=2b4a81cecdfeb8dd';
-import {api} from './api.js?v=2b4a81cecdfeb8dd';
-import {createInterpretationFlow} from './interpretation-flow.js?v=2b4a81cecdfeb8dd';
-import {journey,preview,scenario} from './service.js?v=2b4a81cecdfeb8dd';
-import {scenarios} from './demo.js?v=2b4a81cecdfeb8dd';
-import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=2b4a81cecdfeb8dd';
-import {mountJourneyCeremony} from './ceremony.js?v=2b4a81cecdfeb8dd';
+import {diaryCover,installDiaryGestures,latestReading,diarySelection} from './diary.js?v=06a13a130bc99f36';
+import {horizontalFlip} from './card-shell.js?v=06a13a130bc99f36';
+import {appPath} from './paths.js?v=06a13a130bc99f36';
+import {createPrivateCasting} from './private-casting.js?v=06a13a130bc99f36';
+import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=06a13a130bc99f36';
+import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=06a13a130bc99f36';
+import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=06a13a130bc99f36';
+import {localStateField} from './local-field.js?v=06a13a130bc99f36';
+import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail} from './state-viewer.js?v=06a13a130bc99f36';
+import {api} from './api.js?v=06a13a130bc99f36';
+import {createInterpretationFlow} from './interpretation-flow.js?v=06a13a130bc99f36';
+import {journey,preview,scenario} from './service.js?v=06a13a130bc99f36';
+import {scenarios} from './demo.js?v=06a13a130bc99f36';
+import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=06a13a130bc99f36';
+import {mountJourneyCeremony} from './ceremony.js?v=06a13a130bc99f36';
 const main=document.querySelector('main'), nav=document.querySelector('#navigation'), status=document.querySelector('#status');
 const interpretationFlow=createInterpretationFlow(journey);
 const privateCasting=createPrivateCasting();
@@ -78,9 +78,9 @@ function savedReading(){
   return `<section class="diary-paper"><h1>Saved AI interpretation</h1><p>${esc(event.createdAt?.slice(0,10))} · Encounter ${event.eventId}</p>${questionDisplay(event.question)}${reading(event.interpretation)}${buttons(action('diary-cover','Return to diary'))}</section>`;
 }
 function diary(){
-  const p=activePersona(),id=Number(location.hash.split('/')[1]),events=data.history||[],event=events.find(e=>e.eventId===id)||events[0],index=events.indexOf(event);
-  const current=event?.eventId===w().workflowEventId,editableQuestion=stage()==='question',editableReflection=current&&stage()==='reflection';
-  return `<section class="diary-open" data-diary-surface data-diary-open aria-label="${esc(p.personaName)} diary"><header class="diary-toolbar"><h1>${esc(p.personaName)} · Diary</h1>${action('diary-cover','Close diary',true)}</header><details class="diary-paper"><summary>Inside cover · Persona description</summary><form id="diary-description"><label for="inside-cover">About this persona</label><textarea id="inside-cover">${esc(p.personaDescription||'')}</textarea><button>Save description</button></form>${action('diary-edit','Edit first-page profile',true)}${fieldError}</details><nav class="diary-index" aria-label="Dated encounter index">${events.map(e=>`<a href="#diary/${e.eventId}" ${e===event?'aria-current="page"':''}>${esc(e.createdAt?.slice(0,10))} · Encounter ${e.eventId}</a>`).join('')||'<p>Your first encounter is ahead.</p>'}</nav><article class="diary-paper"><h2>${event?`${esc(event.createdAt?.slice(0,10))} · Encounter ${event.eventId}`:'A new encounter'}</h2>${editableQuestion?question():event?`<h3>Question</h3><p class="journal-text">${esc(event.question)}</p>`:buttons(action('resume','Continue journey'))}${editableReflection?reflection():event?`<h3>Your reflection</h3><p class="journal-text">${esc(event.journal||'No reflection recorded.')}</p>`:''}${event?.interpretation?`<details><summary>Saved AI interpretation</summary>${reading(event.interpretation)}</details>`:''}</article><nav class="diary-pagination" aria-label="Diary pages">${events[index+1]?`<a href="#diary/${events[index+1].eventId}">Previous</a>`:''}${events[index-1]?`<a href="#diary/${events[index-1].eventId}">Next</a>`:''}${action('resume','Continue journey',true)}</nav></section>`;
+  const p=activePersona(),events=data.history||[],{hasDraft,draft:showDraft,event}=diarySelection(events,stage(),location.hash.split('/')[1]),index=events.indexOf(event);
+  const current=event?.eventId===w().workflowEventId,editableQuestion=showDraft&&stage()==='question',editableReflection=current&&stage()==='reflection';
+  return `<section class="diary-open" data-diary-surface data-diary-open aria-label="${esc(p.personaName)} diary"><header class="diary-toolbar"><h1>${esc(p.personaName)} · Diary</h1>${action('diary-cover','Close diary',true)}</header><details class="diary-paper"><summary>Inside cover · Persona description</summary><form id="diary-description"><label for="inside-cover">About this persona</label><textarea id="inside-cover">${esc(p.personaDescription||'')}</textarea><button>Save description</button></form>${action('diary-edit','Edit first-page profile',true)}${fieldError}</details><nav class="diary-index" aria-label="Dated encounter index">${hasDraft?`<a href="#diary/draft" ${showDraft?'aria-current="page"':''}>Current encounter</a>`:''}${events.map(e=>`<a href="#diary/${e.eventId}" ${e===event?'aria-current="page"':''}>${esc(e.createdAt?.slice(0,10))} · Encounter ${e.eventId}</a>`).join('')||'<p>Your first encounter is ahead.</p>'}</nav><article class="diary-paper"><h2>${event?`${esc(event.createdAt?.slice(0,10))} · Encounter ${event.eventId}`:showDraft?'Current encounter':'A new encounter'}</h2>${editableQuestion?question():event?`<h3>Question</h3><p class="journal-text">${esc(event.question)}</p>`:showDraft?questionDisplay(w().workflowQuestion)+buttons(action('resume','Continue casting')):buttons(action('resume','Continue journey'))}${editableReflection?reflection():event?`<h3>Your reflection</h3><p class="journal-text">${esc(event.journal||'No reflection recorded.')}</p>`:''}${event?.interpretation?`<details><summary>Saved AI interpretation</summary>${reading(event.interpretation)}</details>`:''}</article><nav class="diary-pagination" aria-label="Diary pages">${events[index+1]?`<a href="#diary/${events[index+1].eventId}">Previous</a>`:''}${events[index-1]?`<a href="#diary/${events[index-1].eventId}">Next</a>`:hasDraft&&!showDraft?'<a href="#diary/draft">Next</a>':''}${action('resume','Continue journey',true)}</nav></section>`;
 }
 function settings(){return `<section class="narrow"><h1>Account settings</h1><form id="account-settings"><label class="ai-choice"><input id="reading-ai" type="checkbox" ${accountAIConsent?'checked':''}>Use AI for my readings (optional)</label><p>${aiDisclosure}</p><p>When off, source texts, reflection and movement remain available. Existing saved readings stay in your diary.</p><button>Save preferences</button>${fieldError}</form></section>`;}
 function paused(){return `<section class="narrow">${heading('A moment of stillness','Your place is kept.')}<p>The last accepted step is saved${preview?' in this browser preview':' on the server'}. Return whenever you are ready.</p>${buttons(action('resume','Resume the journey'))}</section>`;}
@@ -170,12 +170,12 @@ function render(){
 }
 function go(route=stage()){location.hash=route;render();}
 function loadStateInfo(){
-  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=2b4a81cecdfeb8dd':appPath('/state-views'))
+  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=06a13a130bc99f36':appPath('/state-views'))
     .then(response=>{if(response.ok===false)throw Error('Tile references could not be loaded. Please reload to retry.');return response.json();})
     .then(catalog=>{stateCatalog=catalog;return catalog;})
     .catch(error=>{stateCatalogPromise=null;throw error;}));
 }
-async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=2b4a81cecdfeb8dd').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
+async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=06a13a130bc99f36').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
 async function command(action,text=null,visual=null){sync(await journey.command(action,text,visual));}
 function saveLabel(text){const node=document.querySelector('#save-state');if(node)node.textContent=text;}
 function showError(error){if(error.staleSession)return;const node=document.querySelector('#form-error')||status;node.textContent=error.message;node.classList.add('error');saveLabel('Not saved yet. Your writing is still here; retry before leaving.');}
@@ -268,7 +268,7 @@ addEventListener('pageshow',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)void saveDraft().catch(showError);});
 installStateViewer({preview,loadCatalog:loadStateInfo,getPersonaName:selectedPersonaName,getEncounter:()=>data?encounter():null});
 await loadAssets();
-try{labels=await fetch('./hexagram-labels.json?v=2b4a81cecdfeb8dd').then(r=>r.json());}catch{}
+try{labels=await fetch('./hexagram-labels.json?v=06a13a130bc99f36').then(r=>r.json());}catch{}
 render();
 if(!preview&&api.authenticated){const resumeRoute=location.hash.slice(1);try{await choosePersonas();try{const game=await api.game();const id=game.gameJourney.journeyPersonaId;if(personas.some(p=>p.personaId===id)){selectedPersonaId=id;await load();go(['tile','history','paused','diary-cover','diary','saved-reading','settings'].includes(resumeRoute.split('/')[0])?resumeRoute:stage());}}catch(error){if(error.status!==409&&error.status!==400)throw error;}}catch(error){if(!error.staleSession&&!api.authenticated){personaLoading=false;personas=[];data=null;if(!['#login','#signup'].includes(location.hash))go('login');}showError(error);}}
 if(preview){status.textContent='Loading your saved journey…';try{await load();status.textContent='';if(location.hash && location.hash!=='#splash')go();else render();}catch(error){showError(error);}}

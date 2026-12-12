@@ -279,3 +279,19 @@ lines, and all six committed lines. At 375×667, the completed figure bottom was
 431px and latest caption bottom 466px, both visible together with the stalks.
 Source text on the reverse was labeled AI off. Physical-device testing and live
 provider/portrait generation were not performed in this implementation run.
+
+The source-only private-casting regression test also verifies that completing the
+cast advances to source-reference controls without requesting interpretation.
+Diary regression acceptance separates `#diary/draft` from event-keyed historical
+pages: a new unfinished question never appears beneath an older entry’s date,
+and the historical question remains non-editable while that newer draft exists.
+The 375×667 browser flow also completed source-only reflection and acknowledgment,
+arriving at the server-derived destination without a provider call. Info opened
+and closed without changing the encounter and returned focus to its control.
+
+Remote anonymous browser navigation confirmed the exact preview URL still opens
+Cloudflare Access. Direct-origin `/preview` returned 401 and `/game` returned 404;
+production game `/health` returned 200. Command-line requests to the Cloudflare
+Pages domains returned 403, including the unchanged landing/reading domains, so
+those are not reported as successful public-page acceptance. Signed-in remote
+acceptance requires the existing tester login; no gate or allowlist was changed.

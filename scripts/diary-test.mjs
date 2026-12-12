@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {possessive,latestReading,diaryCover,installDiaryGestures} from '../app/public/journey/diary.js';
+import {possessive,latestReading,diaryCover,installDiaryGestures,diarySelection} from '../app/public/journey/diary.js';
 import {horizontalFlip} from '../app/public/journey/card-shell.js';
 assert.equal(possessive('Ian'),'Ian’s');assert.equal(possessive('James'),'James’');
 const done={eventId:1,completed:true,interpretation:{context:'saved'}};
@@ -19,3 +19,10 @@ handlers.touchstart({target:target(closed),touches:[{clientX:120,clientY:10}]});
 handlers.keydown({target:target(closed),key:'Enter',preventDefault(){}});assert.equal(opens,2);
 const control={closest:()=>({})};handlers.touchstart({target:control,touches:[{clientX:120,clientY:10}]});handlers.touchend({changedTouches:[{clientX:20,clientY:12}]});assert.equal(opens,2,'editable controls are independent of swipes');
 console.log('ok - possessives, event-keyed bookmark ignores unfinished readings, accessible cover and common swipe directions');
+
+assert.equal(diarySelection([done],'question',undefined).draft,true);
+assert.equal(diarySelection([done],'question','1').event,done,'historical page keeps its immutable question while a newer draft exists');
+assert.equal(diarySelection([done],'question','1').draft,false);
+assert.equal(diarySelection([done],'casting','draft').event,null,'unfinished casting never borrows the previous encounter');
+assert.equal(diarySelection([done],'progress',undefined).event,done);
+console.log('ok - current draft and historical event pages remain distinct');
