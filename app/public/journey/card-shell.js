@@ -1,11 +1,11 @@
-import {esc} from './text.js?v=5e1cc49720e8f939';
+import {esc} from './text.js?v=110a6aad63554c84';
 
 // This layer presents records; it has no API, storage, casting or movement effects.
 export function cardShell({id,title,front,back,footer=''}){
-  return `<section class="card-shell" data-card="${esc(id)}" aria-label="${esc(title)} card"><div class="card-frame" data-card-surface><div data-card-front>${front}</div><div data-card-back hidden><button type="button" data-card-scroll="-1" aria-label="Scroll text up">↑</button><div class="card-prose" tabindex="0" role="region" aria-label="${esc(title)} text">${back}</div><button type="button" data-card-scroll="1" aria-label="Scroll text down">↓</button></div></div><div class="card-tools"><button type="button" data-card-flip aria-pressed="false">Read text</button><small>Swipe right for text · left for artwork · double-click to flip</small></div>${footer}</section>`;
+  return `<section class="card-shell" data-card="${esc(id)}" aria-label="${esc(title)} card"><div class="card-frame" data-card-surface><div data-card-front>${front}</div><div data-card-back hidden><button type="button" data-card-scroll="-1" aria-label="Scroll text up">↑</button><div class="card-prose" tabindex="0" role="region" aria-label="${esc(title)} text">${back}</div><button type="button" data-card-scroll="1" aria-label="Scroll text down">↓</button></div></div><div class="card-tools"><button type="button" data-card-flip aria-pressed="false">Read text</button><small>Swipe left for text · right for artwork · double-click to flip</small></div>${footer}</section>`;
 }
-const interactive=target=>target.closest('button,a,input,textarea,select,[data-no-flip]');
-export function horizontalFlip(dx,dy,threshold=55){return Math.abs(dx)>=threshold&&Math.abs(dx)>Math.abs(dy)*1.6?(dx>0?'text':'art'):null;}
+const interactive=target=>target.closest('button,a,input,textarea,select,[contenteditable],[data-no-flip]');
+export function horizontalFlip(dx,dy,threshold=55){return Math.abs(dx)>=threshold&&Math.abs(dx)>Math.abs(dy)*1.6?(dx<0?'text':'art'):null;}
 export function installCardGestures(root=document){
   const set=(card,text)=>{
     const front=card.querySelector('[data-card-front]'),back=card.querySelector('[data-card-back]'),control=card.querySelector('[data-card-flip]');
@@ -22,8 +22,9 @@ export function installCardGestures(root=document){
   });
   root.addEventListener('dblclick',event=>{const surface=event.target.closest('[data-card-surface]');if(surface&&!interactive(event.target)){event.preventDefault();const card=surface.closest('[data-card]');set(card,card.querySelector('[data-card-back]').hidden);}});
   let touch=null;
-  root.addEventListener('touchstart',event=>{const surface=event.target.closest('[data-card-surface]');touch=surface&&!interactive(event.target)&&event.touches.length===1?{card:surface.closest('[data-card]'),x:event.touches[0].clientX,y:event.touches[0].clientY}:null;},{passive:true});
-  root.addEventListener('touchend',event=>{if(!touch)return;const p=event.changedTouches[0],side=horizontalFlip(p.clientX-touch.x,p.clientY-touch.y);if(side)flip(touch.card,side);touch=null;},{passive:true});
+  root.addEventListener('touchstart',event=>{const surface=event.target.closest('[data-card-surface]');touch=surface&&!interactive(event.target)&&event.touches.length===1?{card:surface.closest('[data-card]'),x:event.touches[0].clientX,y:event.touches[0].clientY,axis:null}:null;},{passive:true});
+  root.addEventListener('touchmove',event=>{if(!touch)return;if(event.touches.length!==1){touch=null;return;}const p=event.touches[0],dx=p.clientX-touch.x,dy=p.clientY-touch.y;if(!touch.axis&&Math.max(Math.abs(dx),Math.abs(dy))>12)touch.axis=Math.abs(dx)>Math.abs(dy)*1.6?'x':'y';},{passive:true});
+  root.addEventListener('touchend',event=>{if(!touch)return;const p=event.changedTouches[0],side=horizontalFlip(p.clientX-touch.x,p.clientY-touch.y);if(side&&touch.axis!=='y')flip(touch.card,side);touch=null;},{passive:true});
   root.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
   // Trackpad wheel events: lock the axis for the entire gesture, then latch
   // until momentum has ended. Vertical scrolling remains native.

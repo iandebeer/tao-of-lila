@@ -62,8 +62,8 @@ acceptance store = do
   call methodPost "setup" credentials "" >>= expect "setup cannot overwrite existing account" status401
   call methodGet "stats" Null session >>= expect "authenticated dashboard" status200
   call methodGet "stats" Null "__Host-leela_admin=invalid" >>= expect "invalid session" status401
-  _ <- register store (AuthRequest "analytics-test-player" "test-only-player-password")
-  _ <- login store (AuthRequest "analytics-test-player" "test-only-player-password")
+  _ <- register store (AuthRequest "analytics-test-player" "test-only-player-password" Nothing Nothing)
+  _ <- login store (AuthRequest "analytics-test-player" "test-only-player-password" Nothing Nothing)
   withStore store $ \c -> do
     [Only uid] <- query_ c "SELECT id FROM users" :: IO [Only Int]
     Analytics.recordActivity c uid

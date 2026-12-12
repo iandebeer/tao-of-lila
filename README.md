@@ -540,3 +540,12 @@ Saved journey readings serialize concurrent requests for the same event before
 checking the cache, so a retry during generation reuses the recorded response.
 Reloading an unfinished interpretation does not automatically call the model;
 Check saved reading and Retry interpretation remain explicit controls.
+
+
+The restricted preview’s consolidated Dao of Leela handover is preserved under
+[`docs/codex-kit/`](docs/codex-kit/START-HERE-Codex.md). Its account consent API,
+diary interface, validation commands, missing deck assets, email limitations and
+preview-only rollback are documented in
+[restricted preview](docs/restricted-preview.md#consolidated-kit-implementation--12-december-2026).
+New consent/source-only HTTP acceptance can be run against a disposable loopback
+API with `python3 scripts/kit-api-test.py http://127.0.0.1:8080`.

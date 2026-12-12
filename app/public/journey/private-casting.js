@@ -1,14 +1,15 @@
-import {api} from './api.js?v=5e1cc49720e8f939';
-import {action,esc,hexagram,reading} from './components.js?v=5e1cc49720e8f939';
-import {mountJourneyCeremony} from './ceremony.js?v=5e1cc49720e8f939';
+import {api} from './api.js?v=110a6aad63554c84';
+import {action,esc,hexagram,reading} from './components.js?v=110a6aad63554c84';
+import {mountJourneyCeremony} from './ceremony.js?v=110a6aad63554c84';
 
 // Deliberately memory-only: no persona, question, workflow, or browser storage.
 export function createPrivateCasting({transport=api,mount=mountJourneyCeremony}={}){
-  let engine=null, response=null, error='', pending=false, generation=0;
+  let engine=null, response=null, error='', pending=false, generation=0, aiConsent=false;
   return {
     get active(){return engine!==null;},
     clear(){generation++;engine=null;response=null;error='';pending=false;},
-    async begin(){
+    async begin(allowAI=false){
+      aiConsent=allowAI;
       this.clear();const current=generation;
       const initial=await transport.request('/casting/initial');
       if(current===generation)engine=initial;
@@ -20,7 +21,7 @@ export function createPrivateCasting({transport=api,mount=mountJourneyCeremony}=
       const exit=action('private-exit','Return to My Personas',true);
       if(!engine.result)return `<section class="ceremony-panels">${intro}<div class="ceremony-stage"><svg id="private-scene" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Private yarrow stalk casting ceremony"></svg><div class="ceremony-dock"><div id="private-lines">${lineMarkup()}</div><p id="private-status"></p><p id="private-caption" aria-live="polite"></p><p id="form-error" class="error" role="alert"></p><div class="actions">${action('private-next','Next')}${exit}</div></div></div></section>`;
       const r=engine.result, pair={primary:r.primaryBinaryValue,resulting:r.transformedBinaryValue,changing:r.changingLines};
-      return `<section>${intro}<div class="hexagrams"><div><p class="eyebrow">Primary hexagram</p>${hexagram(r.primaryBinaryValue,r.primaryKingWenNumber,name(r.primaryKingWenNumber)||'Primary hexagram',r.changingLines,engine.completedLines,pair)}</div><div><p class="eyebrow">${r.numberChanging?'Resulting hexagram':'Unchanging hexagram'}</p>${hexagram(r.transformedBinaryValue,r.transformedKingWenNumber,name(r.transformedKingWenNumber)||(r.numberChanging?'Resulting hexagram':'Unchanging hexagram'),[],[],{...pair,role:'resulting'})}</div></div><p>Changing lines: ${esc(r.changingLines.join(', ')||'none — the hexagram is unchanging')}.</p>${response?`<div class="reading-panel" tabindex="0" role="region" aria-label="Private I Ching interpretation">${reading(response.modelContemplation)}</div>`:pending?'<div class="interpretation-wait" role="status" aria-live="polite">Preparing your I Ching interpretation…</div>':`<p class="error" role="alert">${esc(error)}</p><div class="actions">${action('private-interpret','Retry interpretation')}</div>`}<p id="form-error" class="error" role="alert"></p><div class="actions">${action('private-new','New private casting')}${exit}</div></section>`;
+      return `<section>${intro}<div class="hexagrams"><div><p class="eyebrow">Primary hexagram</p>${hexagram(r.primaryBinaryValue,r.primaryKingWenNumber,name(r.primaryKingWenNumber)||'Primary hexagram',r.changingLines,engine.completedLines,pair)}</div><div><p class="eyebrow">${r.numberChanging?'Resulting hexagram':'Unchanging hexagram'}</p>${hexagram(r.transformedBinaryValue,r.transformedKingWenNumber,name(r.transformedKingWenNumber)||(r.numberChanging?'Resulting hexagram':'Unchanging hexagram'),[],[],{...pair,role:'resulting'})}</div></div><p>Changing lines: ${esc(r.changingLines.join(', ')||'none — the hexagram is unchanging')}.</p>${!aiConsent?'<p>AI readings are off. Explore the hexagram source texts using the controls above. You can enable optional AI in Account settings.</p>':response?`<div class="reading-panel" tabindex="0" role="region" aria-label="Private I Ching interpretation">${reading(response.modelContemplation)}</div>`:pending?'<div class="interpretation-wait" role="status" aria-live="polite">Preparing your I Ching interpretation…</div>':`<p class="error" role="alert">${esc(error)}</p><div class="actions">${action('private-interpret','Retry interpretation')}</div>`}<p id="form-error" class="error" role="alert"></p><div class="actions">${action('private-new','New private casting')}${exit}</div></section>`;
     },
     bind(root){
       if(!engine||engine.result)return null;
@@ -36,7 +37,7 @@ export function createPrivateCasting({transport=api,mount=mountJourneyCeremony}=
     },
     get complete(){return Boolean(engine?.result);},
     async interpret(redraw){
-      if(!engine?.result||pending||response)return;
+      if(!aiConsent||!engine?.result||pending||response)return;
       const current=generation, casting=engine;pending=true;error='';redraw();
       try{
         const result=await transport.request('/private-casting/interpret','POST',casting);

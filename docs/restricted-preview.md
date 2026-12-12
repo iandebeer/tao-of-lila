@@ -48,7 +48,7 @@ Supply those PNGs keyed by binary IDs through `deck-assets.json` (`hexagrams`
 The HTML trigram plaques are independently clickable below the art area;
 final alignment against the approved complete deck still needs visual review.
 
-Double-click toggles; right swipe reveals text, left restores art. Trackpad
+Double-click toggles; left swipe reveals text, right restores art. Trackpad
 wheel gestures lock their initial axis and latch through momentum. Vertical
 scrolling stays inside the reverse, with top/bottom scroll buttons. The flip
 button supports keyboard activation. Reduced-motion settings are respected.
@@ -195,3 +195,87 @@ removing the routes. Revert/redeploy the isolated preview service to a prior
 preview commit when needed; rotate its invitation code to revoke cookies.
 Delete only the isolated preview project/database when no longer needed.
 No production rollback or production database action is necessary.
+
+## Consolidated kit implementation — 12 December 2026
+
+The original handover and supplied splash reference are preserved intact in
+`docs/codex-kit/`. The approved splash PNG is served separately from equal-sized
+Info and decorative yin-yang corner controls. Account entry uses the existing
+auth API; registration adds optional backward-compatible `authEmail` and
+`authAIConsent` fields. Email is stored privately and never returned in account
+or persona projections. **Email verification and recovery are not implemented**;
+the registration form says so. Existing accounts without email continue to work.
+The existing ten-character password floor is retained: there is no game-account
+MFA, so the requested eight-character floor has not been enabled. Bcrypt input
+is capped at 72 UTF-8 bytes; login/register attempts are throttled per user ID.
+
+`GET/PUT /account-preferences` stores `readingAIConsent` independently of persona
+and diary content. Omitted consent defaults to false, including existing accounts.
+The disclosure identifies OpenAI and the bounded question/cast/persona/source
+context; registration never generates a reading. Avatar generation is separately
+explicit and discloses its profile inputs. Journey and private-reading endpoints
+check persisted consent. Revocation is serialized against in-flight generation;
+subsequent calls cannot reach the provider, while previously saved readings remain
+readable. With AI off, source texts, reflection, journal and movement remain
+available through the existing revision guard. Casting and movement rules are
+unchanged.
+
+The persona picker is a shelf of matte leather diaries. Selecting a persona opens
+its closed cover; Enter/Space, double-click or left swipe opens it. Right swipe or
+Close diary restores the cover. The first paper page uses the existing persona
+fields and avatar confirmation flow; the inside cover saves the persona description
+with its revision. Dated pages and links use event IDs. Historical questions and
+reflections remain read-only; only the active draft/reflection uses existing
+journey commands. The bookmark selects the latest completed saved AI reading,
+ignoring newer unfinished encounters, and opens without a model call. Completed
+movement now stamps `game_events.acknowledged_at`; old completed history remains
+compatible without rewriting questions or castings.
+
+The stalk arrangement itself is a keyboard-operable cast control. The latest line
+and bottom-up figure stay visible; six committed lines remain on screen until the
+next activation opens the saved primary result. A reveal delay absorbs double taps;
+revision checks still reject stale/repeated transitions. View tile and reload do
+not reroll. The arrangement shows aggregate counted/remaining stalks from the engine,
+not invented subdivisions. Layout uses available phone height and permits scrolling
+for zoom/larger type. All reveal surfaces share left-to-open/right-to-close behavior.
+
+### Outstanding acceptance
+
+The ZIP does **not** contain the approved master deck: the manifest currently has
+72 Leela fronts, zero hexagram fronts and zero trigram fronts. The strict
+`node scripts/card-interactions-test.mjs --require-complete` check remains a release
+acceptance blocker until those exact PNGs and their `deck.json` are supplied.
+Reference figures are labeled and are not represented as approved replacement art.
+Private Library retrieval requires separate access approval. No replacement art is
+generated. Physical iPhone/Safari chrome and Mac natural-scroll trackpad checks
+still require hardware; browser viewport and synthetic gestures are separate checks.
+
+Prior preview rollback target: Railway deployment
+`b135b889-fdfd-4784-bcc2-79183c6244fa`, application commit
+`da37a6cd0461b77cf11e8329e427f28a1986a7cb`. Redeploy that build only on
+service `4692de8c-ae09-4b9e-bc31-2ee59b42a3a2`, environment
+`6d5b544b-787a-44d8-873d-d552d31b8f2e`, project
+`f5a511df-eea7-407c-97f0-63d39b0e950f`. Additive account/acknowledgment columns
+can remain on rollback; the old application ignores them. Do not change Access,
+allowlists, Worker routes, production services or database to roll back this UI.
+
+### Local verification for the kit
+
+All four `cabal test` suites passed with the persona/admin database suites enabled
+against fresh isolated schemas on a disposable loopback PostgreSQL cluster.
+All 15 Node checks passed: splash, auth UI, persona UI/fields, diary, cards,
+journey, interpretation flow, private casting, reflection content, state viewer,
+local field, preview router, yarrow line recovery and browser cache versioning.
+`kit-api-test.py` passed default-off consent, email privacy/backward compatibility,
+byte-bounded passwords, throttling, model denial on both reading paths, six
+resumable lines and source-only reflection/movement with duplicate protection.
+The existing persona HTTP and AI-enabled journey HTTP tests passed; the latter
+used a labeled local reading fixture and did not contact a provider.
+
+Browser acceptance used a fictional local account with AI unchecked: registration,
+first-page persona creation without an avatar, James’ closed cover, keyboard
+opening, saved inside-cover edit, reload, View tile and Continue casting after two
+lines, and all six committed lines. At 375×667, the completed figure bottom was
+431px and latest caption bottom 466px, both visible together with the stalks.
+Source text on the reverse was labeled AI off. Physical-device testing and live
+provider/portrait generation were not performed in this implementation run.

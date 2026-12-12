@@ -32,7 +32,7 @@ def request(path, body=None, expected=200):
         return json.load(error)
 
 
-auth = request('/auth/register', {'authUsername': 'journey_test_' + secrets.token_hex(5), 'authPassword': secrets.token_urlsafe(24)})
+auth = request('/auth/register', {'authUsername': 'journey_test_' + secrets.token_hex(5), 'authPassword': secrets.token_urlsafe(24), 'authAIConsent': True})
 token = auth['authToken']
 persona = request('/personas', {'draftName': 'Journey acceptance', 'draftDescription': 'A fictional test traveller', 'draftAttributes': [], 'draftContext': 'Disposable integration test', 'draftAvatar': None, 'draftRevision': None})
 request(f"/personas/{persona['personaId']}/select", {})

@@ -61,11 +61,11 @@ acceptance store = do
     assert "database background matches the offline corpus" (background == referenceBackground library 72)
 
   -- Registration must round-trip through the same stored hash on later login.
-  let credentials = AuthRequest "  Returning_Player  " "known-test-password"
+  let credentials = AuthRequest "  Returning_Player  " "known-test-password" Nothing Nothing
   registered <- register store credentials
-  loggedIn <- login store (AuthRequest "returning_player" "known-test-password")
+  loggedIn <- login store (AuthRequest "returning_player" "known-test-password" Nothing Nothing)
   assert "registered Player can log in with a persisted password" (userId (authUser registered) == userId (authUser loggedIn))
-  invalid <- try (login store (AuthRequest "returning_player" "incorrect-test-password")) :: IO (Either StoreError AuthResponse)
+  invalid <- try (login store (AuthRequest "returning_player" "incorrect-test-password" Nothing Nothing)) :: IO (Either StoreError AuthResponse)
   assert "incorrect passwords are rejected" (invalid == Left InvalidCredentials)
   duplicate <- try (register store credentials) :: IO (Either StoreError AuthResponse)
   assert "duplicate registration is rejected independently of login" (duplicate == Left UsernameTaken)
@@ -119,13 +119,23 @@ acceptance store = do
   audit <- P.personaHistory store owner (personaId a)
   assert "Player can reject inferred themes while audit remains" (null (personaThemes rejected) && not (null audit))
   -- A previous model response supplies a proposal; edits must not replace it.
+  let readingEventId = gameEventId (head (gameHistory after))
+  preferences <- getAccountPreferences store ua
+  assert "existing and legacy registrations default to no AI consent" (preferences == AccountPreferences False)
+  blockedCalls <- newIORef (0 :: Int)
+  let blockedModel = ContemplationModel (\_ -> do
+        _ <- atomicModifyIORef' blockedCalls (\n -> (n+1,n+1))
+        fail "An opted-out request reached the provider")
+  blocked <- try (contemplateEvent store domain blockedModel ua readingEventId) :: IO (Either StoreError ContemplationView)
+  blockedCount <- readIORef blockedCalls
+  assert "AI opt-out rejects provider calls on the server" (blockedCount==0 && case blocked of Left (Conflict _) -> True; _ -> False)
+  _ <- setAccountPreferences store ua (AccountPreferences True)
   calls <- newIORef (0 :: Int)
   entered <- newEmptyMVar
   release <- newEmptyMVar
   first <- newEmptyMVar
   second <- newEmptyMVar
-  let readingEventId = gameEventId (head (gameHistory after))
-      response = ContemplationResponse "context" "primary" [] "change" [] ["AI proposed question"]
+  let response = ContemplationResponse "context" "primary" [] "change" [] ["AI proposed question"]
       model = ContemplationModel $ \_ -> do
         n <- atomicModifyIORef' calls (\count -> (count+1,count+1))
         if n == 1 then putMVar entered () >> takeMVar release else pure ()
@@ -134,7 +144,7 @@ acceptance store = do
         outcome <- try (contemplateEvent store domain model ua readingEventId) :: IO (Either SomeException ContemplationView)
         putMVar slot outcome
       awaitContender remaining = do
-        [Only waiting] <- withStore store (\c -> query c "SELECT EXISTS (SELECT 1 FROM pg_locks WHERE locktype='advisory' AND classid=1818584428 AND objid=? AND NOT granted)" (Only readingEventId)) :: IO [Only Bool]
+        [Only waiting] <- withStore store (\c -> query c "SELECT EXISTS (SELECT 1 FROM pg_locks WHERE locktype='advisory' AND classid=1818584429 AND objid=? AND NOT granted)" (Only (userId ua))) :: IO [Only Bool]
         count <- readIORef calls
         if waiting || count > 1 then pure () else if remaining == (0 :: Int)
           then fail "Concurrent reading request never reached the provider or its event lock"
@@ -149,6 +159,11 @@ acceptance store = do
   _ <- contemplateEvent store domain model ua readingEventId
   count <- readIORef calls
   assert "concurrent reading requests and reload reuse one persisted provider result" (count==1 && aReading==bReading)
+  _ <- setAccountPreferences store ua (AccountPreferences False)
+  _ <- contemplateEvent store domain blockedModel ua readingEventId
+  cachedCalls <- readIORef blockedCalls
+  assert "revoked consent still permits reopening a saved reading without IO" (cachedCalls==0)
+  _ <- setAccountPreferences store ua (AccountPreferences True)
   initial <- J.getJourney store domain ua
   questioning <- J.commandJourney store domain ua (JourneyCommand (revision initial) (userPersonaId ua) "question" Nothing Nothing)
   suggested <- J.commandJourney store domain ua (JourneyCommand (revision questioning) (userPersonaId ua) "suggest" Nothing Nothing)

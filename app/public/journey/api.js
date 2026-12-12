@@ -1,4 +1,4 @@
-import {previewPrefix,appPath} from './paths.js?v=5e1cc49720e8f939';
+import {previewPrefix,appPath} from './paths.js?v=110a6aad63554c84';
 // The adapter owns authentication and transport; views receive server projections.
 const key = previewPrefix?'leela-preview-token':'tao-journey-token';
 const legacyToken = previewPrefix?null:localStorage.getItem('tao-token');
@@ -34,8 +34,8 @@ export const api = {
     }
     return result;
   },
-  async authenticate(mode, username, password) {
-    const result = await api.request(`/auth/${mode}`, 'POST', {authUsername: username.trim(), authPassword: password});
+  async authenticate(mode, username, password, options={}) {
+    const result = await api.request(`/auth/${mode}`, 'POST', {authUsername: username.trim(), authPassword: password,...options});
     sessionStorage.setItem(key, result.authToken);
     if(!previewPrefix)localStorage.removeItem('tao-token');
   },

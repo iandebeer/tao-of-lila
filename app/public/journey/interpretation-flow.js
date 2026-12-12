@@ -14,7 +14,7 @@ export function createInterpretationFlow(journey){
       attempts.add(key(journey.state));pending=true;error='';
       try{
         if(journey.state.workflow.workflowStage==='result')await journey.command('interpretation');
-        if(!journey.state.interpretation)await journey.interpret();
+        if(journey.state.aiConsent!==false&&!journey.state.interpretation)await journey.interpret();
         return journey.state;
       }catch(cause){error=cause.message;throw cause;}
       finally{pending=false;}

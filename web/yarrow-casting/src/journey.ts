@@ -29,6 +29,9 @@ export function mountJourneyCeremony(host: Host) {
         host.describe('Casting…',`${engine.completedLines.length} of 6 lines cast`,'Saving…',false);
         engine=await host.advance(engine);
         if(!disposed)draw();
+        // Keep the newly revealed line visible through a double tap's second
+        // click. The host disables activation until this promise settles.
+        await new Promise(resolve=>setTimeout(resolve,500));
       }finally{busy=false;}
     }
   };

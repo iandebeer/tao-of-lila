@@ -17,7 +17,7 @@ import Runtime.Casting (freshCastingState)
 import qualified Engine.Casting as Casting
 import Engine.Game (applyCastingMovement, castingLanding, castingTransition, transitionAt, BoardTransition (..))
 import qualified Persistence.Analytics as Analytics
-import Persistence.Postgres (Store, guardPersona, selectedPersonaId, StoreError (..), withStore, loadGameView, resolveState)
+import Persistence.Postgres (Store, readingAIAllowed, guardPersona, selectedPersonaId, StoreError (..), withStore, loadGameView, resolveState)
 
 getJourney :: Store -> DomainData -> User -> IO Value
 getJourney store domain user = withStore store $ \connection -> withTransaction connection $ do
@@ -127,7 +127,8 @@ transition connection domain user workflow command = case commandAction command 
   "reflection" -> do
     eventId <- maybe (throwIO (Conflict "No completed encounter")) pure (workflowEventId workflow)
     rows <- query connection "SELECT EXISTS (SELECT 1 FROM contemplations WHERE game_event_id = ?)" (Only eventId) :: IO [Only Bool]
-    if rows == [Only True] then pure workflow {workflowStage = "reflection"}
+    aiEnabled <- readingAIAllowed connection user
+    if rows == [Only True] || not aiEnabled then pure workflow {workflowStage = "reflection"}
       else throwIO (Conflict "Read the interpretation before continuing to your reflection. Retry the interpretation if it did not finish.")
   "journal" -> saveReflection connection workflow (fromMaybe "" (commandText command))
   "movement" -> do
@@ -141,7 +142,7 @@ transition connection domain user workflow command = case commandAction command 
     _ <- execute connection "UPDATE game_sessions SET previous_state_id = ?, current_state_id = ?, casting = ?, updated_at = now() WHERE persona_id = ?" (workflowFrom workflow, destination, PG.Aeson casting, selectedPersonaId user)
     -- Pending encounters created before topology was enabled must record the
     -- same destination that is now committed to the Persona's session.
-    _ <- execute connection "UPDATE game_events SET to_state_id = ? WHERE id = ? AND game_session_id = (SELECT id FROM game_sessions WHERE persona_id = ?)" (destination, workflowEventId workflow, selectedPersonaId user)
+    _ <- execute connection "UPDATE game_events SET to_state_id = ?, acknowledged_at=now() WHERE id = ? AND game_session_id = (SELECT id FROM game_sessions WHERE persona_id = ?)" (destination, workflowEventId workflow, selectedPersonaId user)
     pure (initialWorkflow destination (Just (workflowFrom workflow)))
   _ -> throwIO (InvalidInput "Unknown journey command")
 
@@ -158,12 +159,14 @@ projection :: Connection -> DomainData -> User -> Workflow -> IO Value
 projection connection domain user workflow = do
   game <- loadGameView connection domain user
   advice <- query connection "SELECT response FROM contemplations WHERE game_event_id = ?" (Only (workflowEventId workflow)) :: IO [Only (PG.Aeson Value)]
-  history <- query connection "SELECT jsonb_build_object('eventId', e.id, 'from', e.from_state_id, 'to', e.to_state_id, 'question', e.question, 'journal', e.journal, 'casting', e.casting_result, 'rawCasting', e.raw_casting, 'createdAt', e.created_at, 'interpretation', c.response) FROM game_events e LEFT JOIN contemplations c ON c.game_event_id = e.id WHERE e.game_session_id = ? ORDER BY e.id DESC" (Only (journeySessionId (gameJourney game))) :: IO [Only (PG.Aeson Value)]
+  history <- query connection "SELECT jsonb_build_object('eventId', e.id, 'from', e.from_state_id, 'to', e.to_state_id, 'question', e.question, 'journal', e.journal, 'casting', e.casting_result, 'rawCasting', e.raw_casting, 'createdAt', e.created_at, 'interpretation', c.response, 'completed', (e.acknowledged_at IS NOT NULL OR e.id IS DISTINCT FROM ?)) FROM game_events e LEFT JOIN contemplations c ON c.game_event_id = e.id WHERE e.game_session_id = ? ORDER BY e.id DESC" (workflowEventId workflow, journeySessionId (gameJourney game)) :: IO [Only (PG.Aeson Value)]
   questions <- query connection "SELECT to_jsonb(q) FROM persona_questions q WHERE persona_id=? ORDER BY id DESC" (Only (selectedPersonaId user)) :: IO [Only (PG.Aeson Value)]
   let result = workflowCasting workflow >>= Casting.result
       movement = fmap (\casting -> object ["amount" .= Casting.lilaMoveSquares casting, "from" .= resolveState domain (workflowFrom workflow), "landing" .= resolveState domain (castingLanding (workflowFrom workflow) casting), "final" .= resolveState domain (applyCastingMovement (workflowFrom workflow) casting), "consequence" .= fmap (transitionName . fst) (castingTransition (workflowFrom workflow) casting)]) result
+  aiEnabled <- readingAIAllowed connection user
   pure $ object
-    [ "workflow" .= workflow, "game" .= gameProjection game
+    [ "aiConsent" .= aiEnabled
+    , "workflow" .= workflow, "game" .= gameProjection game
     , "fromState" .= resolveState domain (workflowFrom workflow)
     , "previousState" .= fmap (resolveState domain) (if workflowStage workflow == "progress" then journeyPreviousStateId (gameJourney game) else workflowPrevious workflow)
     , "interpretation" .= case advice of [Only (PG.Aeson value)] -> Just value; _ -> Nothing

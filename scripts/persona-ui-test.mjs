@@ -1,5 +1,7 @@
+import {diaryCover,installDiaryGestures,latestReading} from '../app/public/journey/diary.js';
+import {horizontalFlip} from '../app/public/journey/card-shell.js';
 import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from '../app/public/journey/personas.js';
-import {splashMarkup,bindSplashTerms} from '../app/public/journey/splash.js';
+import {splashMarkup,bindSplashTerms,aiDisclosure} from '../app/public/journey/splash.js';
 // Exercise the UI event handlers with a small DOM and an in-memory API.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -15,16 +17,17 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
     if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',value:'',dataset:{},setAttribute(){},handlers:{},classList:{add(){}},focus(){},replaceChildren(){},addEventListener(type,fn){this.handlers[type]=fn;}});
     return nodes.get(selector);
   };
-  const document={querySelector:node,querySelectorAll(selector){
+  const document={body:{dataset:{}},querySelector:node,querySelectorAll(selector){
     if(selector==='[data-persona]')return people.filter(p=>node('main').innerHTML.includes(`data-persona="${p.personaId}"`)).map(p=>{const button=node(`select-${p.personaId}`);button.dataset={persona:String(p.personaId)};return button;});
     return [];
   },addEventListener(type,handler){events[type]=handler;}};
   let authenticated=false;
-  const projection={workflow:{workflowStage:'question',workflowQuestion:'',workflowJournal:''},game:{gameJourney:{journeyPersonaId:1}},previousState:null,fromState:null};
+  const projection={workflow:{workflowStage:'question',workflowQuestion:'',workflowJournal:''},history:[],game:{gameJourney:{journeyPersonaId:1}},previousState:null,fromState:null};
   const api={get authenticated(){return authenticated;},async authenticate(kind){requests.push(kind);authenticated=true;},async request(path,method,body){
     requests.push(`${method||'GET'} ${path}`);
     if(path==='/personas'&&method==='POST'){assert.equal(body.draftAttributes.find(a=>a.attributeName==='age').attributeValue,45);assert.equal(body.draftAttributes.find(a=>a.attributeName==='historicalPeriod').attributeValue,'Renaissance (c. 1400–1600, Europe)');savedBody=body;const p={personaId:people.length+1,personaName:body.draftName,personaThemes:[]};people.push(p);return p;}
     if(path==='/personas/avatar'){generated++;if(avatarMode==='fail')throw Error('Generation unavailable');return {avatarDescription:'Generated portrait',avatarAsset:'data:image/png;base64,'+(generated===1?'AAAA':'BBBB')};}
+    if(path==='/account-preferences')return {readingAIConsent:false};
     if(path==='/personas')return people;
     if(path==='/hexagrams')return [];
     if(/^\/personas\/\d+\/select$/.test(path)){selected=Number(path.split('/')[2]);return people.find(p=>p.personaId===selected);}
@@ -33,22 +36,22 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
   const journey={clear(){},async load(){assert.ok(selected,'persona selected before loading game');return {...projection,game:{gameJourney:{journeyPersonaId:selected}}};}};
   let hash=`#${mode}`;
   const location={get hash(){return hash;},set hash(value){hash=value.startsWith('#')?value:`#${value}`;},search:''};
-  const context=vm.createContext({appPath:p=>p,createPrivateCasting:()=>({active:false,clear(){}}),availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar,splashMarkup,bindSplashTerms,document,api,journey,createInterpretationFlow,queueMicrotask,personaFieldsMarkup,bindPersonaFields,readPersonaFields,personaAttributesSummary,installStateViewer:()=>{},localStateField:()=>'',stateControl:()=>'',hexControl:()=>'',preview:false,scenario:'',scenarios:[],location,window:{scrollTo(){}},addEventListener(){},loadAssets:async()=>{},fetch:async()=>({json:async()=>({})}),setTimeout,clearTimeout,esc:String,label:()=>'',action:()=>'',questionDisplay:()=>'',hexagram:()=>'',reading:()=>'',movement:()=>'',movementDerivation:()=>'',artwork:()=>''});
+  const context=vm.createContext({diaryCover,installDiaryGestures:()=>()=>{},latestReading,horizontalFlip,aiDisclosure,appPath:p=>p,createPrivateCasting:()=>({active:false,clear(){}}),availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar,splashMarkup,bindSplashTerms,document,api,journey,createInterpretationFlow,queueMicrotask,personaFieldsMarkup,bindPersonaFields,readPersonaFields,personaAttributesSummary,installStateViewer:()=>{},localStateField:()=>'',stateControl:()=>'',hexControl:()=>'',preview:false,scenario:'',scenarios:[],location,window:{scrollTo(){}},addEventListener(){},loadAssets:async()=>{},fetch:async()=>({json:async()=>({})}),setTimeout,clearTimeout,esc:String,label:()=>'',action:()=>'',questionDisplay:()=>'',hexagram:()=>'',reading:()=>'',movement:()=>'',movementDerivation:()=>'',artwork:()=>''});
   await vm.runInContext(`(async()=>{${source}\n})()`,context);
-  node('#auth').handlers.submit({preventDefault(){},target:{username:{value:'test-player'},password:{value:'test-password'}}});
+  node('#auth').handlers.submit({preventDefault(){},target:{username:{value:'test-player'},password:{value:'test-password'},email:{value:'test@example.invalid'},ai:{checked:false}}});
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(context.location.hash,'#personas');
   assert.match(node('main').innerHTML,/Do a private casting/);
   if(count){
     assert.equal(context.location.hash,'#personas');
     assert.doesNotMatch(node('main').innerHTML,/<form/,'existing personas must never automatically open creation');
-    assert.match(node('main').innerHTML,/Continue Journey/);
-    assert.match(node('main').innerHTML,/Create New Persona/);
-    if(count===1){assert.equal(selected,1);assert.match(node('main').innerHTML,/Selected persona/);}
-    else {assert.equal(selected,null);assert.match(node('main').innerHTML,/Choose Your Persona/);}
+    assert.match(node('main').innerHTML,/Select Existing/);
+    assert.match(node('main').innerHTML,/New diary/);
+    if(count===1){assert.equal(selected,1);assert.match(node('main').innerHTML,/selected/);}
+    else {assert.equal(selected,null);assert.match(node('main').innerHTML,/Your diaries/);}
     await node(`select-${count}`).handlers.click();
     assert.equal(selected,count,'Continue Journey selects the requested existing persona');
-    assert.equal(context.location.hash,'#question');
+    assert.equal(context.location.hash,'#diary-cover');
     events.click({target:{closest:()=>({dataset:{action:'personas'}})}});
     await new Promise(resolve=>setImmediate(resolve));
     assert.equal(context.location.hash,'#personas','My Personas remains reachable from the journey');
@@ -77,7 +80,7 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
   }
   node('#persona-form').handlers.submit({preventDefault(){}});
   await new Promise(resolve=>setImmediate(resolve));
-  assert.equal(context.location.hash,'#question');
+  assert.equal(context.location.hash,'#diary-cover');
   assert.equal(people.length,count+1);
   assert.equal(selected,count+1);
   assert.equal(savedBody.draftAttributes.find(a=>a.attributeName==='place').attributeValue,'Florence');

@@ -9,7 +9,7 @@ const markup=hexagramCard(catalog,pairSelection(h.binaryValue,h.binaryValue,[]))
 assert.ok(markup.indexOf('Upper trigram: Wind')<markup.indexOf('Full hexagram'));
 assert.ok(markup.indexOf('Full hexagram')<markup.indexOf('Lower trigram: Water'));
 assert.match(markup,/data-view-trigram="6"/);assert.match(markup,/data-view-trigram="2"/);
-assert.equal(horizontalFlip(80,10),'text');assert.equal(horizontalFlip(-80,10),'art');
+assert.equal(horizontalFlip(-80,10),'text');assert.equal(horizontalFlip(80,10),'art');
 for(const delta of [[10,80],[80,70],[30,0],[-10,-100]])assert.equal(horizontalFlip(...delta),null);
 assert.match(changingLineMarkup(catalog,pairSelection(h.binaryValue,h.binaryValue,[])),/No changing lines/);
 const lines=changingLineMarkup(catalog,pairSelection(h.binaryValue,h.binaryValue,[6,1,4]));
@@ -24,14 +24,14 @@ const root={addEventListener:(name,fn)=>handlers[name]=fn,activeElement:null};
 globalThis.document={activeElement:null};
 installCardGestures(root);
 const target={closest:s=>s==='[data-card-surface]'?surface:s==='[data-card]'?card:null};
-handlers.touchstart({target,touches:[{clientX:20,clientY:20}]});handlers.touchend({target,changedTouches:[{clientX:100,clientY:25}]});assert.equal(back.hidden,false);
-handlers.touchstart({target,touches:[{clientX:100,clientY:25}]});handlers.touchend({target,changedTouches:[{clientX:20,clientY:30}]});assert.equal(back.hidden,true);
+handlers.touchstart({target,touches:[{clientX:100,clientY:20}]});handlers.touchend({target,changedTouches:[{clientX:20,clientY:25}]});assert.equal(back.hidden,false);
+handlers.touchstart({target,touches:[{clientX:20,clientY:25}]});handlers.touchend({target,changedTouches:[{clientX:100,clientY:30}]});assert.equal(back.hidden,true);
 const wheel=(dx,dy)=>handlers.wheel({target,deltaX:dx,deltaY:dy,deltaMode:0,preventDefault(){}});
 wheel(0,30);wheel(-120,1);assert.equal(back.hidden,true,'vertical gesture stays scrolling');
 // New surface starts a separate gesture without waiting for wall clock.
 const other={clientWidth:400,closest:()=>card},wheelTarget={closest:s=>s==='[data-card-surface]'?other:null};
-handlers.wheel({target:wheelTarget,deltaX:-100,deltaY:1,deltaMode:0,preventDefault(){}});assert.equal(back.hidden,false);
-handlers.wheel({target:wheelTarget,deltaX:200,deltaY:1,deltaMode:0,preventDefault(){}});assert.equal(back.hidden,false,'momentum cannot flip back');
+handlers.wheel({target:wheelTarget,deltaX:100,deltaY:1,deltaMode:0,preventDefault(){}});assert.equal(back.hidden,false);
+handlers.wheel({target:wheelTarget,deltaX:-200,deltaY:1,deltaMode:0,preventDefault(){}});assert.equal(back.hidden,false,'momentum cannot flip back');
 console.log('ok - 59 Wind/Water order, stable trigram IDs, bilingual bottom-up line sources, touch direction, vertical lock and trackpad momentum');
 const deck=JSON.parse(readFileSync('app/public/journey/deck-assets.json'));
 assert.equal(Object.keys(deck.states).length,72);

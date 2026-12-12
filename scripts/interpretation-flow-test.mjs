@@ -41,22 +41,24 @@ console.log('ok - automatic interpretation, duplicate suppression, saved reading
 const {default:vm}=await import('node:vm');
 const uiSaved=demo.get();uiSaved.workflow.workflowStage='casting';uiSaved.workflow.workflowEventId=null;uiSaved.interpretation=null;uiSaved.history=[];demo.restore(uiSaved);
 const nodes=new Map(),handlers={};
-const node=selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',dataset:{},setAttribute(){},handlers:{},classList:{add(){}},focus(){},replaceChildren(){},addEventListener(type,fn){this.handlers[type]=fn;}});return nodes.get(selector);};
+const node=selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',dataset:{},setAttribute(){},querySelector(){return {textContent:''};},handlers:{},classList:{add(){}},focus(){},replaceChildren(){},addEventListener(type,fn){this.handlers[type]=fn;}});return nodes.get(selector);};
 let hash='#casting',uiCalls=0;
 const location={get hash(){return hash;},set hash(value){hash=value.startsWith('#')?value:`#${value}`;},search:'?demo'};
 const uiJourney={get state(){return demo.get();},get initial(){return original;},async load(){return demo.get();},async command(...args){return demo.command(...args);},async interpret(){uiCalls++;if(uiCalls===1)throw Error('Incomplete response; please retry.');return demo.interpret();}};
-const context=vm.createContext({appPath:p=>p,leelaCard:()=>'',hexagramCard:()=>'',createPrivateCasting:()=>({active:false,clear(){}}),splashMarkup,bindSplashTerms,document:{querySelector:node,querySelectorAll:()=>[],addEventListener(type,fn){handlers[type]=fn;}},location,journey:uiJourney,createInterpretationFlow,queueMicrotask,api:{authenticated:false},preview:true,scenario:'ordinary',scenarios:[],window:{scrollTo(){}},addEventListener(){},loadAssets:async()=>{},fetch:async()=>({json:async()=>[]}),setTimeout,clearTimeout,installStateViewer(){},bindPersonaFields(){},esc:String,label:()=>'',action:(a,label)=>`<button data-action="${a}">${label}</button>`,questionDisplay:()=>'',hexagram:()=>'',hexControl:()=>'',reading:()=>'<p>AI reading</p>',movementDerivation:()=>'',artwork:()=>'',mountJourneyCeremony:host=>({dispose(){},async next(){host.describe('Complete','Complete','Complete',true);}})});
+const context=vm.createContext({appPath:p=>p,leelaCard:()=>'',hexagramCard:()=>'',createPrivateCasting:()=>({active:false,clear(){}}),splashMarkup,bindSplashTerms,installDiaryGestures:()=>()=>{},horizontalFlip:()=>null,document:{body:{dataset:{}},querySelector:node,querySelectorAll:()=>[],addEventListener(type,fn){handlers[type]=fn;}},location,journey:uiJourney,createInterpretationFlow,queueMicrotask,api:{authenticated:false},preview:true,scenario:'ordinary',scenarios:[],window:{scrollTo(){}},addEventListener(){},loadAssets:async()=>{},fetch:async()=>({json:async()=>[]}),setTimeout,clearTimeout,installStateViewer(){},bindPersonaFields(){},esc:String,label:()=>'',action:(a,label)=>`<button data-action="${a}">${label}</button>`,questionDisplay:()=>'',hexagram:()=>'',hexControl:()=>'',reading:()=>'<p>AI reading</p>',movementDerivation:()=>'',artwork:()=>'',mountJourneyCeremony:host=>({dispose(){},async next(){host.describe('Complete','Complete','Complete',true);}})});
 await vm.runInContext(`(async()=>{${readFileSync('app/public/journey/app.js','utf8').replace(/^import .*;\n/gm,'')}\n})()`,context);
 const click=action=>handlers.click({target:{closest:()=>({dataset:{action}})}});
 click('next');await new Promise(resolve=>setImmediate(resolve));
-assert.equal(uiCalls,1,'final casting click requests interpretation automatically');
+assert.equal(uiCalls,0,'sixth line stays visible until the next tap');
+click('next');await new Promise(resolve=>setImmediate(resolve));
+assert.equal(uiCalls,1,'next tap advances to the saved reading');
 assert.match(node('main').innerHTML,/Retry interpretation/);
 assert.doesNotMatch(node('main').innerHTML,/data-action="reflection"/);
 click('generate');await new Promise(resolve=>setImmediate(resolve));
 assert.equal(uiCalls,2);assert.match(node('main').innerHTML,/Continue to your reflection/);
 click('reflection');await new Promise(resolve=>setImmediate(resolve));
 assert.equal(demo.get().workflow.workflowStage,'reflection');
-assert.match(node('main').innerHTML,/Having read the interpretation/);
+assert.match(node('main').innerHTML,/Having read the source texts or saved AI interpretation/);
 console.log('ok - app completes casting, auto-requests AI, offers retry on failure, then opens personal reflection');
 // The ceremony must animate the same seed that the server saved at Begin.
 globalThis.location={search:''};

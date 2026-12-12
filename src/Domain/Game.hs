@@ -2,6 +2,7 @@
 
 module Domain.Game
   ( AuthRequest (..)
+  , AccountPreferences (..)
   , AuthResponse (..)
   , GameEvent (..)
   , GameView (..)
@@ -22,11 +23,21 @@ import GHC.Generics (Generic)
 data AuthRequest = AuthRequest
   { authUsername :: Text
   , authPassword :: Text
+  , authEmail :: Maybe Text
+  , authAIConsent :: Maybe Bool
   }
   deriving (Eq, Show, Generic)
 
 instance FromJSON AuthRequest
 instance ToJSON AuthRequest
+
+data AccountPreferences = AccountPreferences
+  { readingAIConsent :: Bool
+  }
+  deriving (Eq, Show, Generic)
+
+instance FromJSON AccountPreferences
+instance ToJSON AccountPreferences
 
 data User = User
   { userId :: Int

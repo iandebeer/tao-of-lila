@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Dao of Leela · Splash study</title><link rel="stylesheet" href="splash.css"><script src="splash.js" defer></script></head>
+<body>
+<main class="splash" aria-labelledby="splash-title">
+<h1 class="sr" id="splash-title">Dao of Leela</h1>
+<img class="scene" src="art.png" alt="A lamplit leather diary with trimmed yarrow stalks, Genesis on the left and The Creative on the right." width="1024" height="1536">
+<button id="intro-button" class="medallion info" type="button" aria-label="About the Game of Leela" aria-haspopup="dialog" aria-controls="intro">i</button>
+<span class="medallion balance" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#e8cdaa"/><path d="M16 2a14 14 0 0 1 0 28 7 7 0 0 1 0-14 7 7 0 0 0 0-14Z" fill="#291b15"/><circle cx="16" cy="9" r="2.1" fill="#291b15"/><circle cx="16" cy="23" r="2.1" fill="#e8cdaa"/><circle cx="16" cy="16" r="14" fill="none" stroke="#e8cdaa" stroke-width="1"/></svg></span>
+<section class="auth-panel" aria-labelledby="account-title">
+<h2 id="account-title">Sign in</h2>
+<p class="form-note" id="demo-note">Layout preview only. Use sample details, not your real password.</p>
+<form id="account-form" aria-describedby="demo-note">
+ <label for="account-id">User ID</label>
+ <input id="account-id" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false">
+ <div id="email-row" hidden><label for="account-email">Email address</label>
+ <input id="account-email" type="email" autocomplete="off" disabled></div>
+ <label for="account-password">Password</label>
+ <input id="account-password" type="password" required autocomplete="off">
+ <p class="form-note" id="password-note" hidden>At least 8 characters in this mock-up.</p>
+ <div id="ai-row" hidden><label class="ai-choice" for="account-ai"><input id="account-ai" type="checkbox" disabled><span>Use AI for my readings <small>(optional)</small></span></label>
+ <p class="form-note">For an AI reading, the necessary context, such as your question and cast, may be sent to the AI provider. Your diary is not shared.</p></div>
+ <button id="account-submit" type="submit">Sign in</button>
+</form>
+<p class="account-switch"><span id="switch-prompt">New to Leela?</span> <button id="account-switch" type="button">Create an account</button></p>
+<p id="account-status" class="form-note" role="status"></p>
+</section>
+</main>
+<dialog id="intro" aria-labelledby="intro-title">
+<header><h2 id="intro-title" tabindex="-1">About the Game of Leela</h2><button id="close-intro" type="button">Done</button></header>
+<section>
+<p>Leela takes you through 72 symbolic states drawn from the Indian game of Leela. Here, the I Ching offers another way to reflect on where you are on the board and what might change.</p>
+<ol>
+<li><strong>Ask a question.</strong> Bring a question from the perspective of your persona and write it in the diary.</li>
+<li><strong>Cast six lines.</strong> The yarrow-stalk casting builds a hexagram from the bottom up. Explore its Image and Judgment and, where lines change, the resulting hexagram.</li>
+<li><strong>Reflect and continue.</strong> Record what stood out in your diary. The changing lines determine the move back on the Leela board; sometimes the move is to stay where you are.</li>
+</ol>
+<p class="note">This is a splash-screen study. It doesn’t start a game or save an entry.</p>
+</section>
+</dialog>
+</body></html>

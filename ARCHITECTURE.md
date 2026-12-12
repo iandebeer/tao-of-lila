@@ -393,3 +393,23 @@ under that lock across tabs and service instances. The provider never runs in
 the domain core, and the saved context/response contract is unchanged. The
 durable result-to-interpretation transition consumes the automatic reading
 attempt; unfinished reloads require a status check or explicit retry.
+
+
+## Optional reading consent and diary presentation
+
+The restricted preview adds nullable account email and a separate
+`account_preferences` record. `GET/PUT /account-preferences` exposes only the
+`readingAIConsent` boolean; it never returns email or credentials. Registration
+accepts optional `authEmail`/`authAIConsent` fields without changing legacy login
+or account identifiers. Email verification/recovery are not yet implemented.
+Consent defaults to false and is checked in the persistence/API shell before a
+provider call. A per-account advisory lock serializes consent changes with reading
+generation; per-event caching still deduplicates saved interpretations. Source-only
+journeys can reflect and acknowledge movement without AI. The pure engine remains
+independent of account preferences and provider availability.
+
+`journey/diary.js` provides presentation and reveal gestures over existing personas
+and event-keyed journal history. It has no casting/movement effects. Movement
+acknowledgment stamps an additive completion time used to distinguish completed
+saved readings from unfinished diary entries. See
+[restricted preview](docs/restricted-preview.md) for implementation and limitations.

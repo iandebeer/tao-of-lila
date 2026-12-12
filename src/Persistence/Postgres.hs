@@ -8,6 +8,10 @@ module Persistence.Postgres
   , loadGameView
   , resolveState
   , StoreError (..)
+  , getAccountPreferences
+  , setAccountPreferences
+  , withReadingConsent
+  , readingAIAllowed
   , authenticate
   , completeCasting
   , contemplateEvent
@@ -31,7 +35,7 @@ import Control.Exception (Exception, bracket, bracket_, throwIO, try)
 import Crypto.BCrypt (hashPasswordUsingPolicy, slowerBcryptHashingPolicy, validatePassword)
 import Crypto.Random (getRandomBytes)
 import qualified Data.ByteString as BS
-import Data.Char (isAlphaNum)
+import Data.Char (isAlphaNum, isSpace, isControl)
 import Data.Maybe (listToMaybe)
 import Data.Text (Text)
 import qualified Data.Text as T
@@ -59,6 +63,7 @@ data StoreError
   = InvalidCredentials
   | InvalidSession
   | UsernameTaken
+  | RateLimited
   | InvalidInput Text
   | NotFound Text
   | Conflict Text
@@ -78,6 +83,9 @@ withStore (Store connectionString) =
 migrate :: Store -> IO ()
 migrate store = withStore store $ \connection -> withTransaction connection $ do
   _ <- execute_ connection "CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, username TEXT NOT NULL UNIQUE, password_hash BYTEA NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now())"
+  _ <- execute_ connection "ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT"
+  _ <- execute_ connection "CREATE TABLE IF NOT EXISTS account_preferences (user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, reading_ai_consent BOOLEAN NOT NULL DEFAULT FALSE, updated_at TIMESTAMPTZ NOT NULL DEFAULT now())"
+  _ <- execute_ connection "CREATE TABLE IF NOT EXISTS auth_attempts (username TEXT PRIMARY KEY, attempts INTEGER NOT NULL, started_at TIMESTAMPTZ NOT NULL DEFAULT now())"
   -- Development data is disposable. Reset the obsolete account-owned layout
   -- once, rather than manufacturing legacy Personas or migrating saved games.
   _ <- execute_ connection "DO $$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='journey_workflows' AND column_name='user_id') THEN DROP TABLE IF EXISTS persona_questions, persona_audit, journey_workflows, contemplations, llm_requests, questions, game_events, game_sessions, auth_sessions, personas CASCADE; END IF; END $$"
@@ -91,6 +99,7 @@ migrate store = withStore store $ \connection -> withTransaction connection $ do
   _ <- execute_ connection "CREATE TABLE IF NOT EXISTS journey_workflows (persona_id INTEGER PRIMARY KEY REFERENCES personas(id) ON DELETE CASCADE, document JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now())"
   _ <- execute_ connection "ALTER TABLE game_events ADD COLUMN IF NOT EXISTS raw_casting JSONB"
   _ <- execute_ connection "ALTER TABLE game_events ADD COLUMN IF NOT EXISTS previous_state_id INTEGER"
+  _ <- execute_ connection "ALTER TABLE game_events ADD COLUMN IF NOT EXISTS acknowledged_at TIMESTAMPTZ"
   PersonaSchema.migratePersonas connection
   Analytics.migrateAnalytics connection
   Reference.migrateReferences connection
@@ -100,25 +109,63 @@ migrate store = withStore store $ \connection -> withTransaction connection $ do
 register :: Store -> AuthRequest -> IO AuthResponse
 register store request = do
   validateAuth request
+  throttleAuth store request
   hashed <- hashPasswordUsingPolicy slowerBcryptHashingPolicy (TE.encodeUtf8 (authPassword request))
   passwordHash <- maybe (throwIO (CorruptData "Could not hash password")) pure hashed
   withStore store $ \connection -> withTransaction connection $ do
-    inserted <- query connection "INSERT INTO users (username, password_hash) VALUES (?, ?) ON CONFLICT (username) DO NOTHING RETURNING id" (normalizedUsername request, passwordHash) :: IO [Only Int]
+    inserted <- query connection "INSERT INTO users (username, password_hash, email) VALUES (?, ?, ?) ON CONFLICT (username) DO NOTHING RETURNING id" (normalizedUsername request, passwordHash, authEmail request) :: IO [Only Int]
     case inserted of
       [Only newUserId] -> do
+        _ <- execute connection "INSERT INTO account_preferences(user_id,reading_ai_consent) VALUES (?,?)" (newUserId, authAIConsent request == Just True)
         issueToken connection (User newUserId (normalizedUsername request) Nothing)
       _ -> throwIO UsernameTaken
 
 login :: Store -> AuthRequest -> IO AuthResponse
-login store request = withStore store $ \connection -> withTransaction connection $ do
-  matches <- query connection "SELECT id, username, password_hash FROM users WHERE username = ?" (Only (normalizedUsername request)) :: IO [(Int, Text, BS.ByteString)]
-  case matches of
-    [(matchedId, matchedName, passwordHash)]
-      | validatePassword passwordHash (TE.encodeUtf8 (authPassword request)) ->
-          do
-            Analytics.recordEvent connection matchedId "login" Nothing
-            issueToken connection (User matchedId matchedName Nothing)
-    _ -> throwIO InvalidCredentials
+login store request = do
+  throttleAuth store request
+  withStore store $ \connection -> withTransaction connection $ loginOn connection
+  where
+   loginOn connection = do
+    matches <- query connection "SELECT id, username, password_hash FROM users WHERE username = ?" (Only (normalizedUsername request)) :: IO [(Int, Text, BS.ByteString)]
+    case matches of
+      [(matchedId, matchedName, passwordHash)]
+        | validatePassword passwordHash (TE.encodeUtf8 (authPassword request)) ->
+            do
+              _ <- execute connection "DELETE FROM auth_attempts WHERE username=?" (Only (normalizedUsername request))
+              Analytics.recordEvent connection matchedId "login" Nothing
+              issueToken connection (User matchedId matchedName Nothing)
+      _ -> throwIO InvalidCredentials
+
+-- No email or credentials are returned through the preferences endpoint.
+getAccountPreferences :: Store -> User -> IO AccountPreferences
+getAccountPreferences store user = withStore store $ \connection ->
+  AccountPreferences <$> readingAIAllowed connection user
+
+readingAIAllowed :: Connection -> User -> IO Bool
+readingAIAllowed connection user = do
+  rows <- query connection "SELECT reading_ai_consent FROM account_preferences WHERE user_id=?" (Only (userId user)) :: IO [Only Bool]
+  pure (rows == [Only True])
+
+setAccountPreferences :: Store -> User -> AccountPreferences -> IO AccountPreferences
+setAccountPreferences store user preferences = withStore store $ \connection -> withTransaction connection $ do
+  _ <- query connection "SELECT 1 FROM pg_advisory_xact_lock(1818584429, ?)" (Only (userId user)) :: IO [Only Int]
+  _ <- execute connection "INSERT INTO account_preferences(user_id,reading_ai_consent) VALUES (?,?) ON CONFLICT(user_id) DO UPDATE SET reading_ai_consent=EXCLUDED.reading_ai_consent,updated_at=now()" (userId user, readingAIConsent preferences)
+  pure preferences
+
+-- Consent changes wait for any in-flight private reading, then govern the next call.
+withReadingConsent :: Store -> User -> IO a -> IO a
+withReadingConsent store user action = withStore store $ \connection -> bracket_
+  (query connection "SELECT 1 FROM pg_advisory_lock(1818584429, ?)" (Only (userId user)) :: IO [Only Int])
+  (query connection "SELECT pg_advisory_unlock(1818584429, ?)" (Only (userId user)) :: IO [Only Bool]) $ do
+    allowed <- readingAIAllowed connection user
+    if allowed then action else throwIO (Conflict "AI readings are off. Enable them in Account settings to request a reading.")
+
+throttleAuth :: Store -> AuthRequest -> IO ()
+throttleAuth store request = withStore store $ \connection -> do
+  rows <- query connection "INSERT INTO auth_attempts(username,attempts) VALUES (?,1) ON CONFLICT(username) DO UPDATE SET attempts=CASE WHEN auth_attempts.started_at < now()-interval '15 minutes' THEN 1 ELSE auth_attempts.attempts+1 END, started_at=CASE WHEN auth_attempts.started_at < now()-interval '15 minutes' THEN now() ELSE auth_attempts.started_at END RETURNING attempts" (Only (normalizedUsername request)) :: IO [Only Int]
+  case rows of
+    [Only attempts] | attempts <= 10 -> pure ()
+    _ -> throwIO RateLimited
 
 authenticate :: Store -> Text -> IO User
 authenticate store rawToken = withStore store $ \connection -> do
@@ -201,6 +248,8 @@ contemplateEvent store domain model user requestedEventId = do
   -- provider calls for this event across tabs and service instances; a retry
   -- arriving during generation waits, then consumes the persisted response.
   withStore store $ \connection -> bracket_
+    (query connection "SELECT 1 FROM pg_advisory_lock(1818584429, ?)" (Only (userId user)) :: IO [Only Int])
+    (query connection "SELECT pg_advisory_unlock(1818584429, ?)" (Only (userId user)) :: IO [Only Bool]) $ bracket_
     (query connection "SELECT 1 FROM pg_advisory_lock(1818584428, ?)" (Only requestedEventId) :: IO [Only Int])
     (query connection "SELECT pg_advisory_unlock(1818584428, ?)" (Only requestedEventId) :: IO [Only Bool]) $ do
       cached <- query connection "SELECT response,source_context FROM contemplations WHERE game_event_id = ?" (Only requestedEventId) :: IO [(PG.Aeson ContemplationResponse, Maybe (PG.Aeson ContemplationContext))]
@@ -211,6 +260,8 @@ contemplateEvent store domain model user requestedEventId = do
 generateContemplation :: Store -> DomainData -> ContemplationModel -> User -> Int -> IO ContemplationView
 generateContemplation store domain model user requestedEventId = do
   context <- contemplationContext store domain user requestedEventId
+  permitted <- withStore store $ \connection -> readingAIAllowed connection user
+  if permitted then pure () else throwIO (Conflict "AI readings are off. Read the source text or enable AI in account settings.")
   outcome <- try (contemplate model context) :: IO (Either ModelError ModelResult)
   case outcome of
     Left modelError -> do
@@ -308,6 +359,10 @@ validateAuth request = do
   if T.length name < 3 || T.length name > 40 || T.any (not . validNameCharacter) name
     then throwIO (InvalidInput "Username must be 3-40 letters, numbers, underscores, or hyphens")
     else pure ()
+  case authEmail request of
+    Just email | T.length email > 254 || T.any (\c -> isSpace c || isControl c) email || length (T.splitOn "@" email) /= 2 || any T.null (T.splitOn "@" email) -> throwIO (InvalidInput "Enter a valid email address")
+    _ -> pure ()
+  if BS.length (TE.encodeUtf8 password) > 72 then throwIO (InvalidInput "Password must be at most 72 UTF-8 bytes") else pure ()
   if T.length password < 10
     then throwIO (InvalidInput "Password must contain at least 10 characters")
     else pure ()

@@ -30,7 +30,7 @@ import Persistence.Postgres
 import Servant
   ( (:<|>) (..), (:>), Capture, Delete, Get, Handler, Header, JSON, Post
   , Proxy (..), Put, Raw, ReqBody, Server, ServerError, err400, err401
-  , err404, err409, err500, err503, errBody, serve, throwError
+  , err404, err409, err429, err500, err503, errBody, serve, throwError
   )
 import Servant.Server.StaticFiles (serveDirectoryWith)
 import System.FilePath ((</>))
@@ -45,6 +45,8 @@ type API =
     :<|> "interpret" :> ReqBody '[JSON] ReadingRequest :> Post '[JSON] Interpretation
     :<|> "auth" :> "register" :> ReqBody '[JSON] AuthRequest :> Post '[JSON] AuthResponse
     :<|> "auth" :> "login" :> ReqBody '[JSON] AuthRequest :> Post '[JSON] AuthResponse
+    :<|> "account-preferences" :> Protected :> Get '[JSON] AccountPreferences
+    :<|> "account-preferences" :> Protected :> ReqBody '[JSON] AccountPreferences :> Put '[JSON] AccountPreferences
     :<|> "game" :> Protected :> Get '[JSON] GameView
     :<|> "game" :> "question" :> Protected :> ReqBody '[JSON] QuestionRequest :> Post '[JSON] GameView
     :<|> "game" :> "question" :> Capture "questionId" Int :> Protected :> ReqBody '[JSON] QuestionRequest :> Put '[JSON] GameView
@@ -87,6 +89,8 @@ app staticDirectory library domain stateCatalog store model = serve (Proxy :: Pr
         :<|> createInterpretation domain
         :<|> (runStore . register store)
         :<|> (runStore . login store)
+        :<|> withUser store (getAccountPreferences store)
+        :<|> (\authorization preferences -> withUser store (\user -> setAccountPreferences store user preferences) authorization)
         :<|> withUser store (getGameView store domain)
         :<|> (\authorization request -> withUser store (\user -> createQuestion store domain user request) authorization)
         :<|> (\requestedQuestionId authorization request -> withUser store (\user -> updateQuestion store domain user requestedQuestionId request) authorization)
@@ -113,7 +117,7 @@ app staticDirectory library domain stateCatalog store model = serve (Proxy :: Pr
         :<|> (\ident authorization -> withUser store (\user -> Persona.personaHistory store user ident) authorization)
         :<|> (\ident theme authorization -> withUser store (\user -> Persona.rejectTheme store user ident theme) authorization)
         :<|> pure (Health "ok" "tao-of-lila")
-        :<|> (\authorization casting -> withUser store (\_ -> interpretPrivateCasting library model casting) authorization)
+        :<|> (\authorization casting -> withUser store (\user -> withReadingConsent store user (interpretPrivateCasting library model casting)) authorization)
         :<|> liftIO freshCastingState
         :<|> (pure . nextCastingState)
         :<|> (pure . nextCastingLine)
@@ -143,6 +147,7 @@ runStore action = do
 
 renderStoreError :: StoreError -> ServerError
 renderStoreError InvalidCredentials = err401 {errBody = encode (object ["error" .= ("User ID or password is incorrect" :: Text), "code" .= ("invalid_credentials" :: Text)])}
+renderStoreError RateLimited = jsonError err429 "Too many attempts. Try again in 15 minutes."
 renderStoreError InvalidSession = err401 {errBody = encode (object ["error" .= ("Your session is no longer valid. Please log in again." :: Text), "code" .= ("invalid_session" :: Text)])}
 renderStoreError UsernameTaken = jsonError err409 "That username is already registered"
 renderStoreError (InvalidInput message) = jsonError err400 message
