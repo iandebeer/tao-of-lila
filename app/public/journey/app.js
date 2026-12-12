@@ -1,18 +1,18 @@
-import {diaryCover,installDiaryGestures,latestReading,diarySelection} from './diary.js?v=c004796e4e91f962';
-import {horizontalFlip} from './card-shell.js?v=c004796e4e91f962';
-import {appPath} from './paths.js?v=c004796e4e91f962';
-import {createPrivateCasting} from './private-casting.js?v=c004796e4e91f962';
-import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=c004796e4e91f962';
-import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=c004796e4e91f962';
-import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=c004796e4e91f962';
-import {localStateField} from './local-field.js?v=c004796e4e91f962';
-import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail} from './state-viewer.js?v=c004796e4e91f962';
-import {api} from './api.js?v=c004796e4e91f962';
-import {createInterpretationFlow} from './interpretation-flow.js?v=c004796e4e91f962';
-import {journey,preview,scenario} from './service.js?v=c004796e4e91f962';
-import {scenarios} from './demo.js?v=c004796e4e91f962';
-import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=c004796e4e91f962';
-import {mountJourneyCeremony} from './ceremony.js?v=c004796e4e91f962';
+import {diaryCover,installDiaryGestures,latestReading,diarySelection} from './diary.js?v=5da650aeb10c73c6';
+import {horizontalFlip} from './card-shell.js?v=5da650aeb10c73c6';
+import {appPath} from './paths.js?v=5da650aeb10c73c6';
+import {createPrivateCasting} from './private-casting.js?v=5da650aeb10c73c6';
+import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=5da650aeb10c73c6';
+import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=5da650aeb10c73c6';
+import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=5da650aeb10c73c6';
+import {localStateField} from './local-field.js?v=5da650aeb10c73c6';
+import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail,lineFigure} from './state-viewer.js?v=5da650aeb10c73c6';
+import {api} from './api.js?v=5da650aeb10c73c6';
+import {createInterpretationFlow} from './interpretation-flow.js?v=5da650aeb10c73c6';
+import {journey,preview,scenario} from './service.js?v=5da650aeb10c73c6';
+import {scenarios} from './demo.js?v=5da650aeb10c73c6';
+import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=5da650aeb10c73c6';
+import {mountJourneyCeremony} from './ceremony.js?v=5da650aeb10c73c6';
 const main=document.querySelector('main'), nav=document.querySelector('#navigation'), status=document.querySelector('#status');
 const interpretationFlow=createInterpretationFlow(journey);
 const privateCasting=createPrivateCasting();
@@ -43,10 +43,10 @@ function name(number){return catalog.find(h=>h.hexagramNumber===number)?.hexagra
 function splash(){return splashMarkup();}
 function auth(signup){return splashMarkup(signup);}function encounter(){
   const r=w()?.workflowCasting?.result;
-  return data&&w().workflowEventId?{persona:selectedPersonaName(),eventId:w().workflowEventId,question:w().workflowQuestion,interpretation:data.interpretation,pending:interpretationFlow.pending,aiConsent:data.aiConsent,selection:r?{primary:r.primaryBinaryValue,resulting:r.transformedBinaryValue,changing:r.changingLines,role:'primary'}:null}:null;
+  return data&&w().workflowEventId?{persona:selectedPersonaName(),eventId:w().workflowEventId,question:w().workflowQuestion,interpretation:data.interpretation,pending:interpretationFlow.pending,error:interpretationFlow.error,aiConsent:data.aiConsent,selection:r?{primary:r.primaryBinaryValue,resulting:r.transformedBinaryValue,changing:r.changingLines,role:'primary'}:null}:null;
 }
 function castingLines(){const lines=w().workflowCasting?.completedLines||[];return `<div class="casting-lines" aria-label="${lines.length} of six lines cast, bottom first">${Array.from({length:6},(_,i)=>{const line=lines.find(l=>l.lineNumber===i+1);return `<div class="${line?`${line.lineValue%2?'yang':'yin'} ${line.isChanging?'changing':''}`:'uncast'}" aria-label="${line?`Line ${i+1}: ${line.lineValue} · ${esc(line.lineInterpretation)}`:`Line ${i+1}`}" ><span></span><span></span></div>`;}).join('')}</div>`;}
-function tileActions(){const casting=w().workflowCasting,r=casting?.result;return `<nav class="journey-actions" aria-label="Casting actions">${r?action('open-reading',`${hexagramThumbnail(stateCatalog,r.primaryBinaryValue)}${r.primaryKingWenNumber} · ${esc(name(r.primaryKingWenNumber))} · Open reading`):w().workflowStage==='casting'?`${castingLines()}${action('continue-casting','Continue casting')}`:action(w().workflowStage==='question'?'edit-question':'question','Begin casting')}</nav>`;}
+function tileActions(){const casting=w().workflowCasting,r=casting?.result;return `<nav class="journey-actions" aria-label="Casting actions">${r?action('open-reading',`${hexagramThumbnail(stateCatalog,r.primaryBinaryValue)}<span class="sr-only">Open reading</span>`):w().workflowStage==='casting'?`${castingLines()}${action('continue-casting','Continue casting')}`:action(w().workflowStage==='question'?'edit-question':'question','Begin casting')}</nav>`;}
 function tile(){return `<section data-current-encounter="${w().workflowEventId??''}">${leelaCard(stateCatalog,data.game.gameCurrentState.stateId,encounter())}${tileActions()}${fieldError}</section>`;}
 function progress(){return `<section class="journey">${leelaCard(stateCatalog,data.game.gameCurrentState.stateId)}${tileActions()}<details><summary>Field of possibility</summary>${localStateField(data.game,stateCatalog)}</details></section>`;}
 function diePips(amount){
@@ -54,8 +54,7 @@ function diePips(amount){
   return amount?`<span class="die" role="img" aria-label="${amount} pips">${Array.from({length:9},(_,i)=>`<span class="${positions[amount]?.includes(i+1)?'pip':''}"></span>`).join('')}</span>`:'<span class="action-symbol" aria-hidden="true">○</span>';
 }
 function readingActions(r){
-  const pair={primary:r.primaryBinaryValue,resulting:r.transformedBinaryValue,changing:r.changingLines,role:'resulting'};
-  return `<nav class="journey-actions" aria-label="Reading actions"><div>${hexControl(r.transformedBinaryValue,'◉ Resulting hexagram',pair)}</div><button type="button" data-view-lines data-primary="${r.primaryBinaryValue}" data-resulting="${r.transformedBinaryValue}" data-changing="${r.changingLines.join(',')}" ${r.changingLines.length?'':'disabled'}><span class="action-symbol" aria-hidden="true">☯</span>${r.changingLines.length?'Changing lines '+r.changingLines.join(', '):'No changing lines'}</button><button type="button" data-action="board-move" ${data.interpretation||data.aiConsent===false?'':'disabled'}>${diePips(r.lilaMoveSquares)}${r.lilaMoveSquares?'Leela board move':'Stay here'}<small>Reflect, then acknowledge</small></button></nav>`;
+  return `<nav class="journey-actions reading-actions" aria-label="Reading actions"><button type="button" data-view-hex="${r.transformedBinaryValue}" data-primary="${r.primaryBinaryValue}" data-resulting="${r.transformedBinaryValue}" data-changing="${r.changingLines.join(',')}" data-role="resulting" aria-label="Resulting hexagram ${r.transformedKingWenNumber}">${hexagramThumbnail(stateCatalog,r.transformedBinaryValue)}</button><button type="button" data-view-lines data-primary="${r.primaryBinaryValue}" data-resulting="${r.transformedBinaryValue}" data-changing="${r.changingLines.join(',')}" aria-label="${r.changingLines.length?'Changing lines '+r.changingLines.join(', '):'No changing lines'}">${lineFigure(r.primaryBinaryValue,6,r.changingLines)}</button><button type="button" data-action="board-move" aria-label="${r.lilaMoveSquares?'Move '+r.lilaMoveSquares+' squares':'Stay'} · continue to reflection" ${data.interpretation||data.aiConsent===false?'':'disabled'}>${r.lilaMoveSquares?diePips(r.lilaMoveSquares):'<span class="stay">Stay</span>'}</button></nav>`;
 }
 function selectedPersonaName(){return personas.find(p=>p.personaId===(data?.game?.gameJourney?.journeyPersonaId??selectedPersonaId))?.personaName||'';}
 function question(){return `<section class="narrow">${heading('An intention for this encounter','What is asking<br>for your attention?')}${context()}<form id="question-form">${preview?'':buttons(action('suggest','Use a question from the last interpretation',true))}<label for="question">${esc(selectedPersonaName()?`${selectedPersonaName()}’s question`:'Your question')} · edit or replace freely</label><textarea id="question" required placeholder="What might I understand more clearly?">${esc(draft)}</textarea><small id="save-state" class="help">${dirty?'Unsaved changes':'Changes are saved as you write.'}</small>${fieldError}${buttons('<button type="submit">Begin Casting</button>'+action('view-tile','View tile',true))}</form></section>`;}
@@ -63,8 +62,7 @@ function casting(){const lines=w().workflowCasting.completedLines;return `<secti
 
 function interpretation(){
   const r=w().workflowCasting.result;
-  const state=data.aiConsent===false?'<p class="muted">AI readings are off. Swipe left to read the source texts, then continue to your reflection.</p>':data.interpretation?'':interpretationFlow.pending||stage()==='result'?'<p role="status">Preparing the interpretation of your casting…</p>':`<p class="${interpretationFlow.error?'error':'muted'}" role="status">${esc(interpretationFlow.error||'Your saved reading is not available yet. Reload to check its status, or retry the interpretation.')}</p>${buttons(action('reload','Check saved reading',true)+action('generate','Retry interpretation'))}`;
-  return `<section data-current-encounter="${w().workflowEventId}">${questionDisplay(w().workflowQuestion)}${hexagramCard(stateCatalog,{primary:r.primaryBinaryValue,resulting:r.transformedBinaryValue,changing:r.changingLines,role:'primary'},encounter())}${readingActions(r)}${state}${fieldError}${buttons(action('view-tile','View tile',true)+(data.interpretation||data.aiConsent===false?action('reflection','Continue to your reflection'):''))}<details><summary>Movement from this casting</summary>${movementDerivation(r)}</details></section>`;
+  return `<section data-current-encounter="${w().workflowEventId}">${hexagramCard(stateCatalog,{primary:r.primaryBinaryValue,resulting:r.transformedBinaryValue,changing:r.changingLines,role:'primary'},encounter())}${readingActions(r)}${fieldError}<details class="movement-details"><summary>Movement from this casting</summary>${movementDerivation(r)}</details></section>`;
 }
 
 function reflection(){return `<section class="narrow">${heading('Your reflection','What stays with you?')}<p>Having read the source texts or saved AI interpretation, write your own understanding, feelings, or questions below.</p>${questionDisplay(w().workflowQuestion)}<p class="serif">${identity()}</p><small>Changing lines: ${w().workflowCasting.result.changingLines.join(', ')||'none'}</small><form id="journal-form"><label for="journal">Your journal</label><textarea id="journal" placeholder="Begin wherever you are…">${esc(journal)}</textarea><small id="save-state" class="help">${dirty?'Unsaved changes':'Your writing is saved as you pause.'}</small>${fieldError}${buttons('<button type="submit">Save / Continue</button>')}</form></section>`;}
@@ -98,14 +96,14 @@ function renderPersonaOrb(route){
 function openPersonaPerspective(){
   const persona=personas.find(p=>p.personaId===(data?.game?.gameJourney?.journeyPersonaId??selectedPersonaId));if(!persona)return;
   const dialog=document.createElement('dialog');dialog.className='persona-perspective';dialog.setAttribute('aria-label',`${persona.personaName} perspective`);
-  dialog.innerHTML=`<header><h2>${esc(persona.personaName)}</h2><button type="button" data-close-perspective>Close ×</button></header>${personaAvatar(persona.personaAvatar,persona.personaName)}<p>${esc(persona.personaDescription||'')}</p>${data?`<h3>${label(data.game.gameCurrentState)}</h3>${questionDisplay(w().workflowQuestion||'No question yet.')}<p>${data.movement?`Outcome: ${data.movement.amount===0?'Stay here':`move ${data.movement.amount}`} · ${label(data.movement.final)}`:'The casting outcome will appear here.'}</p>${['progress','question'].includes(stage())?'<button type="button" data-perspective-question>Pose or edit question</button>':'<p>The question was finalized when casting began.</p>'}${stage()==='interpretation'&&data.interpretation?'<button type="button" data-perspective-journal>Journal on this encounter</button>':''}<h3>Saved journal</h3><p class="journal-text">${esc(w().workflowJournal||'No journal entry for this encounter yet.')}</p>`:'<p>Continue this Persona’s journey to pose a question.</p>'}`;
+  dialog.innerHTML=`<header><h2>${esc(persona.personaName)}’s question</h2><button type="button" data-close-perspective aria-label="Close question">×</button></header>${data?questionDisplay(w().workflowQuestion||'No question yet.'):'<p>No question yet.</p>'}<div class="actions"><button type="button" data-perspective-diary>View diary</button></div>`;
   document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.querySelector('[data-close-perspective]').onclick=()=>dialog.close();
-  dialog.querySelector('[data-perspective-question]')?.addEventListener('click',()=>{dialog.close();void run(async()=>{if(stage()==='progress')await command('question');go();});});
-  dialog.querySelector('[data-perspective-journal]')?.addEventListener('click',()=>{dialog.close();void run(async()=>{await command('reflection');sync(journey.state,true);go();});});
+  dialog.querySelector('[data-perspective-diary]').addEventListener('click',()=>{dialog.close();void run(async()=>{await saveDraft();if(!data)await load();go('diary');});});
   dialog.showModal();
 }
 function render(){
   disposeSplash();disposeDiary();
+  const menu=document.querySelector('.journey-menu');if(menu)menu.open=false;
   ceremony?.dispose();ceremony=null;ceremonyComplete=false;
   let route=(location.hash.slice(1)||'splash').split('/')[0];
   if(route!=='private-casting'&&privateCasting.active)privateCasting.clear();
@@ -170,12 +168,12 @@ function render(){
 }
 function go(route=stage()){location.hash=route;render();}
 function loadStateInfo(){
-  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=c004796e4e91f962':appPath('/state-views'))
+  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=5da650aeb10c73c6':appPath('/state-views'))
     .then(response=>{if(response.ok===false)throw Error('Tile references could not be loaded. Please reload to retry.');return response.json();})
     .then(catalog=>{stateCatalog=catalog;return catalog;})
     .catch(error=>{stateCatalogPromise=null;throw error;}));
 }
-async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=c004796e4e91f962').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
+async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=5da650aeb10c73c6').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
 async function command(action,text=null,visual=null){sync(await journey.command(action,text,visual));}
 function saveLabel(text){const node=document.querySelector('#save-state');if(node)node.textContent=text;}
 function showError(error){if(error.staleSession)return;const node=document.querySelector('#form-error')||status;node.textContent=error.message;node.classList.add('error');saveLabel('Not saved yet. Your writing is still here; retry before leaving.');}
@@ -225,6 +223,7 @@ async function confirmPause(){
   go('paused');
 }
 document.addEventListener('click',e=>{
+  const menu=document.querySelector('.journey-menu');if(menu&&!e.target.closest('.journey-menu'))menu.open=false;
   const button=e.target.closest('[data-action]');if(!button)return;
   const a=button.dataset.action;
   run(async()=>{
@@ -232,7 +231,7 @@ document.addEventListener('click',e=>{
     if(a==='private-exit'){privateCasting.clear();await choosePersonas();return;}
     if(a==='private-next'){await ceremony.next();if(privateCasting.complete){if(accountAIConsent)await privateCasting.interpret(render);else render();}return;}
     if(a==='private-interpret'){await privateCasting.interpret(render);return;}
-    if(a==='persona-perspective'){await saveDraft();if(!data)await load();go('diary-cover');return;}
+    if(a==='persona-perspective'){openPersonaPerspective();return;}
     if(a==='create-persona'){editingPersona=null;acceptedAvatar=null;pendingAvatar=null;go('create-persona');return;}
     if(a==='diary-cover'){await saveDraft();go('diary-cover');return;}
     if(a==='diary-edit'){const p=activePersona();editingPersona=p;acceptedAvatar=p.personaAvatar;go('create-persona');return;}
@@ -252,11 +251,12 @@ document.addEventListener('click',e=>{
     if(a==='reset'){journey.reset();return;}
     if(a==='skip'){sync(await journey.skip());go('interpretation');return;}
     if(a==='suggest'){await saveDraft();await command('suggest');sync(journey.state,true);render();return;}
-    if(a==='generate'){await requestInterpretation();return;}
+    if(a==='generate'){document.querySelector('dialog.state-viewer')?.close?.();await requestInterpretation();return;}
     if(a==='reflection'&&!data.interpretation&&data.aiConsent!==false)return;
     await saveDraft();await command(a);sync(journey.state,true);go();
   });
 });
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.querySelector('.journey-menu');if(menu?.open){menu.open=false;document.querySelector('.brand')?.focus();}}});
 addEventListener('hashchange',()=>{if(!busy)render();});
 document.querySelector('.brand').addEventListener('click',e=>{if(busy)e.preventDefault();});
 addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue='';}});
@@ -268,7 +268,7 @@ addEventListener('pageshow',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)void saveDraft().catch(showError);});
 installStateViewer({preview,loadCatalog:loadStateInfo,getPersonaName:selectedPersonaName,getEncounter:()=>data?encounter():null});
 await loadAssets();
-try{labels=await fetch('./hexagram-labels.json?v=c004796e4e91f962').then(r=>r.json());}catch{}
+try{labels=await fetch('./hexagram-labels.json?v=5da650aeb10c73c6').then(r=>r.json());}catch{}
 render();
 if(!preview&&api.authenticated){const resumeRoute=location.hash.slice(1);try{await choosePersonas();try{const game=await api.game();const id=game.gameJourney.journeyPersonaId;if(personas.some(p=>p.personaId===id)){selectedPersonaId=id;await load();go(['tile','history','paused','diary-cover','diary','saved-reading','settings'].includes(resumeRoute.split('/')[0])?resumeRoute:stage());}}catch(error){if(error.status!==409&&error.status!==400)throw error;}}catch(error){if(!error.staleSession&&!api.authenticated){personaLoading=false;personas=[];data=null;if(!['#login','#signup'].includes(location.hash))go('login');}showError(error);}}
 if(preview){status.textContent='Loading your saved journey…';try{await load();status.textContent='';if(location.hash && location.hash!=='#splash')go();else render();}catch(error){showError(error);}}

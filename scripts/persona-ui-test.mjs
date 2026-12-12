@@ -14,10 +14,10 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
   let selected=null, savedBody=null, generated=0;
   const events={};
   const node=selector=>{
-    if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',value:'',dataset:{},setAttribute(){},handlers:{},classList:{add(){}},focus(){},replaceChildren(){},addEventListener(type,fn){this.handlers[type]=fn;}});
+    if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',value:'',dataset:{},setAttribute(){},querySelector:child=>node(child),showModal(){this.open=true;},close(){this.open=false;},remove(){},handlers:{},classList:{add(){}},focus(){},replaceChildren(){},addEventListener(type,fn){this.handlers[type]=fn;}});
     return nodes.get(selector);
   };
-  const document={body:{dataset:{}},querySelector:node,querySelectorAll(selector){
+  const document={createElement:()=>node('perspective-dialog'),body:{dataset:{},append(){}},querySelector:node,querySelectorAll(selector){
     if(selector==='[data-persona]')return people.filter(p=>node('main').innerHTML.includes(`data-persona="${p.personaId}"`)).map(p=>{const button=node(`select-${p.personaId}`);button.dataset={persona:String(p.personaId)};return button;});
     return [];
   },addEventListener(type,handler){events[type]=handler;}};
@@ -87,6 +87,12 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
   assert.equal(savedBody.draftDescription,'A patient observer');
   if(['skip','fail','unaccepted'].includes(avatarMode))assert.equal(savedBody.draftAvatar,null,'only accepted avatars are saved');
   else assert.match(savedBody.draftAvatar.avatarAsset,avatarMode==='regenerate'?/BBBB$/:/AAAA$/);
+  projection.workflow.workflowQuestion='How can I listen?';
+  events.click({target:{closest:selector=>selector==='[data-action]'?{dataset:{action:'persona-perspective'}}:null}});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(node('perspective-dialog').open,true,'avatar opens question overlay');
+  assert.match(node('perspective-dialog').innerHTML,/View diary/);
+  assert.doesNotMatch(node('perspective-dialog').innerHTML,/Saved journal|Outcome:/);
   console.log(`ok - ${mode}, ${count} existing personas, avatar ${avatarMode}: routing, explicit creation, context and optional avatar persistence`);
 }
 

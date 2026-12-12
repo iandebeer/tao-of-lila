@@ -570,3 +570,11 @@ The preview at `https://leela.day/preview` opens directly, without a Cloudflare
 login or invitation code. Testers use the app’s normal sign-in/create-account
 form. The preview service and database remain separate from production; see
 [direct preview entry](docs/restricted-preview.md#direct-public-preview-entry--12-december-2026).
+
+The journey header opens its navigation from the centered **Dao of Leela** title.
+The avatar opens the current question with access to the diary. Casting results
+show the hexagram artwork and three compact actions: resulting hexagram,
+changing lines, and the movement die (or **Stay**). Swipe a card right for text
+and left for artwork; keyboard users can use Right/Left Arrow or Enter on the
+card. Reading recovery appears on the text side, without extra controls below
+the artwork. The movement derivation remains available below the action strip.

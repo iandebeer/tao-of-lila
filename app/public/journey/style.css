@@ -135,3 +135,24 @@ body[data-journey-screen=casting] .masthead nav,body[data-journey-screen=casting
 .card-trigram-overlay .card-trigram-target:focus-visible{outline:3px solid #352511;outline-offset:3px;background:#ffffff20}
 .card-changing-cues{position:absolute;left:0;right:0;bottom:1.1%;display:flex;justify-content:center;gap:.5rem;font-size:.7rem;line-height:1.1;pointer-events:none;color:#3a2816}
 .card-changing-cues span{background:#f8ecd1;padding:.12rem .3rem;border-radius:.3rem}
+
+/* One quiet header and a compact casting action strip. */
+.masthead{position:relative;display:block;padding:.6rem 4.25rem;min-height:4rem}
+.leela-brand-tools{display:flex;justify-content:center;width:100%}
+.journey-menu{border:0;margin:0;padding:0;position:relative;max-width:100%}
+.journey-menu>.brand{list-style:none;cursor:pointer;min-height:44px;justify-content:center;padding:.4rem 0;background:none;white-space:nowrap}
+.journey-menu>.brand::-webkit-details-marker{display:none}
+.journey-menu>nav{position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:stretch;gap:.2rem;width:min(18rem,calc(100vw - 2rem));padding:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;box-shadow:0 .6rem 1.5rem #293d3520}
+.journey-menu:not([open])>nav{display:none}
+.journey-menu>nav button,.journey-menu>nav a{width:100%;text-align:left;justify-content:flex-start;background:transparent;margin:0}
+.reading-actions{height:6.5rem;gap:.65rem}
+.reading-actions>button{display:grid;place-items:center;padding:.35rem;overflow:hidden}
+.reading-actions img{display:block;width:auto;height:5.5rem;max-width:100%;object-fit:contain;margin:0;border-radius:.25rem}
+.reading-actions .state-lines{width:min(100%,4rem);margin:0}
+.reading-actions .state-line{height:.45rem;margin:.3rem 0;gap:.5rem}
+.reading-actions .state-line.yang{gap:0}.reading-actions .state-line small{display:none}
+.reading-actions .state-line.is-changing{outline:2px solid #a35b3b;outline-offset:2px}
+.reading-actions .die{transform:scale(1.5)}.reading-actions .stay{font:1.2rem Georgia,serif}
+.movement-details{width:min(100%,32rem);margin:1rem auto}
+body:is([data-journey-screen=tile],[data-journey-screen=result],[data-journey-screen=interpretation]) footer{display:none}
+body:is([data-journey-screen=tile],[data-journey-screen=result],[data-journey-screen=interpretation]) main{padding-top:.25rem}

@@ -1,7 +1,7 @@
-import {setArtwork,responsiveArtwork} from './art-assets.js?v=c004796e4e91f962';
-import {appPath} from './paths.js?v=c004796e4e91f962';
-import {cardShell,installCardGestures} from './card-shell.js?v=c004796e4e91f962';
-import {esc,paragraphs,createParagraphRenderer} from './text.js?v=c004796e4e91f962';
+import {setArtwork,responsiveArtwork} from './art-assets.js?v=5da650aeb10c73c6';
+import {appPath} from './paths.js?v=5da650aeb10c73c6';
+import {cardShell,installCardGestures} from './card-shell.js?v=5da650aeb10c73c6';
+import {esc,paragraphs,createParagraphRenderer} from './text.js?v=5da650aeb10c73c6';
 
 export function safeAsset(path){return typeof path==='string' && /^\/assets\/[a-zA-Z0-9_./-]+$/.test(path) && !path.includes('..')?path:null;}
 export function imageMarkup(path,alt){const safe=safeAsset(path);return safe?`<img class="state-art" src="${esc(appPath(safe))}" alt="${esc(alt)}" loading="lazy">`:'';}
@@ -73,7 +73,7 @@ function interpretationMarkup(value){return typeof value==='string'?paragraphs(v
 function encounterText(context,part){
   if(!context)return '<p class="eyebrow">Reference text · outside a reading</p>';
   if(context.aiConsent===false&&!context.interpretation)return '<p class="eyebrow">Source and reference text · AI readings off</p>';
-  return `<section><p class="eyebrow">Saved AI interpretation · ${esc(context.persona||'Persona')} · encounter ${esc(context.eventId)}</p><blockquote>${esc(context.question||'')}</blockquote>${context.interpretation?interpretationMarkup(context.interpretation[part]||context.interpretation.context):`<p role="status">${esc(context.pending?'Your interpretation is being prepared.':'Interpretation unavailable. Close the card and use Retry interpretation.')}</p>`}</section><hr><p class="eyebrow">Source and reference text</p>`;
+  return `<section><p class="eyebrow">Saved AI interpretation · ${esc(context.persona||'Persona')} · encounter ${esc(context.eventId)}</p><blockquote>${esc(context.question||'')}</blockquote>${context.interpretation?interpretationMarkup(context.interpretation[part]||context.interpretation.context):`<p role="status">${esc(context.pending?'Your interpretation is being prepared.':context.error||'Your saved interpretation is not available yet.')}</p>${!context.pending?'<button type="button" data-action="generate">Retry interpretation</button>':''}`}</section><hr><p class="eyebrow">Source and reference text</p>`;
 }
 export function leelaCard(catalog,id,context=null){
   const view=stateById(catalog,id);if(!view)return '<p role="status">Loading tile…</p>';
@@ -111,7 +111,7 @@ export function changingLineMarkup(catalog,selection,context=null){
 export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=>'',getEncounter=()=>null}={}){
   let catalogPromise,dialog,opener,request=0,currentSelection=null,activeEncounter=null;
   installCardGestures();
-  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=c004796e4e91f962':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
+  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=5da650aeb10c73c6':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
   const close=()=>dialog?.close();
   document.addEventListener('click',async event=>{
     // Resolve the card's real button so text, artwork and padding all open
