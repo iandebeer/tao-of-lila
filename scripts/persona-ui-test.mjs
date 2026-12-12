@@ -71,7 +71,7 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
   if(avatarMode!=='skip'){
     await node('#generate-avatar').handlers.click();
     assert.equal(node('#persona-description').value,'A patient observer','generation preserves the form');
-    if(avatarMode==='fail')assert.match(node('#avatar-status').textContent,/without an avatar/);
+    if(avatarMode==='fail')assert.match(node('#avatar-status').textContent,/details are still here/);
     else {
       assert.match(node('#avatar-preview').innerHTML,/data:image/);
       if(avatarMode==='regenerate'){await node('#generate-avatar').handlers.click();assert.equal(generated,2);}

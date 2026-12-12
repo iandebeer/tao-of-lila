@@ -32,7 +32,7 @@ import Domain.Journey (allowedStage, validWorkflow, initialWorkflow, Workflow (.
 import Domain.HexagramIndex (binaryToKingWen, kingWenToBinary)
 import Domain.Contemplation
 import qualified Engine.Casting as Casting
-import Runtime.Avatar (avatarPrompt, decodeAvatar)
+import Runtime.Avatar (avatarPrompt, decodeAvatar, AvatarFailure(..), avatarProviderFailure)
 import Runtime.Casting (freshCastingState)
 import Control.Monad (replicateM)
 import Data.List (nub)
@@ -169,6 +169,13 @@ main = do
   assert "avatar generation needs more than a name" (isLeft (avatarPrompt draft {P.draftDescription="",P.draftContext="",P.draftAttributes=[P.PersonaAttribute "place" Null P.PlayerSpecified []]}))
   assert "generated image can be accepted as a persistent avatar" (decodeAvatar "portrait" "{\"data\":[{\"b64_json\":\"AAAA\"}]}" == Right (P.Avatar "portrait" (Just "data:image/png;base64,AAAA")))
   assert "missing generated image is rejected" (isLeft (decodeAvatar "portrait" "{\"data\":[]}"))
+  let providerFailure status message = avatarProviderFailure status (encode (object ["error" .= object ["message" .= (message :: T.Text)]]))
+  assert "avatar organization verification is distinguished from timeouts" (avatarFailureCode (providerFailure 403 "Your organization must be verified") == "organization_verification")
+  assert "avatar model access errors are actionable" (avatarFailureCode (providerFailure 403 "You do not have access to this model") == "model_access")
+  assert "avatar quota errors are distinguished from temporary rate limits" (avatarFailureCode (providerFailure 429 "Billing hard_limit reached") == "quota" && avatarFailureCode (providerFailure 429 "Please slow down") == "rate_limit")
+  assert "avatar request rejection is distinguished from provider outage" (avatarFailureCode (providerFailure 400 "Invalid request") == "invalid_request" && avatarFailureCode (providerFailure 503 "Unavailable") == "provider_unavailable")
+  assert "raw avatar errors never leak persona text or credentials" (not ("PRIVATE PERSONA SECRET" `T.isInfixOf` avatarFailureMessage (providerFailure 400 "Invalid field: PRIVATE PERSONA SECRET")))
+
   assert "new structured fields reject non-text values" (isLeft (P.newPersona 4 (P.Player 7) "now" structured {P.draftAttributes=[P.PersonaAttribute "place" (Number 42) P.PlayerSpecified []]}))
   let evidence = P.Evidence "event:1" P.AIInferred "question:1" 1 True "2026-09-23"
   supported <- either (fail . T.unpack) pure (P.observeTheme "loss" evidence a)

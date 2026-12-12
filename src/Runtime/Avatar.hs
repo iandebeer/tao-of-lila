@@ -1,10 +1,12 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- Optional image generation lives in the IO shell; it never changes a journey.
-module Runtime.Avatar (generateAvatar, avatarPrompt, decodeAvatar) where
+module Runtime.Avatar (generateAvatar, avatarPrompt, decodeAvatar, AvatarFailure(..), avatarProviderFailure) where
 
 import Control.Exception (throwIO, try)
 import Data.Aeson (Value (..), eitherDecode, encode, object, withObject, (.:), (.=))
 import Data.Aeson.Types (parseEither)
+import qualified Data.Aeson.KeyMap as KM
+import System.IO (hPutStrLn, stderr)
 import qualified Data.ByteString.Lazy as LBS
 import Data.Text (Text)
 import qualified Data.Text as T
@@ -44,6 +46,37 @@ decodeAvatar prompt bytes = do
     then Left "Invalid avatar image"
     else Right (Avatar prompt (Just ("data:image/png;base64," <> encoded)))
 
+-- Interpret provider failures without returning or logging its raw message:
+-- error bodies can contain submitted persona text or credential fragments.
+data AvatarFailure = AvatarFailure
+  { avatarFailureCode :: Text
+  , avatarFailureMessage :: Text
+  } deriving (Eq, Show)
+
+avatarProviderFailure :: Int -> LBS.ByteString -> AvatarFailure
+avatarProviderFailure status bytes
+  | mentions "verif" && (mentions "organization" || mentions "organisation") = failure "organization_verification" "The avatar service needs OpenAI organization verification before it can generate portraits. Your persona details are still here; signing out will not fix this."
+  | status == 401 = failure "credentials" "The avatar service credentials need attention. Your persona details are still here; please wait for the preview service to be corrected."
+  | mentions "insufficient_quota" || mentions "billing" || mentions "hard_limit" = failure "quota" "The avatar service has reached its provider usage limit. Your persona details are still here; please wait for the service limit to be resolved."
+  | status == 403 || status == 404 || mentions "model_not_found" = failure "model_access" "The avatar service does not have access to its configured image model. Your persona details are still here; please wait for the preview service to be corrected."
+  | status == 429 = failure "rate_limit" "The avatar service is busy. Your persona details are still here; wait a little before trying Generate Avatar again."
+  | mentions "content_policy" || mentions "moderation" || mentions "safety" = failure "content_rejected" "The image service could not use these portrait details. Your text is still here. Try describing the person's appearance without a scene of violence or captivity."
+  | status >= 500 = failure "provider_unavailable" "The image provider is temporarily unavailable. Your persona details are still here; try Generate Avatar again later."
+  | otherwise = failure "invalid_request" "The image service rejected the avatar request. Your persona details are still here; the preview service needs attention before you retry."
+  where
+    fields = case eitherDecode bytes of
+      Right (Object root) -> case KM.lookup "error" root of Just (Object value) -> value; _ -> KM.empty
+      _ -> KM.empty
+    text key = case KM.lookup key fields of Just (String value) -> T.toCaseFold value; _ -> ""
+    details = T.intercalate " " [text "code", text "type", text "message"]
+    mentions value = value `T.isInfixOf` details
+    failure = AvatarFailure
+
+reportFailure :: Int -> AvatarFailure -> IO a
+reportFailure status failure = do
+  hPutStrLn stderr ("avatar_provider_failure status=" <> show status <> " category=" <> T.unpack (avatarFailureCode failure))
+  throwIO (ExternalService (avatarFailureMessage failure))
+
 generateAvatar :: PersonaDraft -> IO Avatar
 generateAvatar draft = do
   prompt <- either (throwIO . InvalidInput) pure (avatarPrompt draft)
@@ -61,8 +94,11 @@ generateAvatar draft = do
         , responseTimeout = responseTimeoutMicro 180000000
         }
   attempted <- try (httpLbs request manager) :: IO (Either HttpException (Response LBS.ByteString))
-  response <- either (const unavailable) pure attempted
-  if statusCode (responseStatus response) /= 200 then unavailable
-    else either (const unavailable) pure (decodeAvatar prompt (responseBody response))
-  where
-    unavailable = throwIO (ExternalService "Avatar generation did not finish. Retry or create your persona without an avatar.")
+  response <- case attempted of
+    Left (HttpExceptionRequest _ ResponseTimeout) -> reportFailure 0
+      (AvatarFailure "timeout" "The image provider took too long to finish this portrait. Your details are still here; try Generate Avatar again without signing out.")
+    Left _ -> reportFailure 0 (AvatarFailure "network" "The avatar service could not reach the image provider. Your details are still here; try Generate Avatar again later.")
+    Right value -> pure value
+  if statusCode (responseStatus response) /= 200
+    then reportFailure (statusCode (responseStatus response)) (avatarProviderFailure (statusCode (responseStatus response)) (responseBody response))
+    else either (const (reportFailure 200 (AvatarFailure "invalid_response" "The image provider returned no usable portrait. Your details are still here; try Generate Avatar again."))) pure (decodeAvatar prompt (responseBody response))

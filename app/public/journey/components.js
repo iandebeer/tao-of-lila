@@ -1,12 +1,12 @@
-import {appPath} from './paths.js?v=215bc49d186fb37e';
-import {esc,createParagraphRenderer} from './text.js?v=215bc49d186fb37e';
-export {esc} from './text.js?v=215bc49d186fb37e';
-import {hexControl,stateControl,setDeckAssets} from './state-viewer.js?v=215bc49d186fb37e';
+import {appPath} from './paths.js?v=c004796e4e91f962';
+import {esc,createParagraphRenderer} from './text.js?v=c004796e4e91f962';
+export {esc} from './text.js?v=c004796e4e91f962';
+import {hexControl,stateControl,setDeckAssets} from './state-viewer.js?v=c004796e4e91f962';
 export const label=s=>s?`${esc(s.stateId)} · ${esc(s.stateName)}`:'The beginning of your journey';
 export const action=(id,text,secondary=false)=>`<button type="button" data-action="${id}" class="${secondary?'secondary':''}">${text}</button>`;
 export const questionDisplay=text=>`<blockquote class="question-display"><span class="eyebrow">Your question</span><p>${esc(text)}</p></blockquote>`;
 let assets={};
-export async function loadAssets(){try{const [existing,deck]=await Promise.all([fetch('./assets.json?v=215bc49d186fb37e').then(r=>r.json()),fetch('./deck-assets.json?v=215bc49d186fb37e').then(r=>r.json())]);assets={...existing,...deck};setDeckAssets(deck);}catch{assets={};}}
+export async function loadAssets(){try{const [existing,deck]=await Promise.all([fetch('./assets.json?v=c004796e4e91f962').then(r=>r.json()),fetch('./deck-assets.json?v=c004796e4e91f962').then(r=>r.json())]);assets={...existing,...deck};setDeckAssets(deck);}catch{assets={};}}
 export function artwork(kind,id,title){
   const path=assets[kind]?.[id];
   return typeof path==='string' && /^\.?\.?\//.test(path)?`<img class="symbol-art" src="${esc(appPath(path))}" alt="${esc(title)}">`:`<img class="art-slot" src="./yin-yang.svg" alt="Yin–Yang">`;
