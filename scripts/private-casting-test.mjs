@@ -52,9 +52,9 @@ const {personaCards,personaEntryRoute,availablePersonas}=await import('../app/pu
 const {action,esc}=await import('../app/public/journey/components.js');
 const nodes=new Map(), handlers={};
 const node=selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',dataset:{},setAttribute(){},querySelector:selector=>node(selector),classList:{add(){}},focus(){},replaceChildren(){},addEventListener(){}});return nodes.get(selector);};
-let hash='#personas', interpretCalls=0;
+let hash='#personas', interpretCalls=0, appConsent=true;
 const appTransport={authenticated:true,async request(path,method,body){
-  if(path==='/account-preferences')return {readingAIConsent:true};
+  if(path==='/account-preferences')return {readingAIConsent:appConsent};
   if(path==='/personas')return [];
   if(path==='/private-casting/interpret')interpretCalls++;
   return transport.request(path,method,body);
@@ -75,3 +75,10 @@ assert.match(node('main').innerHTML,/A private reflection/);
 await click('private-exit');assert.equal(hash,'#personas');
 assert.doesNotMatch(node('main').innerHTML,/A private reflection/);
 console.log('ok - actual app: post-login private entry without persona, automatic interpretation and return to picker');
+
+appConsent=false;
+await click('personas');await click('private-casting');await click('private-next');
+assert.equal(interpretCalls,1,'opting out never requests a private interpretation');
+assert.match(node('main').innerHTML,/AI readings are off/);
+assert.match(node('main').innerHTML,/Explore hexagram/,'private opt-out reaches source references');
+console.log('ok - source-only private casting completes and opens reference controls without a provider request');

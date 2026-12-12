@@ -1,18 +1,18 @@
-import {diaryCover,installDiaryGestures,latestReading} from './diary.js?v=110a6aad63554c84';
-import {horizontalFlip} from './card-shell.js?v=110a6aad63554c84';
-import {appPath} from './paths.js?v=110a6aad63554c84';
-import {createPrivateCasting} from './private-casting.js?v=110a6aad63554c84';
-import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=110a6aad63554c84';
-import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=110a6aad63554c84';
-import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=110a6aad63554c84';
-import {localStateField} from './local-field.js?v=110a6aad63554c84';
-import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail} from './state-viewer.js?v=110a6aad63554c84';
-import {api} from './api.js?v=110a6aad63554c84';
-import {createInterpretationFlow} from './interpretation-flow.js?v=110a6aad63554c84';
-import {journey,preview,scenario} from './service.js?v=110a6aad63554c84';
-import {scenarios} from './demo.js?v=110a6aad63554c84';
-import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=110a6aad63554c84';
-import {mountJourneyCeremony} from './ceremony.js?v=110a6aad63554c84';
+import {diaryCover,installDiaryGestures,latestReading} from './diary.js?v=2b4a81cecdfeb8dd';
+import {horizontalFlip} from './card-shell.js?v=2b4a81cecdfeb8dd';
+import {appPath} from './paths.js?v=2b4a81cecdfeb8dd';
+import {createPrivateCasting} from './private-casting.js?v=2b4a81cecdfeb8dd';
+import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=2b4a81cecdfeb8dd';
+import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=2b4a81cecdfeb8dd';
+import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=2b4a81cecdfeb8dd';
+import {localStateField} from './local-field.js?v=2b4a81cecdfeb8dd';
+import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail} from './state-viewer.js?v=2b4a81cecdfeb8dd';
+import {api} from './api.js?v=2b4a81cecdfeb8dd';
+import {createInterpretationFlow} from './interpretation-flow.js?v=2b4a81cecdfeb8dd';
+import {journey,preview,scenario} from './service.js?v=2b4a81cecdfeb8dd';
+import {scenarios} from './demo.js?v=2b4a81cecdfeb8dd';
+import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=2b4a81cecdfeb8dd';
+import {mountJourneyCeremony} from './ceremony.js?v=2b4a81cecdfeb8dd';
 const main=document.querySelector('main'), nav=document.querySelector('#navigation'), status=document.querySelector('#status');
 const interpretationFlow=createInterpretationFlow(journey);
 const privateCasting=createPrivateCasting();
@@ -170,12 +170,12 @@ function render(){
 }
 function go(route=stage()){location.hash=route;render();}
 function loadStateInfo(){
-  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=110a6aad63554c84':appPath('/state-views'))
+  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=2b4a81cecdfeb8dd':appPath('/state-views'))
     .then(response=>{if(response.ok===false)throw Error('Tile references could not be loaded. Please reload to retry.');return response.json();})
     .then(catalog=>{stateCatalog=catalog;return catalog;})
     .catch(error=>{stateCatalogPromise=null;throw error;}));
 }
-async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=110a6aad63554c84').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
+async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=2b4a81cecdfeb8dd').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
 async function command(action,text=null,visual=null){sync(await journey.command(action,text,visual));}
 function saveLabel(text){const node=document.querySelector('#save-state');if(node)node.textContent=text;}
 function showError(error){if(error.staleSession)return;const node=document.querySelector('#form-error')||status;node.textContent=error.message;node.classList.add('error');saveLabel('Not saved yet. Your writing is still here; retry before leaving.');}
@@ -230,7 +230,7 @@ document.addEventListener('click',e=>{
   run(async()=>{
     if(a==='private-casting'||a==='private-new'){await saveDraft();await privateCasting.begin(accountAIConsent);go('private-casting');return;}
     if(a==='private-exit'){privateCasting.clear();await choosePersonas();return;}
-    if(a==='private-next'){await ceremony.next();if(privateCasting.complete){await privateCasting.interpret(render);}return;}
+    if(a==='private-next'){await ceremony.next();if(privateCasting.complete){if(accountAIConsent)await privateCasting.interpret(render);else render();}return;}
     if(a==='private-interpret'){await privateCasting.interpret(render);return;}
     if(a==='persona-perspective'){await saveDraft();if(!data)await load();go('diary-cover');return;}
     if(a==='create-persona'){editingPersona=null;acceptedAvatar=null;pendingAvatar=null;go('create-persona');return;}
@@ -268,7 +268,7 @@ addEventListener('pageshow',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)void saveDraft().catch(showError);});
 installStateViewer({preview,loadCatalog:loadStateInfo,getPersonaName:selectedPersonaName,getEncounter:()=>data?encounter():null});
 await loadAssets();
-try{labels=await fetch('./hexagram-labels.json?v=110a6aad63554c84').then(r=>r.json());}catch{}
+try{labels=await fetch('./hexagram-labels.json?v=2b4a81cecdfeb8dd').then(r=>r.json());}catch{}
 render();
 if(!preview&&api.authenticated){const resumeRoute=location.hash.slice(1);try{await choosePersonas();try{const game=await api.game();const id=game.gameJourney.journeyPersonaId;if(personas.some(p=>p.personaId===id)){selectedPersonaId=id;await load();go(['tile','history','paused','diary-cover','diary','saved-reading','settings'].includes(resumeRoute.split('/')[0])?resumeRoute:stage());}}catch(error){if(error.status!==409&&error.status!==400)throw error;}}catch(error){if(!error.staleSession&&!api.authenticated){personaLoading=false;personas=[];data=null;if(!['#login','#signup'].includes(location.hash))go('login');}showError(error);}}
 if(preview){status.textContent='Loading your saved journey…';try{await load();status.textContent='';if(location.hash && location.hash!=='#splash')go();else render();}catch(error){showError(error);}}

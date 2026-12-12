@@ -1,4 +1,4 @@
-import {esc} from './text.js?v=110a6aad63554c84';
+import {esc} from './text.js?v=2b4a81cecdfeb8dd';
 
 // This layer presents records; it has no API, storage, casting or movement effects.
 export function cardShell({id,title,front,back,footer=''}){
