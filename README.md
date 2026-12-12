@@ -437,10 +437,14 @@ are included in AI context; none are taken from the authenticated account.
 
 Optional **Generate Avatar** calls authenticated `POST /personas/avatar` with a
 `PersonaDraft`. The server uses `OPENAI_API_KEY` and `OPENAI_IMAGE_MODEL` (default
-`gpt-image-1`) through the [Images API](https://developers.openai.com/api/reference/resources/images/methods/generate).
+`gpt-image-2.5-flare`) through the [Images API](https://developers.openai.com/api/reference/resources/images/methods/generate).
 A preview is returned without saving a persona. Regenerate replaces the preview;
 Accept includes the image when the persona is saved. Unaccepted images are not
 saved. Missing configuration or provider failure never blocks persona creation.
+Provider failures distinguish timeouts, account/model access and request rejection;
+logs contain only the status and controlled failure category, never the portrait
+prompt or raw provider error. Retrying does not require signing out. Keep the
+unsaved persona form open while resolving a failure.
 Images are stored as PNG data URLs in the avatar record for this development
 stage. No upload or external image URL is required. Provider calls occur only
 when Generate Avatar or Regenerate is pressed; each may incur an API charge.

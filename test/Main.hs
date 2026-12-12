@@ -171,6 +171,7 @@ main = do
   assert "missing generated image is rejected" (isLeft (decodeAvatar "portrait" "{\"data\":[]}"))
   let providerFailure status message = avatarProviderFailure status (encode (object ["error" .= object ["message" .= (message :: T.Text)]]))
   assert "avatar organization verification is distinguished from timeouts" (avatarFailureCode (providerFailure 403 "Your organization must be verified") == "organization_verification")
+  assert "retired image model is identified" (avatarFailureCode (providerFailure 400 "This model was retired") == "retired_model")
   assert "avatar model access errors are actionable" (avatarFailureCode (providerFailure 403 "You do not have access to this model") == "model_access")
   assert "avatar quota errors are distinguished from temporary rate limits" (avatarFailureCode (providerFailure 429 "Billing hard_limit reached") == "quota" && avatarFailureCode (providerFailure 429 "Please slow down") == "rate_limit")
   assert "avatar request rejection is distinguished from provider outage" (avatarFailureCode (providerFailure 400 "Invalid request") == "invalid_request" && avatarFailureCode (providerFailure 503 "Unavailable") == "provider_unavailable")

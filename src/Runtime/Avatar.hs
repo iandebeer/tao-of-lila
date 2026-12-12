@@ -58,6 +58,7 @@ avatarProviderFailure status bytes
   | mentions "verif" && (mentions "organization" || mentions "organisation") = failure "organization_verification" "The avatar service needs OpenAI organization verification before it can generate portraits. Your persona details are still here; signing out will not fix this."
   | status == 401 = failure "credentials" "The avatar service credentials need attention. Your persona details are still here; please wait for the preview service to be corrected."
   | mentions "insufficient_quota" || mentions "billing" || mentions "hard_limit" = failure "quota" "The avatar service has reached its provider usage limit. Your persona details are still here; please wait for the service limit to be resolved."
+  | mentions "retired" || mentions "deprecated" || mentions "shut down" = failure "retired_model" "The avatar service is configured with a retired image model. Your persona details are still here; the preview service needs an image model update."
   | status == 403 || status == 404 || mentions "model_not_found" = failure "model_access" "The avatar service does not have access to its configured image model. Your persona details are still here; please wait for the preview service to be corrected."
   | status == 429 = failure "rate_limit" "The avatar service is busy. Your persona details are still here; wait a little before trying Generate Avatar again."
   | mentions "content_policy" || mentions "moderation" || mentions "safety" = failure "content_rejected" "The image service could not use these portrait details. Your text is still here. Try describing the person's appearance without a scene of violence or captivity."
@@ -87,7 +88,7 @@ generateAvatar draft = do
   key <- case configured of
     Just value | not (null value) -> pure value
     _ -> throwIO (ExternalService "Avatar generation is unavailable. You can create your persona without an avatar.")
-  model <- maybe "gpt-image-1" T.pack <$> lookupEnv "OPENAI_IMAGE_MODEL"
+  model <- maybe "gpt-image-2.5-flare" T.pack <$> lookupEnv "OPENAI_IMAGE_MODEL"
   manager <- newManager tlsManagerSettings
   base <- parseRequest "https://api.openai.com/v1/images/generations"
   let request = base
