@@ -62,12 +62,15 @@ avatarProviderFailure status bytes
   | status == 429 = failure "rate_limit" "The avatar service is busy. Your persona details are still here; wait a little before trying Generate Avatar again."
   | mentions "content_policy" || mentions "moderation" || mentions "safety" = failure "content_rejected" "The image service could not use these portrait details. Your text is still here. Try describing the person's appearance without a scene of violence or captivity."
   | status >= 500 = failure "provider_unavailable" "The image provider is temporarily unavailable. Your persona details are still here; try Generate Avatar again later."
-  | otherwise = failure "invalid_request" "The image service rejected the avatar request. Your persona details are still here; the preview service needs attention before you retry."
+  | otherwise = failure ("invalid_request" <> parameterSuffix) "The image service rejected the avatar request. Your persona details are still here; the preview service needs attention before you retry."
   where
     fields = case eitherDecode bytes of
       Right (Object root) -> case KM.lookup "error" root of Just (Object value) -> value; _ -> KM.empty
       _ -> KM.empty
     text key = case KM.lookup key fields of Just (String value) -> T.toCaseFold value; _ -> ""
+    parameterSuffix = case text "param" of
+      value | value `elem` ["model", "prompt", "n", "size", "quality", "output_format", "response_format"] -> "_" <> value
+      _ -> ""
     details = T.intercalate " " [text "code", text "type", text "message"]
     mentions value = value `T.isInfixOf` details
     failure = AvatarFailure
