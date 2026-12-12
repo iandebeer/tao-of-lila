@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
+import {setDeckAssets} from '../app/public/journey/state-viewer.js';
 import {splashMarkup} from '../app/public/journey/splash.js';
+setDeckAssets(JSON.parse(readFileSync('app/public/journey/deck-assets.json')));
 const signin=splashMarkup(),signup=splashMarkup(true);
-assert.match(signin,/Dao of Leela/);assert.match(signin,/dao-of-leela.png/);
-assert.ok(existsSync('app/public/assets/splash/dao-of-leela.png'));
-assert.match(signin,/width="1024" height="1536"/);
+assert.match(signin,/Dao of Leela/);assert.match(signin,/splash-960.webp/);
+assert.ok(existsSync('app/public/assets/deck/splash/splash-480.webp'));
+assert.match(signin,/width="960" height="1440"/);
+assert.match(signin,/srcset=/);assert.doesNotMatch(signin,/\.png/);
 assert.match(signin,/id="auth"/);assert.match(signin,/current-password/);
 assert.match(signin,/Create an account/);assert.doesNotMatch(signin,/type="email"/);
 assert.match(signup,/type="email"/);assert.match(signup,/new-password/);

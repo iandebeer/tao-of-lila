@@ -1,0 +1,3684 @@
+{
+  "title": "Tao of Lila • Image and Judgment Deck",
+  "order": "King Wen",
+  "dimensions_px": [
+    1024,
+    1536
+  ],
+  "card_hit_target_order": [
+    "upper",
+    "lower"
+  ],
+  "line_encoding": {
+    "0": "broken yin",
+    "1": "solid yang",
+    "order": "bottom to top"
+  },
+  "hexagram_source": "https://zh.wikisource.org/wiki/周易",
+  "great_image_source": "https://zh.wikisource.org/wiki/周易/大象",
+  "trigram_sources": {
+    "animals_and_family": "https://ctext.org/book-of-changes/shuo-gua",
+    "later_heaven_directions": "https://bookofchanges.academy/texts/zhouyi-benyi/07-shuogua",
+    "five_phases": "https://libokang.com/classics/zonghe/the-imperially-commissioned-treatise-on-harmonising-the-times-and-distinguishing-the-directions/"
+  },
+  "hexagrams": [
+    {
+      "number": 1,
+      "title": "The Creative",
+      "traditional_chinese": "乾",
+      "pinyin": "Qián",
+      "asset": "hexagrams/01-the-creative.png",
+      "unicode_hexagram": "䷀",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Heaven’s tireless motion: concentric cloud bands open on a boundless dawn sky; a lone scholar begins work steadily before sunrise, creative strength sustained by perseverance. Luminous sky and bronze.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E4%B9%BE",
+      "image_chinese": "乾：天行健，君子以自強不息。",
+      "judgment_chinese": "乾：元亨。利貞。"
+    },
+    {
+      "number": 2,
+      "title": "The Receptive",
+      "traditional_chinese": "坤",
+      "pinyin": "Kūn",
+      "asset": "hexagrams/02-the-receptive.png",
+      "unicode_hexagram": "䷁",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Earth’s receptive breadth: a mare follows a guide down a broad fertile valley, carrying seed for low farms; generous ground bears everything and steadiness finds direction. Moss and warm ochre.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%9D%A4",
+      "image_chinese": "坤：地勢坤，君子以厚德載物。",
+      "judgment_chinese": "坤：元亨。利牝馬之貞。 君子有攸往，先迷後得主。 利西南得朋，東北喪朋。安貞，吉。"
+    },
+    {
+      "number": 3,
+      "title": "Difficulty at the Beginning",
+      "traditional_chinese": "屯",
+      "pinyin": "Zhūn",
+      "asset": "hexagrams/03-difficulty-at-the-beginning.png",
+      "unicode_hexagram": "䷂",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Silvery storm clouds gather with rolling thunder over a new settlement. In the foreground, three people work beside an unfinished timber foundation; one patiently untangles a bundle of ropes and another steadies a first upright post; others share the work. The muddy road leading away to the pass remains empty. Cool jade grey, ink and fresh green. The scene is about patiently organizing a difficult beginning, not fighting the storm.",
+      "retains_approved_sample_art": true,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%B1%AF",
+      "image_chinese": "屯：雲雷，屯；君子以經綸。",
+      "judgment_chinese": "屯：元亨，利貞。勿用有攸往，利建侯。"
+    },
+    {
+      "number": 4,
+      "title": "Youthful Folly",
+      "traditional_chinese": "蒙",
+      "pinyin": "Méng",
+      "asset": "hexagrams/04-youthful-folly.png",
+      "unicode_hexagram": "䷃",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "A spring emerging at the foot of a mountain: one young pupil makes a first sincere inquiry of a quiet teacher on a stone step, others do not intrude. Misty jade and slate.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%92%99",
+      "image_chinese": "蒙：山下出泉，蒙；君子以果行育德。",
+      "judgment_chinese": "蒙：亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。"
+    },
+    {
+      "number": 5,
+      "title": "Waiting",
+      "traditional_chinese": "需",
+      "pinyin": "Xū",
+      "asset": "hexagrams/05-waiting.png",
+      "unicode_hexagram": "䷄",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Clouds gathered above the open sky approach a wide river: travelers share a modest meal and tea on the bank rather than forcing a crossing; confidence, attentive waiting. Warm grey and apricot.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E9%9C%80",
+      "image_chinese": "需：雲上於天，需；君子以飲食宴樂。",
+      "judgment_chinese": "需：有孚，光亨。貞吉，利涉大川。"
+    },
+    {
+      "number": 6,
+      "title": "Conflict",
+      "traditional_chinese": "訟",
+      "pinyin": "Sòng",
+      "asset": "hexagrams/06-conflict.png",
+      "unicode_hexagram": "䷅",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Heaven and water go opposite ways: high clouds drift uphill while a stream runs down, two disputants pause at a wise elder’s riverside bench before conflict goes too far. Slate and silver.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%A8%9F",
+      "image_chinese": "訟：天與水違行，訟；君子以作事謀始。",
+      "judgment_chinese": "訟：有孚，窒，惕，中吉，終凶。利見大人，不利涉大川。"
+    },
+    {
+      "number": 7,
+      "title": "The Army",
+      "traditional_chinese": "師",
+      "pinyin": "Shī",
+      "asset": "hexagrams/07-the-army.png",
+      "unicode_hexagram": "䷆",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Water held within the earth: an organized civilian relief company led by a mature elder carries supplies across irrigated fields, disciplined rather than aggressive. Umber and celadon.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%B8%AB",
+      "image_chinese": "師：地中有水，師；君子以容民畜眾。",
+      "judgment_chinese": "師：貞丈人吉，无咎。"
+    },
+    {
+      "number": 8,
+      "title": "Holding Together",
+      "traditional_chinese": "比",
+      "pinyin": "Bǐ",
+      "asset": "hexagrams/08-holding-together.png",
+      "unicode_hexagram": "䷇",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Water lies spreading on earth: clans from surrounding hamlets gather freely at a shared river landing, an elder welcomes them before the day wanes. Turquoise wetlands and amber.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%AF%94",
+      "image_chinese": "比：地上有水，比；先王以建萬國，親諸侯。",
+      "judgment_chinese": "比：吉。原筮元永貞，无咎。不寧方來，後夫凶。"
+    },
+    {
+      "number": 9,
+      "title": "Small Taming",
+      "traditional_chinese": "小畜",
+      "pinyin": "Xiǎo Chù",
+      "asset": "hexagrams/09-small-taming.png",
+      "unicode_hexagram": "䷈",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Wind moves high across heaven: dense clouds bring no rain; a scholar patiently tends tiny delicate repairs to his dwelling while watching the gathering weather. Pale grey, linden green.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%B0%8F%E7%95%9C",
+      "image_chinese": "小畜：風行天上，小畜；君子以懿文德。",
+      "judgment_chinese": "小畜：亨。密雲不雨，自我西郊。"
+    },
+    {
+      "number": 10,
+      "title": "Treading",
+      "traditional_chinese": "履",
+      "pinyin": "Lǚ",
+      "asset": "hexagrams/10-treading.png",
+      "unicode_hexagram": "䷉",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Heaven above a lake: low eye-level view of a courteous traveler stepping with care immediately behind a tiger on a terraced lake path; it turns but does not bite, differentiated high and low. Honey and deep green.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%B1%A5",
+      "image_chinese": "履：上天下澤，履；君子以辨上下，定民志。",
+      "judgment_chinese": "履虎尾，不咥人，亨。"
+    },
+    {
+      "number": 11,
+      "title": "Peace",
+      "traditional_chinese": "泰",
+      "pinyin": "Tài",
+      "asset": "hexagrams/11-peace.png",
+      "unicode_hexagram": "䷊",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Heaven and earth meet: low cloud and warm soil meet in a thriving plain, light passes up as rain descends; people open sluices so small runoff leaves and nourishing water enters fields. Bright spring palette.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%B3%B0",
+      "image_chinese": "泰：天地交，泰；后以財成天地之道，輔相天地之宜，以左右民。",
+      "judgment_chinese": "泰：小往大來，吉亨。"
+    },
+    {
+      "number": 12,
+      "title": "Standstill",
+      "traditional_chinese": "否",
+      "pinyin": "Pǐ",
+      "asset": "hexagrams/12-standstill.png",
+      "unicode_hexagram": "䷋",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Heaven and earth do not meet: high dry sky detached from a closed, cracked plain; an honorable person leaves the shuttered official hall rather than seeking its rewards. Desaturated indigo, dust.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%90%A6",
+      "image_chinese": "否：天地不交，否；君子以儉德辟難，不可榮以祿。",
+      "judgment_chinese": "否之匪人，不利君子貞，大往小來。"
+    },
+    {
+      "number": 13,
+      "title": "Fellowship",
+      "traditional_chinese": "同人",
+      "pinyin": "Tóng Rén",
+      "asset": "hexagrams/13-fellowship.png",
+      "unicode_hexagram": "䷌",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Heaven together with fire: an open meadow, a diverse group gathers around one bright fire outdoors beneath immense sky, a broad river with an open boat beyond. Dawn violet and warm gold.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%90%8C%E4%BA%BA",
+      "image_chinese": "同人：天與火，同人；君子以類族辨物。",
+      "judgment_chinese": "同人于野，亨。 利涉大川，利君子貞。"
+    },
+    {
+      "number": 14,
+      "title": "Great Possession",
+      "traditional_chinese": "大有",
+      "pinyin": "Dà Yǒu",
+      "asset": "hexagrams/14-great-possession.png",
+      "unicode_hexagram": "䷍",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Fire in heaven: a bright high sun reveals heavy baskets of harvest and a steward sharing the stores openly rather than hoarding them. Gold sky, ripe warm russets.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%A4%A7%E6%9C%89",
+      "image_chinese": "大有：火在天上，大有；君子以遏惡揚善，順天休命。",
+      "judgment_chinese": "大有：元亨。"
+    },
+    {
+      "number": 15,
+      "title": "Modesty",
+      "traditional_chinese": "謙",
+      "pinyin": "Qiān",
+      "asset": "hexagrams/15-modesty.png",
+      "unicode_hexagram": "䷎",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "A mountain within the earth: a high peak framed within plain low hills; village workers move soil from a mound to fill a hollow and level an uneven channel. Mineral green, loam.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%AC%99",
+      "image_chinese": "謙：地中有山，謙；君子以裒多益寡，稱物平施。",
+      "judgment_chinese": "謙：亨，君子有終。"
+    },
+    {
+      "number": 16,
+      "title": "Enthusiasm",
+      "traditional_chinese": "豫",
+      "pinyin": "Yù",
+      "asset": "hexagrams/16-enthusiasm.png",
+      "unicode_hexagram": "䷏",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Thunder rises out of the earth: dark earth and thunderclouds, villagers in ordered procession with bronze bells and drums honor ancestors near a humble hall. Cinnabar and deep ink.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%B1%AB",
+      "image_chinese": "豫：雷出地奮，豫；先王以作樂崇德，殷薦之上帝，以配祖考。",
+      "judgment_chinese": "豫：利建侯行師。"
+    },
+    {
+      "number": 17,
+      "title": "Following",
+      "traditional_chinese": "隨",
+      "pinyin": "Suí",
+      "asset": "hexagrams/17-following.png",
+      "unicode_hexagram": "䷐",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Thunder within the lake: storm fades over a lake at dusk as an experienced guide chooses to follow the shoreline and villagers rest under warm eaves. Indigo and a restrained lantern glow.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E9%9A%A8",
+      "image_chinese": "隨：澤中有雷，隨；君子以嚮晦入宴息。",
+      "judgment_chinese": "隨：元亨。利貞。无咎。"
+    },
+    {
+      "number": 18,
+      "title": "Repairing Decay",
+      "traditional_chinese": "蠱",
+      "pinyin": "Gǔ",
+      "asset": "hexagrams/18-repairing-decay.png",
+      "unicode_hexagram": "䷑",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Wind under a mountain: stagnant leaves in a neglected mountain garden disperse as a gardener clears a blocked channel and restores a rotting beam, a bridge ready for crossing. Moss, bark, and morning haze.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%A0%B1",
+      "image_chinese": "蠱：山下有風，蠱；君子以振民育德。",
+      "judgment_chinese": "蠱：元亨。利涉大川。先甲三日，後甲三日。"
+    },
+    {
+      "number": 19,
+      "title": "Approach",
+      "traditional_chinese": "臨",
+      "pinyin": "Lín",
+      "asset": "hexagrams/19-approach.png",
+      "unicode_hexagram": "䷒",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Earth above the lake: a teacher leaves a high field to approach people along a low lake shore, kneeling to show a child seedlings; attentive care, early abundance. Buff and turquoise.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%87%A8",
+      "image_chinese": "臨：澤上有地，臨；君子以教思无窮，容保民无疆。",
+      "judgment_chinese": "臨：元亨。利貞。至于八月有凶。"
+    },
+    {
+      "number": 20,
+      "title": "Contemplation",
+      "traditional_chinese": "觀",
+      "pinyin": "Guān",
+      "asset": "hexagrams/20-contemplation.png",
+      "unicode_hexagram": "䷓",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Wind above the earth: from a modest terrace with a ritual basin an observer watches wind ripple over villages and fields, then people studying the pattern of land below. Quiet ochre and cloud blue.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%A7%80",
+      "image_chinese": "觀：風行地上，觀；先王以省方，觀民設教。",
+      "judgment_chinese": "觀：盥而不薦，有孚顒若。"
+    },
+    {
+      "number": 21,
+      "title": "Biting Through",
+      "traditional_chinese": "噬嗑",
+      "pinyin": "Shì Kè",
+      "asset": "hexagrams/21-biting-through.png",
+      "unicode_hexagram": "䷔",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "A split-second white lightning bolt in a vast indigo storm lights an open ancient Chinese court pavilion. A measured magistrate at a low desk brings a disputed matter into the open before two composed witnesses; the light falls on a simple tablet and the faces, not on punishment. A distinct dark threshold is cut by light like an obstruction suddenly parted. No weapons, torture, spectacle, visible text or calligraphy. High-contrast ink purple, midnight lapis and stark electric white.",
+      "retains_approved_sample_art": true,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%99%AC%E5%97%91",
+      "image_chinese": "噬嗑：雷電，噬嗑；先王以明罰敕法。",
+      "judgment_chinese": "噬嗑：亨。利用獄。"
+    },
+    {
+      "number": 22,
+      "title": "Grace",
+      "traditional_chinese": "賁",
+      "pinyin": "Bì",
+      "asset": "hexagrams/22-grace.png",
+      "unicode_hexagram": "䷕",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Fire at the foot of a mountain: a lantern gently illuminates small and beautifully made objects in a plain mountain hut, while a larger closed ledger remains in shadow. Subtle firelight and midnight ink.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%B3%81",
+      "image_chinese": "賁：山下有火，賁；君子以明庶政，无敢折獄。",
+      "judgment_chinese": "賁：亨。小利有攸往。"
+    },
+    {
+      "number": 23,
+      "title": "Splitting Apart",
+      "traditional_chinese": "剝",
+      "pinyin": "Bō",
+      "asset": "hexagrams/23-splitting-apart.png",
+      "unicode_hexagram": "䷖",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "A mountain rests on earth and its outer rock layers are crumbling: people shore up the footings below and refrain from starting out into the landslide. Ochre and charcoal.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%89%9D",
+      "image_chinese": "剝：山附於地，剝；上以厚下安宅。",
+      "judgment_chinese": "剝：不利。有攸往。"
+    },
+    {
+      "number": 24,
+      "title": "Return",
+      "traditional_chinese": "復",
+      "pinyin": "Fù",
+      "asset": "hexagrams/24-return.png",
+      "unicode_hexagram": "䷗",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Thunder within the earth at winter solstice: still mountain gate closed at dawn, underground stir suggested by a single tender green shoot through frost; an empty road curls home. Pale winter blue and new green.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%BE%A9",
+      "image_chinese": "復：雷在地中，復；先王以至日閉關，商旅不行，后不省方。",
+      "judgment_chinese": "復：亨。出入无疾，朋來无咎。反復其道，七日來復，利有攸往。"
+    },
+    {
+      "number": 25,
+      "title": "Innocence",
+      "traditional_chinese": "無妄",
+      "pinyin": "Wú Wàng",
+      "asset": "hexagrams/25-innocence.png",
+      "unicode_hexagram": "䷘",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Thunder moves under heaven: sudden rain restores wild plants; a farmer puts down a contrived device and follows the natural rain channel, acting without guile. Fresh spring green and cobalt.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%97%A0%E5%A6%84",
+      "image_chinese": "无妄：天下雷行，物與无妄；先王以茂對時，育萬物。",
+      "judgment_chinese": "无妄：元亨。利貞。其匪正有眚，不利有攸往。"
+    },
+    {
+      "number": 26,
+      "title": "Great Taming",
+      "traditional_chinese": "大畜",
+      "pinyin": "Dà Chù",
+      "asset": "hexagrams/26-great-taming.png",
+      "unicode_hexagram": "䷙",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Heaven within a mountain: luminous high cloud is contained between massive peaks; a student studies ancient scroll forms without visible writing, then sets out once prepared to cross a broad river. Lapidary grey and gold.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%A4%A7%E7%95%9C",
+      "image_chinese": "大畜：天在山中，大畜；君子以多識前言往行，以畜其德。",
+      "judgment_chinese": "大畜：利貞，不家食吉，利涉大川。"
+    },
+    {
+      "number": 27,
+      "title": "Nourishment",
+      "traditional_chinese": "頤",
+      "pinyin": "Yí",
+      "asset": "hexagrams/27-nourishment.png",
+      "unicode_hexagram": "䷚",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Thunder at the foot of a mountain: a person nourishes another with a measured bowl of grain, an elderly observer mindfully pauses before speaking; simple grain at the root of the scene. Toasted rice, grey green.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E9%A0%A4",
+      "image_chinese": "頤：山下有雷，頤；君子以慎言語，節飲食。",
+      "judgment_chinese": "頤：貞吉。觀頤，自求口實。"
+    },
+    {
+      "number": 28,
+      "title": "Great Exceeding",
+      "traditional_chinese": "大過",
+      "pinyin": "Dà Guò",
+      "asset": "hexagrams/28-great-exceeding.png",
+      "unicode_hexagram": "䷛",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "A lake rises above trees and a great ridgepole bends: people quietly brace the overloaded solitary hall beside high waters before leaving the area with purpose. Heavy timber and cold teal.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%A4%A7%E9%81%8E",
+      "image_chinese": "大過：澤滅木，大過；君子以獨立不懼，遯世无悶。",
+      "judgment_chinese": "大過：棟橈，利有攸往，亨。"
+    },
+    {
+      "number": 29,
+      "title": "The Abyss",
+      "traditional_chinese": "坎",
+      "pinyin": "Kǎn",
+      "asset": "hexagrams/29-the-abyss.png",
+      "unicode_hexagram": "䷜",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Water arrives in repeated ravines: successive deep gorges fill with vigorous streams; a traveler learns the same safe rhythm at each crossing, sincere and steady through danger. Dark blue and rock.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%9D%8E",
+      "image_chinese": "坎：水洊至，習坎；君子以常德行，習教事。",
+      "judgment_chinese": "習坎：有孚，維心亨。行有尚。"
+    },
+    {
+      "number": 30,
+      "title": "Clinging Fire",
+      "traditional_chinese": "離",
+      "pinyin": "Lí",
+      "asset": "hexagrams/30-clinging-fire.png",
+      "unicode_hexagram": "䷝",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Twin flames and brightness renewed: two beacon fires pass light from a high pavilion to a lower one; a calm cow is tended gently in the foreground, patient care sustaining clarity. Ember orange and black.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E9%9B%A2",
+      "image_chinese": "離：明兩作，離；大人以繼明照于四方。",
+      "judgment_chinese": "離：利貞。亨。畜牝牛，吉。"
+    },
+    {
+      "number": 31,
+      "title": "Influence",
+      "traditional_chinese": "咸",
+      "pinyin": "Xián",
+      "asset": "hexagrams/31-influence.png",
+      "unicode_hexagram": "䷞",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "A lake over a mountain: a quiet receptive guest welcomes another on an elevated lakeshore; faint synchronized ripples suggest mutual influence or courtship without spectacle. Soft silver and plum tones.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%92%B8",
+      "image_chinese": "咸：山上有澤，咸；君子以虛受人。",
+      "judgment_chinese": "咸：亨。利貞。取女吉。"
+    },
+    {
+      "number": 32,
+      "title": "Duration",
+      "traditional_chinese": "恆",
+      "pinyin": "Héng",
+      "asset": "hexagrams/32-duration.png",
+      "unicode_hexagram": "䷟",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Thunder and wind endure together: old rooted trees hold their ground while regular thunderstorms sweep across a familiar valley; a person steadily tends the same bridge through the storm. Forest-green and grey.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%81%92",
+      "image_chinese": "恒：雷風，恒；君子以立不易方。",
+      "judgment_chinese": "恆：亨，无咎。利貞，利有攸往。"
+    },
+    {
+      "number": 33,
+      "title": "Retreat",
+      "traditional_chinese": "遯",
+      "pinyin": "Dùn",
+      "asset": "hexagrams/33-retreat.png",
+      "unicode_hexagram": "䷠",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Heaven above a mountain: a traveler withdraws uphill from a crowded foothill road with calm dignity, neither hostility nor fear. Cool high peaks and white open sky.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E9%81%AF",
+      "image_chinese": "遯：天下有山，遯；君子以遠小人，不惡而嚴。",
+      "judgment_chinese": "遯：亨。小利貞。"
+    },
+    {
+      "number": 34,
+      "title": "Great Power",
+      "traditional_chinese": "大壯",
+      "pinyin": "Dà Zhuàng",
+      "asset": "hexagrams/34-great-power.png",
+      "unicode_hexagram": "䷡",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Thunder in heaven: mighty clouds over a great bridge, a strong traveler stops courteously at a narrow gate to let someone pass, self-command rather than bravado. Intense indigo.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%A4%A7%E5%A3%AF",
+      "image_chinese": "大壯：雷在天上，大壯；君子以非禮弗履。",
+      "judgment_chinese": "大壯：利貞。"
+    },
+    {
+      "number": 35,
+      "title": "Progress",
+      "traditional_chinese": "晉",
+      "pinyin": "Jìn",
+      "asset": "hexagrams/35-progress.png",
+      "unicode_hexagram": "䷢",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "The sun rises over earth: gracious hosting at a mountain court, an envoy comes repeatedly along a bright approach, horses are a restrained incidental reward. Golden sunrise.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%99%89",
+      "image_chinese": "晉：明出地上，晉；君子以自昭明德。",
+      "judgment_chinese": "晉：康侯用錫馬蕃庶，晝日三接。"
+    },
+    {
+      "number": 36,
+      "title": "Darkening of the Light",
+      "traditional_chinese": "明夷",
+      "pinyin": "Míng Yí",
+      "asset": "hexagrams/36-darkening-of-the-light.png",
+      "unicode_hexagram": "䷣",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "The sun has sunk into the earth: in a dusk settlement a person conceals a small lamp behind one sleeve while lending quiet help, brightness kept safe through difficulty. Deep violet and warm pinpoints.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%98%8E%E5%A4%B7",
+      "image_chinese": "明夷：明入地中，明夷；君子以蒞眾，用晦而明。",
+      "judgment_chinese": "明夷：利艱貞。"
+    },
+    {
+      "number": 37,
+      "title": "The Family",
+      "traditional_chinese": "家人",
+      "pinyin": "Jiā Rén",
+      "asset": "hexagrams/37-the-family.png",
+      "unicode_hexagram": "䷤",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Wind comes out of fire: at a hearth an orderly household works in concert, one person’s consistent action carries to others like warm air through an open lattice. Ochre and warm brown.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%AE%B6%E4%BA%BA",
+      "image_chinese": "家人：風自火出，家人；君子以言有物，而行有恒。",
+      "judgment_chinese": "家人：利女貞。"
+    },
+    {
+      "number": 38,
+      "title": "Opposition",
+      "traditional_chinese": "睽",
+      "pinyin": "Kuí",
+      "asset": "hexagrams/38-opposition.png",
+      "unicode_hexagram": "䷥",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "One quiet expansive cool turquoise lake flows down an outlet in the foreground, a tiny amber flame on a higher rock shelf curls unmistakably UP. Two people in different dress approach from opposite banks of the little rocky outlet. Each reaches out to steady the same single wooden plank laid across that narrow channel; not a grand bridge or reconciliation. The warm rising flame and downward-flowing cool water remain distinct. Contrasting cinnabar and cool teal, large open negative space, not a storm scene.",
+      "retains_approved_sample_art": true,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%9D%BD",
+      "image_chinese": "睽：上火下澤，睽；君子以同而異。",
+      "judgment_chinese": "睽：小事吉。"
+    },
+    {
+      "number": 39,
+      "title": "Obstruction",
+      "traditional_chinese": "蹇",
+      "pinyin": "Jiǎn",
+      "asset": "hexagrams/39-obstruction.png",
+      "unicode_hexagram": "䷦",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Water on the mountain: a steep path is blocked by a mountain torrent; a traveler pauses, looks within, and takes counsel with a guide toward a broad southwestern valley. Granite and glacial blue.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%B9%87",
+      "image_chinese": "蹇：山上有水，蹇；君子以反身修德。",
+      "judgment_chinese": "蹇：利西南，不利東北；利見大人，貞吉。"
+    },
+    {
+      "number": 40,
+      "title": "Release",
+      "traditional_chinese": "解",
+      "pinyin": "Xiè",
+      "asset": "hexagrams/40-release.png",
+      "unicode_hexagram": "䷧",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Thunder and rain bring release: after a storm, floodwater recedes, bindings on a gate are untied as neighbors let someone go home rather than prolonging a grievance. Washed grey and tender green.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%A7%A3",
+      "image_chinese": "解：雷雨作，解；君子以赦過宥罪。",
+      "judgment_chinese": "解：利西南，无所往，其來復吉。有攸往，夙吉。"
+    },
+    {
+      "number": 41,
+      "title": "Decrease",
+      "traditional_chinese": "損",
+      "pinyin": "Sǔn",
+      "asset": "hexagrams/41-decrease.png",
+      "unicode_hexagram": "䷨",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Lake at the foot of a mountain: two plain bowls are offered quietly at a modest lakeside shrine, the giver sets aside excess and composure returns. Bare bronze and cool jade.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%90%8D",
+      "image_chinese": "損：山下有澤，損；君子以懲忿窒欲。",
+      "judgment_chinese": "損：有孚，元吉。无咎，可貞，利有攸往。曷之用？二簋可用享。"
+    },
+    {
+      "number": 42,
+      "title": "Increase",
+      "traditional_chinese": "益",
+      "pinyin": "Yì",
+      "asset": "hexagrams/42-increase.png",
+      "unicode_hexagram": "䷩",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Wind and thunder increase each other: a sudden good rain and wind turn the grasses while people supply poorer fields with seed, a usable boat waits at a broad river. Verdant green and silver.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%9B%8A",
+      "image_chinese": "益：風雷，益；君子以見善則遷，有過則改。",
+      "judgment_chinese": "益：利有攸往。利涉大川。"
+    },
+    {
+      "number": 43,
+      "title": "Breakthrough",
+      "traditional_chinese": "夬",
+      "pinyin": "Guài",
+      "asset": "hexagrams/43-breakthrough.png",
+      "unicode_hexagram": "䷪",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Lake risen to the heavens: a high reservoir overflows, and a person announces a problem openly before a gathered court without armed confrontation, distributing water downward. Sky-blue and pale bronze.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%A4%AC",
+      "image_chinese": "夬：澤上於天，夬；君子以施祿及下，居德則忌。",
+      "judgment_chinese": "夬：揚于王庭，孚號，有厲，告自邑，不利即戎，利有攸往。"
+    },
+    {
+      "number": 44,
+      "title": "Coming to Meet",
+      "traditional_chinese": "姤",
+      "pinyin": "Gòu",
+      "asset": "hexagrams/44-coming-to-meet.png",
+      "unicode_hexagram": "䷫",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "qian",
+        "hanzi": "乾",
+        "pinyin": "Qián",
+        "natural_image": "Heaven",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Wind under heaven: an unexpected visitor appears at a lonely high pass at the moment the wind brings a cloth signal into view; a traveler pauses, acknowledging the encounter without rushing to bind himself. Pale rush gold and abrupt blue.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%A7%A4",
+      "image_chinese": "姤：天下有風，姤；后以施命誥四方。",
+      "judgment_chinese": "姤：女壯，勿用取女。"
+    },
+    {
+      "number": 45,
+      "title": "Gathering Together",
+      "traditional_chinese": "萃",
+      "pinyin": "Cuì",
+      "asset": "hexagrams/45-gathering-together.png",
+      "unicode_hexagram": "䷬",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Lake gathered over earth: families draw together before ancestral hall beside a broad lake; attendants calmly prepare provisions for unforeseen floods. Lake green and living ceremonial gold.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%90%83",
+      "image_chinese": "萃：澤上於地，萃；君子以除戎器，戒不虞。",
+      "judgment_chinese": "萃：王假有廟，利見大人，亨。利貞。用大牲吉，利有攸往。"
+    },
+    {
+      "number": 46,
+      "title": "Pushing Upward",
+      "traditional_chinese": "升",
+      "pinyin": "Shēng",
+      "asset": "hexagrams/46-pushing-upward.png",
+      "unicode_hexagram": "䷭",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "Kūn",
+        "natural_image": "Earth",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Wood grows upward within earth: a slender tree pushes upward through layered soil beside steps rising one at a time toward a southern hill and a mentor. Fresh wood and ochre.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%8D%87",
+      "image_chinese": "升：地中生木，升；君子以順德，積小以高大。",
+      "judgment_chinese": "升：元亨，用見大人，勿恤，南征吉。"
+    },
+    {
+      "number": 47,
+      "title": "Oppression",
+      "traditional_chinese": "困",
+      "pinyin": "Kùn",
+      "asset": "hexagrams/47-oppression.png",
+      "unicode_hexagram": "䷮",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "A lake drained of its water: a scholar in a dry lakebed keeps a quiet resolve, sitting at rock shadows while empty words disperse among others. Slate and dusty ochre.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%9B%B0",
+      "image_chinese": "困：澤无水，困；君子以致命遂志。",
+      "judgment_chinese": "困：亨，貞大人吉，无咎，有言不信。"
+    },
+    {
+      "number": 48,
+      "title": "The Well",
+      "traditional_chinese": "井",
+      "pinyin": "Jǐng",
+      "asset": "hexagrams/48-the-well.png",
+      "unicode_hexagram": "䷯",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Water over wood: a wooden lifting mechanism draws fresh water from an old village well; the dipping rope reaches far enough and the pot comes up whole, people share the spring even as village buildings change. Cool blue and wood.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E4%BA%95",
+      "image_chinese": "井：木上有水，井；君子以勞民勸相。",
+      "judgment_chinese": "井：改邑不改井，无喪无得，往來井井。汔至亦未繘井。羸其瓶，凶。"
+    },
+    {
+      "number": 49,
+      "title": "Revolution",
+      "traditional_chinese": "革",
+      "pinyin": "Gé",
+      "asset": "hexagrams/49-revolution.png",
+      "unicode_hexagram": "䷰",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Fire within a lake: fiery kiln-glow and cool water seem to oppose one another; artisans wait for the right firing stage before transforming raw clay, timing evident through seasonal turning leaves. Cinnabar and teal.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E9%9D%A9",
+      "image_chinese": "革：澤中有火，革；君子以治歷明時。",
+      "judgment_chinese": "革：已日乃孚，元亨。利貞。悔亡。"
+    },
+    {
+      "number": 50,
+      "title": "The Cauldron",
+      "traditional_chinese": "鼎",
+      "pinyin": "Dǐng",
+      "asset": "hexagrams/50-the-cauldron.png",
+      "unicode_hexagram": "䷱",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Fire over wood: a traditional three-legged bronze ding on steady wood flame, attendants prepare a nourishing ceremonial meal and place the vessel properly. Bronze, soot, vermilion.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E9%BC%8E",
+      "image_chinese": "鼎：木上有火，鼎；君子以正位凝命。",
+      "judgment_chinese": "鼎：元吉，亨。"
+    },
+    {
+      "number": 51,
+      "title": "Thunder",
+      "traditional_chinese": "震",
+      "pinyin": "Zhèn",
+      "asset": "hexagrams/51-thunder.png",
+      "unicode_hexagram": "䷲",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Repeated thunder: thunder rolls through two depths of a mountain valley; at a small ancestral table a person steadies ritual vessel and does not spill, awe settling into composure. Purple-grey flash.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E9%9C%87",
+      "image_chinese": "震：洊雷，震；君子以恐懼修省。",
+      "judgment_chinese": "震：亨。震來虩虩，笑言啞啞。震驚百里，不喪匕鬯。"
+    },
+    {
+      "number": 52,
+      "title": "Keeping Still",
+      "traditional_chinese": "艮",
+      "pinyin": "Gèn",
+      "asset": "hexagrams/52-keeping-still.png",
+      "unicode_hexagram": "䷳",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Mountain joined to mountain: doubled peaks and a still person seen from behind in a quiet courtyard; the viewpoint rests without chasing distant movement. Monochrome jade and pale stone.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%89%AE",
+      "image_chinese": "艮：兼山，艮；君子以思不出其位。",
+      "judgment_chinese": "艮：艮其背，不獲其身，行其庭，不見其人，无咎。"
+    },
+    {
+      "number": 53,
+      "title": "Gradual Progress",
+      "traditional_chinese": "漸",
+      "pinyin": "Jiàn",
+      "asset": "hexagrams/53-gradual-progress.png",
+      "unicode_hexagram": "䷴",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "A mature tree grows slowly on a mountain: terraces and a small household procession climb patiently in ordered stages; no hurried wedding spectacle, enduring growth. Green and parchment.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%BC%B8",
+      "image_chinese": "漸：山上有木，漸；君子以居賢德善俗。",
+      "judgment_chinese": "漸：女歸吉，利貞。"
+    },
+    {
+      "number": 54,
+      "title": "The Marrying Maiden",
+      "traditional_chinese": "歸妹",
+      "pinyin": "Guī Mèi",
+      "asset": "hexagrams/54-the-marrying-maiden.png",
+      "unicode_hexagram": "䷵",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Thunder over a lake: a modest bridal procession pauses at the shore under an abrupt storm; the young bride watches the restrained group and the distant shore, caution and lasting consequences. Silver and muted red.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%AD%B8%E5%A6%B9",
+      "image_chinese": "歸妹：澤上有雷，歸妹；君子以永終知敝。",
+      "judgment_chinese": "歸妹：征凶，无攸利。"
+    },
+    {
+      "number": 55,
+      "title": "Abundance",
+      "traditional_chinese": "豐",
+      "pinyin": "Fēng",
+      "asset": "hexagrams/55-abundance.png",
+      "unicode_hexagram": "䷶",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Thunder and lightning arrive together: brilliant noon illuminates a busy town court as a magistrate decides clearly; a gathering edge of storm suggests abundance at its peak is fleeting. Ivory lightning and imperial blue.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%B1%90",
+      "image_chinese": "豐：雷電皆至，豐；君子以折獄致刑。",
+      "judgment_chinese": "豐：亨。王假之，勿憂，宜日中。"
+    },
+    {
+      "number": 56,
+      "title": "The Wanderer",
+      "traditional_chinese": "旅",
+      "pinyin": "Lǚ",
+      "asset": "hexagrams/56-the-wanderer.png",
+      "unicode_hexagram": "䷷",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Fire upon a mountain: a lone wayfarer takes a small brief shelter under a controlled camp flame, uneasy at lodging away from home yet respectful of the place. Cold mountains and small warm light.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%97%85",
+      "image_chinese": "旅：山上有火，旅；君子以明慎用刑，而不留獄。",
+      "judgment_chinese": "旅：小亨，旅貞吉。"
+    },
+    {
+      "number": 57,
+      "title": "The Gentle Wind",
+      "traditional_chinese": "巽",
+      "pinyin": "Xùn",
+      "asset": "hexagrams/57-the-gentle-wind.png",
+      "unicode_hexagram": "䷸",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Wind follows wind: ranks of bamboo bend in gentle waves, two waves of cloth pennants carry guidance from one small outpost to the next; steady subtle influence rather than force. Willow and mist.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%B7%BD",
+      "image_chinese": "巽：隨風，巽；君子以申命行事。",
+      "judgment_chinese": "巽：小亨。利有攸往。利見大人。"
+    },
+    {
+      "number": 58,
+      "title": "The Joyous",
+      "traditional_chinese": "兌",
+      "pinyin": "Duì",
+      "asset": "hexagrams/58-the-joyous.png",
+      "unicode_hexagram": "䷹",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Two lakes joined: two clear connected mountain pools mirror sky as friends study and discuss together on a shore stone bench; joy in shared learning, quiet and sincere. Fresh turquoise and pale cream.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%85%8C",
+      "image_chinese": "兌：麗澤，兌；君子以朋友講習。",
+      "judgment_chinese": "兌：亨。利貞。"
+    },
+    {
+      "number": 59,
+      "title": "Dispersion",
+      "traditional_chinese": "渙",
+      "pinyin": "Huàn",
+      "asset": "hexagrams/59-dispersion.png",
+      "unicode_hexagram": "䷺",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Wind moves over water: gusts dissolve mist on a broad river, a small wooden ferry crosses toward a quietly lit ancestral temple where people are gathering, dispersal opening a way to reunion. River-silver and softened celadon.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%B8%99",
+      "image_chinese": "渙：風行水上，渙；先王以享于帝立廟。",
+      "judgment_chinese": "渙：亨，王假有廟，利涉大川，利貞。"
+    },
+    {
+      "number": 60,
+      "title": "Limitation",
+      "traditional_chinese": "節",
+      "pinyin": "Jié",
+      "asset": "hexagrams/60-limitation.png",
+      "unicode_hexagram": "䷻",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Water over a lake: clear water settles into a purposeful set of spillways and measured channels, a person adjusts a simple wooden sluice so boundaries help rather than stifle. River-blue and sandstone.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%AF%80",
+      "image_chinese": "節：澤上有水，節；君子以制數度，議德行。",
+      "judgment_chinese": "節：亨。苦節不可貞。"
+    },
+    {
+      "number": 61,
+      "title": "Inner Truth",
+      "traditional_chinese": "中孚",
+      "pinyin": "Zhōng Fú",
+      "asset": "hexagrams/61-inner-truth.png",
+      "unicode_hexagram": "䷼",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "upper": {
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "Xùn",
+        "natural_image": "Wind",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "dui",
+        "hanzi": "兌",
+        "pinyin": "Duì",
+        "natural_image": "Lake",
+        "lines_bottom_to_top": [
+          1,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Long soft wind runs visibly in evenly spaced ripples across a broad luminous lake. Wind bends foreground reeds. A modest unadorned open wooden boat with one or two quietly attentive people is crossing steadily, no struggle. In the far corner under a tiny shore pavilion, two small robed figures pause to consider something together before acting. The crossing and the wind-touched water should dominate. No animals needed. Pale green celadon, silvery mist and golden straw, serene and open.",
+      "retains_approved_sample_art": true,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E4%B8%AD%E5%AD%9A",
+      "image_chinese": "中孚：澤上有風，中孚；君子以議獄緩死。",
+      "judgment_chinese": "中孚：豚魚吉，利涉大川，利貞。"
+    },
+    {
+      "number": 62,
+      "title": "Small Exceeding",
+      "traditional_chinese": "小過",
+      "pinyin": "Xiǎo Guò",
+      "asset": "hexagrams/62-small-exceeding.png",
+      "unicode_hexagram": "䷽",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "upper": {
+        "id": "zhen",
+        "hanzi": "震",
+        "pinyin": "Zhèn",
+        "natural_image": "Thunder",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "Gèn",
+        "natural_image": "Mountain",
+        "lines_bottom_to_top": [
+          0,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Thunder on the mountain: a small bird flies deliberately low above a footpath under immense storm peaks; a person tends a small task and proceeds humbly, tiny action against grandeur. Ink-grey and spring ochre.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%B0%8F%E9%81%8E",
+      "image_chinese": "小過：山上有雷，小過；君子以行過乎恭，喪過乎哀，用過乎儉。",
+      "judgment_chinese": "小過：亨。利貞。可小事，不可大事。飛鳥遺之音，不宜上宜下，大吉。"
+    },
+    {
+      "number": 63,
+      "title": "After Completion",
+      "traditional_chinese": "既濟",
+      "pinyin": "Jì Jì",
+      "asset": "hexagrams/63-after-completion.png",
+      "unicode_hexagram": "䷾",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "upper": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Water above fire: a full pot balanced over a modest hearth; all fitting together, an attendant checks a crack and stays watchful after completion. Cool steam over clear embers.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%97%A2%E6%BF%9F",
+      "image_chinese": "既濟：水在火上，既濟；君子以思患而豫防之。",
+      "judgment_chinese": "既濟：亨小。利貞。初吉終亂。"
+    },
+    {
+      "number": 64,
+      "title": "Before Completion",
+      "traditional_chinese": "未濟",
+      "pinyin": "Wèi Jì",
+      "asset": "hexagrams/64-before-completion.png",
+      "unicode_hexagram": "䷿",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "upper": {
+        "id": "li",
+        "hanzi": "離",
+        "pinyin": "Lí",
+        "natural_image": "Fire",
+        "lines_bottom_to_top": [
+          1,
+          0,
+          1
+        ],
+        "tap_bounds_px": [
+          140,
+          1231,
+          382,
+          1427
+        ]
+      },
+      "lower": {
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "Kǎn",
+        "natural_image": "Water",
+        "lines_bottom_to_top": [
+          0,
+          1,
+          0
+        ],
+        "tap_bounds_px": [
+          642,
+          1231,
+          884,
+          1427
+        ]
+      },
+      "illustration_brief": "Fire above water, not yet in union: warm beacon light on an opposite bank, a young fox is nearly across a ford but tail dips into one last current; promise requires care through the finish. Cool turquoise and restrained crimson.",
+      "retains_approved_sample_art": false,
+      "source": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%9C%AA%E6%BF%9F",
+      "image_chinese": "未濟：火在水上，未濟；君子以慎辨物居方。",
+      "judgment_chinese": "未濟：亨。小狐汔濟，濡其尾，无攸利。"
+    }
+  ],
+  "trigrams": [
+    {
+      "id": "qian",
+      "hanzi": "乾",
+      "pinyin": "Qián",
+      "natural_image": "Heaven",
+      "animal": "Horse",
+      "later_heaven_direction": "Northwest",
+      "five_phase": "Metal",
+      "family_role": "Father",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        1
+      ],
+      "unicode_trigram": "☰",
+      "asset": "trigrams/trigram-qian.png"
+    },
+    {
+      "id": "kun",
+      "hanzi": "坤",
+      "pinyin": "Kūn",
+      "natural_image": "Earth",
+      "animal": "Ox",
+      "later_heaven_direction": "Southwest",
+      "five_phase": "Earth",
+      "family_role": "Mother",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        0
+      ],
+      "unicode_trigram": "☷",
+      "asset": "trigrams/trigram-kun.png"
+    },
+    {
+      "id": "zhen",
+      "hanzi": "震",
+      "pinyin": "Zhèn",
+      "natural_image": "Thunder",
+      "animal": "Dragon",
+      "later_heaven_direction": "East",
+      "five_phase": "Wood",
+      "family_role": "Eldest son",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        0
+      ],
+      "unicode_trigram": "☳",
+      "asset": "trigrams/trigram-zhen.png"
+    },
+    {
+      "id": "xun",
+      "hanzi": "巽",
+      "pinyin": "Xùn",
+      "natural_image": "Wind",
+      "animal": "Rooster",
+      "later_heaven_direction": "Southeast",
+      "five_phase": "Wood",
+      "family_role": "Eldest daughter",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        1
+      ],
+      "unicode_trigram": "☴",
+      "asset": "trigrams/trigram-xun.png"
+    },
+    {
+      "id": "kan",
+      "hanzi": "坎",
+      "pinyin": "Kǎn",
+      "natural_image": "Water",
+      "animal": "Pig",
+      "later_heaven_direction": "North",
+      "five_phase": "Water",
+      "family_role": "Middle son",
+      "lines_bottom_to_top": [
+        0,
+        1,
+        0
+      ],
+      "unicode_trigram": "☵",
+      "asset": "trigrams/trigram-kan.png"
+    },
+    {
+      "id": "li",
+      "hanzi": "離",
+      "pinyin": "Lí",
+      "natural_image": "Fire",
+      "animal": "Pheasant",
+      "later_heaven_direction": "South",
+      "five_phase": "Fire",
+      "family_role": "Middle daughter",
+      "lines_bottom_to_top": [
+        1,
+        0,
+        1
+      ],
+      "unicode_trigram": "☲",
+      "asset": "trigrams/trigram-li.png"
+    },
+    {
+      "id": "gen",
+      "hanzi": "艮",
+      "pinyin": "Gèn",
+      "natural_image": "Mountain",
+      "animal": "Dog",
+      "later_heaven_direction": "Northeast",
+      "five_phase": "Earth",
+      "family_role": "Youngest son",
+      "lines_bottom_to_top": [
+        0,
+        0,
+        1
+      ],
+      "unicode_trigram": "☶",
+      "asset": "trigrams/trigram-gen.png"
+    },
+    {
+      "id": "dui",
+      "hanzi": "兌",
+      "pinyin": "Duì",
+      "natural_image": "Lake",
+      "animal": "Sheep",
+      "later_heaven_direction": "West",
+      "five_phase": "Metal",
+      "family_role": "Youngest daughter",
+      "lines_bottom_to_top": [
+        1,
+        1,
+        0
+      ],
+      "unicode_trigram": "☱",
+      "asset": "trigrams/trigram-dui.png"
+    }
+  ]
+}

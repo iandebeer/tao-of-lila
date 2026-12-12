@@ -1,801 +1,3376 @@
 {
-  "edition": "Approved Vedic Leela fronts; original source archive in Downloads",
+  "edition": "Dao of Leela approved responsive web artwork · 12 December 2026",
   "states": {
-    "1": "/assets/leela/states/01-genesis.png",
-    "2": "/assets/leela/states/02-illusion.png",
-    "3": "/assets/leela/states/03-anger.png",
-    "4": "/assets/leela/states/04-greed.png",
-    "5": "/assets/leela/states/05-physical-plane.png",
-    "6": "/assets/leela/states/06-delusion.png",
-    "7": "/assets/leela/states/07-conceit.png",
-    "8": "/assets/leela/states/08-avarice.png",
-    "9": "/assets/leela/states/09-sensual-plane.png",
-    "10": "/assets/leela/states/10-purification.png",
-    "11": "/assets/leela/states/11-entertainment.png",
-    "12": "/assets/leela/states/12-envy.png",
-    "13": "/assets/leela/states/13-nullity.png",
-    "14": "/assets/leela/states/14-astral-plane.png",
-    "15": "/assets/leela/states/15-plane-of-fantasy.png",
-    "16": "/assets/leela/states/16-jealousy.png",
-    "17": "/assets/leela/states/17-mercy.png",
-    "18": "/assets/leela/states/18-plane-of-joy.png",
-    "19": "/assets/leela/states/19-plane-of-action.png",
-    "20": "/assets/leela/states/20-charity.png",
-    "21": "/assets/leela/states/21-atonement.png",
-    "22": "/assets/leela/states/22-plane-of-dharma.png",
-    "23": "/assets/leela/states/23-celestial-plane.png",
-    "24": "/assets/leela/states/24-bad-company.png",
-    "25": "/assets/leela/states/25-good-company.png",
-    "26": "/assets/leela/states/26-sorrow.png",
-    "27": "/assets/leela/states/27-selfless-service.png",
-    "28": "/assets/leela/states/28-apt-religion.png",
-    "29": "/assets/leela/states/29-irreligiosity.png",
-    "30": "/assets/leela/states/30-good-tendencies.png",
-    "31": "/assets/leela/states/31-plane-of-sanctity.png",
-    "32": "/assets/leela/states/32-plane-of-balance.png",
-    "33": "/assets/leela/states/33-plane-of-fragrance.png",
-    "34": "/assets/leela/states/34-plane-of-taste.png",
-    "35": "/assets/leela/states/35-purgatory.png",
-    "36": "/assets/leela/states/36-clarity-of-consciousness.png",
-    "37": "/assets/leela/states/37-true-awareness.png",
-    "38": "/assets/leela/states/38-plane-of-life-energy.png",
-    "39": "/assets/leela/states/39-plane-of-elimination.png",
-    "40": "/assets/leela/states/40-plane-of-circulation.png",
-    "41": "/assets/leela/states/41-human-plane.png",
-    "42": "/assets/leela/states/42-plane-of-fire.png",
-    "43": "/assets/leela/states/43-birth-of-man.png",
-    "44": "/assets/leela/states/44-ignorance.png",
-    "45": "/assets/leela/states/45-right-knowledge.png",
-    "46": "/assets/leela/states/46-conscience.png",
-    "47": "/assets/leela/states/47-plane-of-neutrality.png",
-    "48": "/assets/leela/states/48-solar-plane.png",
-    "49": "/assets/leela/states/49-lunar-plane.png",
-    "50": "/assets/leela/states/50-plane-of-austerity.png",
-    "51": "/assets/leela/states/51-earth.png",
-    "52": "/assets/leela/states/52-plane-of-violence.png",
-    "53": "/assets/leela/states/53-liquid-plane.png",
-    "54": "/assets/leela/states/54-spiritual-devotion.png",
-    "55": "/assets/leela/states/55-egotism.png",
-    "56": "/assets/leela/states/56-plane-of-primal-vibrations.png",
-    "57": "/assets/leela/states/57-gaseous-plane.png",
-    "58": "/assets/leela/states/58-plane-of-radiation.png",
-    "59": "/assets/leela/states/59-plane-of-reality.png",
-    "60": "/assets/leela/states/60-positive-intellect.png",
-    "61": "/assets/leela/states/61-negative-intellect.png",
-    "62": "/assets/leela/states/62-happiness.png",
-    "63": "/assets/leela/states/63-darkness.png",
-    "64": "/assets/leela/states/64-phenomenal-plane.png",
-    "65": "/assets/leela/states/65-plane-of-inner-space.png",
-    "66": "/assets/leela/states/66-plane-of-bliss.png",
-    "67": "/assets/leela/states/67-plane-of-cosmic-good.png",
-    "68": "/assets/leela/states/68-cosmic-consciousness.png",
-    "69": "/assets/leela/states/69-absolute-plane.png",
-    "70": "/assets/leela/states/70-true-nature.png",
-    "71": "/assets/leela/states/71-activity.png",
-    "72": "/assets/leela/states/72-inertia.png"
+    "1": "/assets/deck/leela/01-640.webp",
+    "2": "/assets/deck/leela/02-640.webp",
+    "3": "/assets/deck/leela/03-640.webp",
+    "4": "/assets/deck/leela/04-640.webp",
+    "5": "/assets/deck/leela/05-640.webp",
+    "6": "/assets/deck/leela/06-640.webp",
+    "7": "/assets/deck/leela/07-640.webp",
+    "8": "/assets/deck/leela/08-640.webp",
+    "9": "/assets/deck/leela/09-640.webp",
+    "10": "/assets/deck/leela/10-640.webp",
+    "11": "/assets/deck/leela/11-640.webp",
+    "12": "/assets/deck/leela/12-640.webp",
+    "13": "/assets/deck/leela/13-640.webp",
+    "14": "/assets/deck/leela/14-640.webp",
+    "15": "/assets/deck/leela/15-640.webp",
+    "16": "/assets/deck/leela/16-640.webp",
+    "17": "/assets/deck/leela/17-640.webp",
+    "18": "/assets/deck/leela/18-640.webp",
+    "19": "/assets/deck/leela/19-640.webp",
+    "20": "/assets/deck/leela/20-640.webp",
+    "21": "/assets/deck/leela/21-640.webp",
+    "22": "/assets/deck/leela/22-640.webp",
+    "23": "/assets/deck/leela/23-640.webp",
+    "24": "/assets/deck/leela/24-640.webp",
+    "25": "/assets/deck/leela/25-640.webp",
+    "26": "/assets/deck/leela/26-640.webp",
+    "27": "/assets/deck/leela/27-640.webp",
+    "28": "/assets/deck/leela/28-640.webp",
+    "29": "/assets/deck/leela/29-640.webp",
+    "30": "/assets/deck/leela/30-640.webp",
+    "31": "/assets/deck/leela/31-640.webp",
+    "32": "/assets/deck/leela/32-640.webp",
+    "33": "/assets/deck/leela/33-640.webp",
+    "34": "/assets/deck/leela/34-640.webp",
+    "35": "/assets/deck/leela/35-640.webp",
+    "36": "/assets/deck/leela/36-640.webp",
+    "37": "/assets/deck/leela/37-640.webp",
+    "38": "/assets/deck/leela/38-640.webp",
+    "39": "/assets/deck/leela/39-640.webp",
+    "40": "/assets/deck/leela/40-640.webp",
+    "41": "/assets/deck/leela/41-640.webp",
+    "42": "/assets/deck/leela/42-640.webp",
+    "43": "/assets/deck/leela/43-640.webp",
+    "44": "/assets/deck/leela/44-640.webp",
+    "45": "/assets/deck/leela/45-640.webp",
+    "46": "/assets/deck/leela/46-640.webp",
+    "47": "/assets/deck/leela/47-640.webp",
+    "48": "/assets/deck/leela/48-640.webp",
+    "49": "/assets/deck/leela/49-640.webp",
+    "50": "/assets/deck/leela/50-640.webp",
+    "51": "/assets/deck/leela/51-640.webp",
+    "52": "/assets/deck/leela/52-640.webp",
+    "53": "/assets/deck/leela/53-640.webp",
+    "54": "/assets/deck/leela/54-640.webp",
+    "55": "/assets/deck/leela/55-640.webp",
+    "56": "/assets/deck/leela/56-640.webp",
+    "57": "/assets/deck/leela/57-640.webp",
+    "58": "/assets/deck/leela/58-640.webp",
+    "59": "/assets/deck/leela/59-640.webp",
+    "60": "/assets/deck/leela/60-640.webp",
+    "61": "/assets/deck/leela/61-640.webp",
+    "62": "/assets/deck/leela/62-640.webp",
+    "63": "/assets/deck/leela/63-640.webp",
+    "64": "/assets/deck/leela/64-640.webp",
+    "65": "/assets/deck/leela/65-640.webp",
+    "66": "/assets/deck/leela/66-640.webp",
+    "67": "/assets/deck/leela/67-640.webp",
+    "68": "/assets/deck/leela/68-640.webp",
+    "69": "/assets/deck/leela/69-640.webp",
+    "70": "/assets/deck/leela/70-640.webp",
+    "71": "/assets/deck/leela/71-640.webp",
+    "72": "/assets/deck/leela/72-640.webp"
   },
-  "hexagrams": {},
-  "trigrams": {},
+  "hexagrams": {
+    "63": "/assets/deck/hexagrams/01-the-creative-640.webp",
+    "0": "/assets/deck/hexagrams/02-the-receptive-640.webp",
+    "17": "/assets/deck/hexagrams/03-difficulty-at-the-beginning-640.webp",
+    "34": "/assets/deck/hexagrams/04-youthful-folly-640.webp",
+    "23": "/assets/deck/hexagrams/05-waiting-640.webp",
+    "58": "/assets/deck/hexagrams/06-conflict-640.webp",
+    "2": "/assets/deck/hexagrams/07-the-army-640.webp",
+    "16": "/assets/deck/hexagrams/08-holding-together-640.webp",
+    "55": "/assets/deck/hexagrams/09-small-taming-640.webp",
+    "59": "/assets/deck/hexagrams/10-treading-640.webp",
+    "7": "/assets/deck/hexagrams/11-peace-640.webp",
+    "56": "/assets/deck/hexagrams/12-standstill-640.webp",
+    "61": "/assets/deck/hexagrams/13-fellowship-640.webp",
+    "47": "/assets/deck/hexagrams/14-great-possession-640.webp",
+    "4": "/assets/deck/hexagrams/15-modesty-640.webp",
+    "8": "/assets/deck/hexagrams/16-enthusiasm-640.webp",
+    "25": "/assets/deck/hexagrams/17-following-640.webp",
+    "38": "/assets/deck/hexagrams/18-repairing-decay-640.webp",
+    "3": "/assets/deck/hexagrams/19-approach-640.webp",
+    "48": "/assets/deck/hexagrams/20-contemplation-640.webp",
+    "41": "/assets/deck/hexagrams/21-biting-through-640.webp",
+    "37": "/assets/deck/hexagrams/22-grace-640.webp",
+    "32": "/assets/deck/hexagrams/23-splitting-apart-640.webp",
+    "1": "/assets/deck/hexagrams/24-return-640.webp",
+    "57": "/assets/deck/hexagrams/25-innocence-640.webp",
+    "39": "/assets/deck/hexagrams/26-great-taming-640.webp",
+    "33": "/assets/deck/hexagrams/27-nourishment-640.webp",
+    "30": "/assets/deck/hexagrams/28-great-exceeding-640.webp",
+    "18": "/assets/deck/hexagrams/29-the-abyss-640.webp",
+    "45": "/assets/deck/hexagrams/30-clinging-fire-640.webp",
+    "28": "/assets/deck/hexagrams/31-influence-640.webp",
+    "14": "/assets/deck/hexagrams/32-duration-640.webp",
+    "60": "/assets/deck/hexagrams/33-retreat-640.webp",
+    "15": "/assets/deck/hexagrams/34-great-power-640.webp",
+    "40": "/assets/deck/hexagrams/35-progress-640.webp",
+    "5": "/assets/deck/hexagrams/36-darkening-of-the-light-640.webp",
+    "53": "/assets/deck/hexagrams/37-the-family-640.webp",
+    "43": "/assets/deck/hexagrams/38-opposition-640.webp",
+    "20": "/assets/deck/hexagrams/39-obstruction-640.webp",
+    "10": "/assets/deck/hexagrams/40-release-640.webp",
+    "35": "/assets/deck/hexagrams/41-decrease-640.webp",
+    "49": "/assets/deck/hexagrams/42-increase-640.webp",
+    "31": "/assets/deck/hexagrams/43-breakthrough-640.webp",
+    "62": "/assets/deck/hexagrams/44-coming-to-meet-640.webp",
+    "24": "/assets/deck/hexagrams/45-gathering-together-640.webp",
+    "6": "/assets/deck/hexagrams/46-pushing-upward-640.webp",
+    "26": "/assets/deck/hexagrams/47-oppression-640.webp",
+    "22": "/assets/deck/hexagrams/48-the-well-640.webp",
+    "29": "/assets/deck/hexagrams/49-revolution-640.webp",
+    "46": "/assets/deck/hexagrams/50-the-cauldron-640.webp",
+    "9": "/assets/deck/hexagrams/51-thunder-640.webp",
+    "36": "/assets/deck/hexagrams/52-keeping-still-640.webp",
+    "52": "/assets/deck/hexagrams/53-gradual-progress-640.webp",
+    "11": "/assets/deck/hexagrams/54-the-marrying-maiden-640.webp",
+    "13": "/assets/deck/hexagrams/55-abundance-640.webp",
+    "44": "/assets/deck/hexagrams/56-the-wanderer-640.webp",
+    "54": "/assets/deck/hexagrams/57-the-gentle-wind-640.webp",
+    "27": "/assets/deck/hexagrams/58-the-joyous-640.webp",
+    "50": "/assets/deck/hexagrams/59-dispersion-640.webp",
+    "19": "/assets/deck/hexagrams/60-limitation-640.webp",
+    "51": "/assets/deck/hexagrams/61-inner-truth-640.webp",
+    "12": "/assets/deck/hexagrams/62-small-exceeding-640.webp",
+    "21": "/assets/deck/hexagrams/63-after-completion-640.webp",
+    "42": "/assets/deck/hexagrams/64-before-completion-640.webp"
+  },
+  "trigrams": {
+    "7": "/assets/deck/trigrams/trigram-qian-640.webp",
+    "0": "/assets/deck/trigrams/trigram-kun-640.webp",
+    "1": "/assets/deck/trigrams/trigram-zhen-640.webp",
+    "6": "/assets/deck/trigrams/trigram-xun-640.webp",
+    "2": "/assets/deck/trigrams/trigram-kan-640.webp",
+    "5": "/assets/deck/trigrams/trigram-li-640.webp",
+    "4": "/assets/deck/trigrams/trigram-gen-640.webp",
+    "3": "/assets/deck/trigrams/trigram-dui-640.webp"
+  },
+  "splash": {
+    "approved": "/assets/deck/splash/splash-960.webp"
+  },
   "responsive": {
-    "/assets/leela/states/01-genesis.png": [
+    "/assets/deck/leela/01-640.webp": [
       {
-        "path": "/assets/leela/states/01-genesis-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/01-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 31850,
+        "version": "09955816bb554fbc"
       },
       {
-        "path": "/assets/leela/states/01-genesis.png",
-        "width": 607
+        "path": "/assets/deck/leela/01-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 93916,
+        "version": "599966d39d38d937"
       }
     ],
-    "/assets/leela/states/02-illusion.png": [
+    "/assets/deck/leela/02-640.webp": [
       {
-        "path": "/assets/leela/states/02-illusion-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/02-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35786,
+        "version": "3b0758ecb4ff9bc6"
       },
       {
-        "path": "/assets/leela/states/02-illusion.png",
-        "width": 607
+        "path": "/assets/deck/leela/02-640.webp",
+        "width": 640,
+        "height": 1054,
+        "bytes": 91200,
+        "version": "892b069c54bea694"
       }
     ],
-    "/assets/leela/states/03-anger.png": [
+    "/assets/deck/leela/03-640.webp": [
       {
-        "path": "/assets/leela/states/03-anger-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/03-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35146,
+        "version": "ebe4b40032d64d2e"
       },
       {
-        "path": "/assets/leela/states/03-anger.png",
-        "width": 607
+        "path": "/assets/deck/leela/03-640.webp",
+        "width": 640,
+        "height": 1054,
+        "bytes": 89670,
+        "version": "f1474aa1323ad3d0"
       }
     ],
-    "/assets/leela/states/04-greed.png": [
+    "/assets/deck/leela/04-640.webp": [
       {
-        "path": "/assets/leela/states/04-greed-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/04-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35608,
+        "version": "5cadc464c4e05c70"
       },
       {
-        "path": "/assets/leela/states/04-greed.png",
-        "width": 607
+        "path": "/assets/deck/leela/04-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 93102,
+        "version": "8ab5d9ce7491e6ad"
       }
     ],
-    "/assets/leela/states/05-physical-plane.png": [
+    "/assets/deck/leela/05-640.webp": [
       {
-        "path": "/assets/leela/states/05-physical-plane-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/05-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34622,
+        "version": "f71736e5015b565c"
       },
       {
-        "path": "/assets/leela/states/05-physical-plane.png",
-        "width": 607
+        "path": "/assets/deck/leela/05-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 89728,
+        "version": "bcef44e0c50710cc"
       }
     ],
-    "/assets/leela/states/06-delusion.png": [
+    "/assets/deck/leela/06-640.webp": [
       {
-        "path": "/assets/leela/states/06-delusion-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/06-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33624,
+        "version": "68b8840c6c75a81f"
       },
       {
-        "path": "/assets/leela/states/06-delusion.png",
-        "width": 607
+        "path": "/assets/deck/leela/06-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 87890,
+        "version": "d9a4941539359399"
       }
     ],
-    "/assets/leela/states/07-conceit.png": [
+    "/assets/deck/leela/07-640.webp": [
       {
-        "path": "/assets/leela/states/07-conceit-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/07-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 31884,
+        "version": "c85d90c56536b355"
       },
       {
-        "path": "/assets/leela/states/07-conceit.png",
-        "width": 607
+        "path": "/assets/deck/leela/07-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 90164,
+        "version": "8890d844fecb5dc7"
       }
     ],
-    "/assets/leela/states/08-avarice.png": [
+    "/assets/deck/leela/08-640.webp": [
       {
-        "path": "/assets/leela/states/08-avarice-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/08-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33508,
+        "version": "4fea373ddd8439b8"
       },
       {
-        "path": "/assets/leela/states/08-avarice.png",
-        "width": 607
+        "path": "/assets/deck/leela/08-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 96546,
+        "version": "f4af83b4d2783d32"
       }
     ],
-    "/assets/leela/states/09-sensual-plane.png": [
+    "/assets/deck/leela/09-640.webp": [
       {
-        "path": "/assets/leela/states/09-sensual-plane-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/09-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 32638,
+        "version": "9823d8c648236d8b"
       },
       {
-        "path": "/assets/leela/states/09-sensual-plane.png",
-        "width": 607
+        "path": "/assets/deck/leela/09-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 93136,
+        "version": "a64559b26b438d7e"
       }
     ],
-    "/assets/leela/states/10-purification.png": [
+    "/assets/deck/leela/10-640.webp": [
       {
-        "path": "/assets/leela/states/10-purification-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/10-360.webp",
+        "width": 360,
+        "height": 594,
+        "bytes": 35886,
+        "version": "f70d65137dcce680"
       },
       {
-        "path": "/assets/leela/states/10-purification.png",
-        "width": 606
+        "path": "/assets/deck/leela/10-640.webp",
+        "width": 640,
+        "height": 1056,
+        "bytes": 88086,
+        "version": "75923ae993e3416c"
       }
     ],
-    "/assets/leela/states/11-entertainment.png": [
+    "/assets/deck/leela/11-640.webp": [
       {
-        "path": "/assets/leela/states/11-entertainment-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/11-360.webp",
+        "width": 360,
+        "height": 594,
+        "bytes": 33962,
+        "version": "d56aaa0bf71d45fe"
       },
       {
-        "path": "/assets/leela/states/11-entertainment.png",
-        "width": 606
+        "path": "/assets/deck/leela/11-640.webp",
+        "width": 640,
+        "height": 1056,
+        "bytes": 94076,
+        "version": "adaa3d8e48d88816"
       }
     ],
-    "/assets/leela/states/12-envy.png": [
+    "/assets/deck/leela/12-640.webp": [
       {
-        "path": "/assets/leela/states/12-envy-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/12-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34374,
+        "version": "540a2aace922161f"
       },
       {
-        "path": "/assets/leela/states/12-envy.png",
-        "width": 607
+        "path": "/assets/deck/leela/12-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 87762,
+        "version": "a232dd8d5c61df6d"
       }
     ],
-    "/assets/leela/states/13-nullity.png": [
+    "/assets/deck/leela/13-640.webp": [
       {
-        "path": "/assets/leela/states/13-nullity-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/13-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33290,
+        "version": "e8ecc72d7f813a6f"
       },
       {
-        "path": "/assets/leela/states/13-nullity.png",
-        "width": 607
+        "path": "/assets/deck/leela/13-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 94016,
+        "version": "8bc10f202ae2cbe7"
       }
     ],
-    "/assets/leela/states/14-astral-plane.png": [
+    "/assets/deck/leela/14-640.webp": [
       {
-        "path": "/assets/leela/states/14-astral-plane-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/14-360.webp",
+        "width": 360,
+        "height": 594,
+        "bytes": 33108,
+        "version": "b4f1cfd006bc8a0f"
       },
       {
-        "path": "/assets/leela/states/14-astral-plane.png",
-        "width": 606
+        "path": "/assets/deck/leela/14-640.webp",
+        "width": 640,
+        "height": 1056,
+        "bytes": 91944,
+        "version": "8ae73aea49c09a77"
       }
     ],
-    "/assets/leela/states/15-plane-of-fantasy.png": [
+    "/assets/deck/leela/15-640.webp": [
       {
-        "path": "/assets/leela/states/15-plane-of-fantasy-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/15-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 36098,
+        "version": "1cadc0419e303ec9"
       },
       {
-        "path": "/assets/leela/states/15-plane-of-fantasy.png",
-        "width": 607
+        "path": "/assets/deck/leela/15-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 94288,
+        "version": "c9b287452be15595"
       }
     ],
-    "/assets/leela/states/16-jealousy.png": [
+    "/assets/deck/leela/16-640.webp": [
       {
-        "path": "/assets/leela/states/16-jealousy-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/16-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34136,
+        "version": "c74394eecf21b758"
       },
       {
-        "path": "/assets/leela/states/16-jealousy.png",
-        "width": 607
+        "path": "/assets/deck/leela/16-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 88408,
+        "version": "4914c125b30ece2a"
       }
     ],
-    "/assets/leela/states/17-mercy.png": [
+    "/assets/deck/leela/17-640.webp": [
       {
-        "path": "/assets/leela/states/17-mercy-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/17-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33276,
+        "version": "40c0198dce411d3d"
       },
       {
-        "path": "/assets/leela/states/17-mercy.png",
-        "width": 607
+        "path": "/assets/deck/leela/17-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 96658,
+        "version": "627d2614662b8b60"
       }
     ],
-    "/assets/leela/states/18-plane-of-joy.png": [
+    "/assets/deck/leela/18-640.webp": [
       {
-        "path": "/assets/leela/states/18-plane-of-joy-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/18-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35434,
+        "version": "5026a63c7314abab"
       },
       {
-        "path": "/assets/leela/states/18-plane-of-joy.png",
-        "width": 607
+        "path": "/assets/deck/leela/18-640.webp",
+        "width": 640,
+        "height": 1054,
+        "bytes": 91408,
+        "version": "ff12cc8df11d791c"
       }
     ],
-    "/assets/leela/states/19-plane-of-action.png": [
+    "/assets/deck/leela/19-640.webp": [
       {
-        "path": "/assets/leela/states/19-plane-of-action-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/19-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 32752,
+        "version": "3af3dbd223afcb33"
       },
       {
-        "path": "/assets/leela/states/19-plane-of-action.png",
-        "width": 607
+        "path": "/assets/deck/leela/19-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 90398,
+        "version": "ed13ac2a61eac7e7"
       }
     ],
-    "/assets/leela/states/20-charity.png": [
+    "/assets/deck/leela/20-640.webp": [
       {
-        "path": "/assets/leela/states/20-charity-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/20-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33456,
+        "version": "58dec93e2c4eb732"
       },
       {
-        "path": "/assets/leela/states/20-charity.png",
-        "width": 607
+        "path": "/assets/deck/leela/20-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 96210,
+        "version": "5f19490ba8722e16"
       }
     ],
-    "/assets/leela/states/21-atonement.png": [
+    "/assets/deck/leela/21-640.webp": [
       {
-        "path": "/assets/leela/states/21-atonement-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/21-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35762,
+        "version": "186a2b3547a0aab9"
       },
       {
-        "path": "/assets/leela/states/21-atonement.png",
-        "width": 607
+        "path": "/assets/deck/leela/21-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 89068,
+        "version": "c98d433332a6ef26"
       }
     ],
-    "/assets/leela/states/22-plane-of-dharma.png": [
+    "/assets/deck/leela/22-640.webp": [
       {
-        "path": "/assets/leela/states/22-plane-of-dharma-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/22-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33476,
+        "version": "7bc194285888a166"
       },
       {
-        "path": "/assets/leela/states/22-plane-of-dharma.png",
-        "width": 607
+        "path": "/assets/deck/leela/22-640.webp",
+        "width": 640,
+        "height": 1054,
+        "bytes": 97198,
+        "version": "30d51fe804ebdabc"
       }
     ],
-    "/assets/leela/states/23-celestial-plane.png": [
+    "/assets/deck/leela/23-640.webp": [
       {
-        "path": "/assets/leela/states/23-celestial-plane-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/23-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34440,
+        "version": "7c5760ae1b19a267"
       },
       {
-        "path": "/assets/leela/states/23-celestial-plane.png",
-        "width": 607
+        "path": "/assets/deck/leela/23-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 96462,
+        "version": "3d508ced8bf538cc"
       }
     ],
-    "/assets/leela/states/24-bad-company.png": [
+    "/assets/deck/leela/24-640.webp": [
       {
-        "path": "/assets/leela/states/24-bad-company-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/24-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34762,
+        "version": "484f48adef013ea6"
       },
       {
-        "path": "/assets/leela/states/24-bad-company.png",
-        "width": 607
+        "path": "/assets/deck/leela/24-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 86092,
+        "version": "bd9b8dec07a2174a"
       }
     ],
-    "/assets/leela/states/25-good-company.png": [
+    "/assets/deck/leela/25-640.webp": [
       {
-        "path": "/assets/leela/states/25-good-company-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/25-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34506,
+        "version": "75fda6071b718185"
       },
       {
-        "path": "/assets/leela/states/25-good-company.png",
-        "width": 607
+        "path": "/assets/deck/leela/25-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 88254,
+        "version": "748e0b2ffda626bc"
       }
     ],
-    "/assets/leela/states/26-sorrow.png": [
+    "/assets/deck/leela/26-640.webp": [
       {
-        "path": "/assets/leela/states/26-sorrow-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/26-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 32838,
+        "version": "f9b981fc584e5d3c"
       },
       {
-        "path": "/assets/leela/states/26-sorrow.png",
-        "width": 607
+        "path": "/assets/deck/leela/26-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 94146,
+        "version": "980c6fb8bdce46f2"
       }
     ],
-    "/assets/leela/states/27-selfless-service.png": [
+    "/assets/deck/leela/27-640.webp": [
       {
-        "path": "/assets/leela/states/27-selfless-service-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/27-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34488,
+        "version": "57ede42a12631cfa"
       },
       {
-        "path": "/assets/leela/states/27-selfless-service.png",
-        "width": 607
+        "path": "/assets/deck/leela/27-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 96910,
+        "version": "b78c2fef35b4ee47"
       }
     ],
-    "/assets/leela/states/28-apt-religion.png": [
+    "/assets/deck/leela/28-640.webp": [
       {
-        "path": "/assets/leela/states/28-apt-religion-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/28-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34626,
+        "version": "b2cbc234a82d9cbe"
       },
       {
-        "path": "/assets/leela/states/28-apt-religion.png",
-        "width": 607
+        "path": "/assets/deck/leela/28-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 89090,
+        "version": "b78ed15276104373"
       }
     ],
-    "/assets/leela/states/29-irreligiosity.png": [
+    "/assets/deck/leela/29-640.webp": [
       {
-        "path": "/assets/leela/states/29-irreligiosity-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/29-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34432,
+        "version": "ab3c19fe18d1f8b4"
       },
       {
-        "path": "/assets/leela/states/29-irreligiosity.png",
-        "width": 607
+        "path": "/assets/deck/leela/29-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 88404,
+        "version": "8694ccedeec7891f"
       }
     ],
-    "/assets/leela/states/30-good-tendencies.png": [
+    "/assets/deck/leela/30-640.webp": [
       {
-        "path": "/assets/leela/states/30-good-tendencies-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/30-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 31460,
+        "version": "737c32dcb1467608"
       },
       {
-        "path": "/assets/leela/states/30-good-tendencies.png",
-        "width": 607
+        "path": "/assets/deck/leela/30-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 89650,
+        "version": "7ebce3e485aab314"
       }
     ],
-    "/assets/leela/states/31-plane-of-sanctity.png": [
+    "/assets/deck/leela/31-640.webp": [
       {
-        "path": "/assets/leela/states/31-plane-of-sanctity-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/31-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 36352,
+        "version": "88d2f51d23ddd687"
       },
       {
-        "path": "/assets/leela/states/31-plane-of-sanctity.png",
-        "width": 607
+        "path": "/assets/deck/leela/31-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 91900,
+        "version": "597353aba49077a9"
       }
     ],
-    "/assets/leela/states/32-plane-of-balance.png": [
+    "/assets/deck/leela/32-640.webp": [
       {
-        "path": "/assets/leela/states/32-plane-of-balance-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/32-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34336,
+        "version": "c883e45deedb7156"
       },
       {
-        "path": "/assets/leela/states/32-plane-of-balance.png",
-        "width": 607
+        "path": "/assets/deck/leela/32-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 97198,
+        "version": "aecb2984f3f5b6fe"
       }
     ],
-    "/assets/leela/states/33-plane-of-fragrance.png": [
+    "/assets/deck/leela/33-640.webp": [
       {
-        "path": "/assets/leela/states/33-plane-of-fragrance-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/33-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33662,
+        "version": "3393e1e0022e58cd"
       },
       {
-        "path": "/assets/leela/states/33-plane-of-fragrance.png",
-        "width": 607
+        "path": "/assets/deck/leela/33-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 88094,
+        "version": "57adc0547faf6be7"
       }
     ],
-    "/assets/leela/states/34-plane-of-taste.png": [
+    "/assets/deck/leela/34-640.webp": [
       {
-        "path": "/assets/leela/states/34-plane-of-taste-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/34-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 31826,
+        "version": "9060c932f98895f4"
       },
       {
-        "path": "/assets/leela/states/34-plane-of-taste.png",
-        "width": 607
+        "path": "/assets/deck/leela/34-640.webp",
+        "width": 640,
+        "height": 1054,
+        "bytes": 90678,
+        "version": "b8834003e1b0ad9d"
       }
     ],
-    "/assets/leela/states/35-purgatory.png": [
+    "/assets/deck/leela/35-640.webp": [
       {
-        "path": "/assets/leela/states/35-purgatory-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/35-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35398,
+        "version": "c2652abe3d5118e0"
       },
       {
-        "path": "/assets/leela/states/35-purgatory.png",
-        "width": 607
+        "path": "/assets/deck/leela/35-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 91360,
+        "version": "0680cd2abff65148"
       }
     ],
-    "/assets/leela/states/36-clarity-of-consciousness.png": [
+    "/assets/deck/leela/36-640.webp": [
       {
-        "path": "/assets/leela/states/36-clarity-of-consciousness-small.png",
-        "width": 305
+        "path": "/assets/deck/leela/36-360.webp",
+        "width": 360,
+        "height": 590,
+        "bytes": 32682,
+        "version": "effdebfc2334e663"
       },
       {
-        "path": "/assets/leela/states/36-clarity-of-consciousness.png",
-        "width": 610
+        "path": "/assets/deck/leela/36-640.webp",
+        "width": 640,
+        "height": 1048,
+        "bytes": 93594,
+        "version": "ef3d860c7c9f3a33"
       }
     ],
-    "/assets/leela/states/37-true-awareness.png": [
+    "/assets/deck/leela/37-640.webp": [
       {
-        "path": "/assets/leela/states/37-true-awareness-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/37-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33992,
+        "version": "145b5a0e392e1ee8"
       },
       {
-        "path": "/assets/leela/states/37-true-awareness.png",
-        "width": 607
+        "path": "/assets/deck/leela/37-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 95984,
+        "version": "e50440a00af4ea72"
       }
     ],
-    "/assets/leela/states/38-plane-of-life-energy.png": [
+    "/assets/deck/leela/38-640.webp": [
       {
-        "path": "/assets/leela/states/38-plane-of-life-energy-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/38-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35516,
+        "version": "c60f2d77502af12d"
       },
       {
-        "path": "/assets/leela/states/38-plane-of-life-energy.png",
-        "width": 607
+        "path": "/assets/deck/leela/38-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 88950,
+        "version": "9dd45f1b9c599b04"
       }
     ],
-    "/assets/leela/states/39-plane-of-elimination.png": [
+    "/assets/deck/leela/39-640.webp": [
       {
-        "path": "/assets/leela/states/39-plane-of-elimination-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/39-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 32146,
+        "version": "0d3f88989fe93ec7"
       },
       {
-        "path": "/assets/leela/states/39-plane-of-elimination.png",
-        "width": 607
+        "path": "/assets/deck/leela/39-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 92964,
+        "version": "7a9908fb0d7ce876"
       }
     ],
-    "/assets/leela/states/40-plane-of-circulation.png": [
+    "/assets/deck/leela/40-640.webp": [
       {
-        "path": "/assets/leela/states/40-plane-of-circulation-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/40-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34714,
+        "version": "454026e403509d31"
       },
       {
-        "path": "/assets/leela/states/40-plane-of-circulation.png",
-        "width": 607
+        "path": "/assets/deck/leela/40-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 87612,
+        "version": "93c979ae19510e66"
       }
     ],
-    "/assets/leela/states/41-human-plane.png": [
+    "/assets/deck/leela/41-640.webp": [
       {
-        "path": "/assets/leela/states/41-human-plane-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/41-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34838,
+        "version": "09c470f5619e1dba"
       },
       {
-        "path": "/assets/leela/states/41-human-plane.png",
-        "width": 607
+        "path": "/assets/deck/leela/41-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 88758,
+        "version": "19b5bdb3f0325fad"
       }
     ],
-    "/assets/leela/states/42-plane-of-fire.png": [
+    "/assets/deck/leela/42-640.webp": [
       {
-        "path": "/assets/leela/states/42-plane-of-fire-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/42-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35166,
+        "version": "90ddc76407a9643b"
       },
       {
-        "path": "/assets/leela/states/42-plane-of-fire.png",
-        "width": 607
+        "path": "/assets/deck/leela/42-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 93588,
+        "version": "7345055374d8c4aa"
       }
     ],
-    "/assets/leela/states/43-birth-of-man.png": [
+    "/assets/deck/leela/43-640.webp": [
       {
-        "path": "/assets/leela/states/43-birth-of-man-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/43-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33226,
+        "version": "b9f6df4c86b7a6d7"
       },
       {
-        "path": "/assets/leela/states/43-birth-of-man.png",
-        "width": 607
+        "path": "/assets/deck/leela/43-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 95934,
+        "version": "d1c0ab47583b86f1"
       }
     ],
-    "/assets/leela/states/44-ignorance.png": [
+    "/assets/deck/leela/44-640.webp": [
       {
-        "path": "/assets/leela/states/44-ignorance-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/44-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35406,
+        "version": "52e7b795b27d9a71"
       },
       {
-        "path": "/assets/leela/states/44-ignorance.png",
-        "width": 607
+        "path": "/assets/deck/leela/44-640.webp",
+        "width": 640,
+        "height": 1054,
+        "bytes": 87582,
+        "version": "02a67235735a261c"
       }
     ],
-    "/assets/leela/states/45-right-knowledge.png": [
+    "/assets/deck/leela/45-640.webp": [
       {
-        "path": "/assets/leela/states/45-right-knowledge-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/45-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33314,
+        "version": "e135b08228ec4c4b"
       },
       {
-        "path": "/assets/leela/states/45-right-knowledge.png",
-        "width": 607
+        "path": "/assets/deck/leela/45-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 86616,
+        "version": "ca2feaee2956a7f9"
       }
     ],
-    "/assets/leela/states/46-conscience.png": [
+    "/assets/deck/leela/46-640.webp": [
       {
-        "path": "/assets/leela/states/46-conscience-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/46-360.webp",
+        "width": 360,
+        "height": 594,
+        "bytes": 33912,
+        "version": "fba06069b0ce327b"
       },
       {
-        "path": "/assets/leela/states/46-conscience.png",
-        "width": 606
+        "path": "/assets/deck/leela/46-640.webp",
+        "width": 640,
+        "height": 1056,
+        "bytes": 85754,
+        "version": "037be4ef0544cc75"
       }
     ],
-    "/assets/leela/states/47-plane-of-neutrality.png": [
+    "/assets/deck/leela/47-640.webp": [
       {
-        "path": "/assets/leela/states/47-plane-of-neutrality-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/47-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 31832,
+        "version": "7735085f1b0ef220"
       },
       {
-        "path": "/assets/leela/states/47-plane-of-neutrality.png",
-        "width": 607
+        "path": "/assets/deck/leela/47-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 91874,
+        "version": "685e3ef0a61b5bae"
       }
     ],
-    "/assets/leela/states/48-solar-plane.png": [
+    "/assets/deck/leela/48-640.webp": [
       {
-        "path": "/assets/leela/states/48-solar-plane-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/48-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 31860,
+        "version": "be9774965a5e6783"
       },
       {
-        "path": "/assets/leela/states/48-solar-plane.png",
-        "width": 607
+        "path": "/assets/deck/leela/48-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 94484,
+        "version": "bd7cea8febb8f4b8"
       }
     ],
-    "/assets/leela/states/49-lunar-plane.png": [
+    "/assets/deck/leela/49-640.webp": [
       {
-        "path": "/assets/leela/states/49-lunar-plane-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/49-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 32400,
+        "version": "900f7e6ee64ab54b"
       },
       {
-        "path": "/assets/leela/states/49-lunar-plane.png",
-        "width": 607
+        "path": "/assets/deck/leela/49-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 93352,
+        "version": "3bd7a089baefd09c"
       }
     ],
-    "/assets/leela/states/50-plane-of-austerity.png": [
+    "/assets/deck/leela/50-640.webp": [
       {
-        "path": "/assets/leela/states/50-plane-of-austerity-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/50-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33986,
+        "version": "f31ed4f7c031a1e2"
       },
       {
-        "path": "/assets/leela/states/50-plane-of-austerity.png",
-        "width": 607
+        "path": "/assets/deck/leela/50-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 95376,
+        "version": "3d9e363fd6fb85a8"
       }
     ],
-    "/assets/leela/states/51-earth.png": [
+    "/assets/deck/leela/51-640.webp": [
       {
-        "path": "/assets/leela/states/51-earth-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/51-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 32344,
+        "version": "cd1372f4ab196657"
       },
       {
-        "path": "/assets/leela/states/51-earth.png",
-        "width": 607
+        "path": "/assets/deck/leela/51-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 94360,
+        "version": "0723905b37f29904"
       }
     ],
-    "/assets/leela/states/52-plane-of-violence.png": [
+    "/assets/deck/leela/52-640.webp": [
       {
-        "path": "/assets/leela/states/52-plane-of-violence-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/52-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 32056,
+        "version": "0ba7451a3dc16e8c"
       },
       {
-        "path": "/assets/leela/states/52-plane-of-violence.png",
-        "width": 607
+        "path": "/assets/deck/leela/52-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 93330,
+        "version": "4c881b54e22936ee"
       }
     ],
-    "/assets/leela/states/53-liquid-plane.png": [
+    "/assets/deck/leela/53-640.webp": [
       {
-        "path": "/assets/leela/states/53-liquid-plane-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/53-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 32346,
+        "version": "87174aad7d471037"
       },
       {
-        "path": "/assets/leela/states/53-liquid-plane.png",
-        "width": 607
+        "path": "/assets/deck/leela/53-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 94186,
+        "version": "78ab1fa19049bdad"
       }
     ],
-    "/assets/leela/states/54-spiritual-devotion.png": [
+    "/assets/deck/leela/54-640.webp": [
       {
-        "path": "/assets/leela/states/54-spiritual-devotion-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/54-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35944,
+        "version": "ad204c3aba202f3c"
       },
       {
-        "path": "/assets/leela/states/54-spiritual-devotion.png",
-        "width": 607
+        "path": "/assets/deck/leela/54-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 89420,
+        "version": "da4b50c04424af45"
       }
     ],
-    "/assets/leela/states/55-egotism.png": [
+    "/assets/deck/leela/55-640.webp": [
       {
-        "path": "/assets/leela/states/55-egotism-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/55-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34556,
+        "version": "8ccab8b03852942d"
       },
       {
-        "path": "/assets/leela/states/55-egotism.png",
-        "width": 607
+        "path": "/assets/deck/leela/55-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 88282,
+        "version": "631d0625859785e7"
       }
     ],
-    "/assets/leela/states/56-plane-of-primal-vibrations.png": [
+    "/assets/deck/leela/56-640.webp": [
       {
-        "path": "/assets/leela/states/56-plane-of-primal-vibrations-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/56-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35894,
+        "version": "0873f606e9976440"
       },
       {
-        "path": "/assets/leela/states/56-plane-of-primal-vibrations.png",
-        "width": 607
+        "path": "/assets/deck/leela/56-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 92370,
+        "version": "f24a58468c366f7c"
       }
     ],
-    "/assets/leela/states/57-gaseous-plane.png": [
+    "/assets/deck/leela/57-640.webp": [
       {
-        "path": "/assets/leela/states/57-gaseous-plane-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/57-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 32246,
+        "version": "b8167da7403071ec"
       },
       {
-        "path": "/assets/leela/states/57-gaseous-plane.png",
-        "width": 607
+        "path": "/assets/deck/leela/57-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 93242,
+        "version": "f5ea4a9d34c7a2d3"
       }
     ],
-    "/assets/leela/states/58-plane-of-radiation.png": [
+    "/assets/deck/leela/58-640.webp": [
       {
-        "path": "/assets/leela/states/58-plane-of-radiation-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/58-360.webp",
+        "width": 360,
+        "height": 594,
+        "bytes": 34248,
+        "version": "068121fcd42a7ab9"
       },
       {
-        "path": "/assets/leela/states/58-plane-of-radiation.png",
-        "width": 606
+        "path": "/assets/deck/leela/58-640.webp",
+        "width": 640,
+        "height": 1056,
+        "bytes": 87418,
+        "version": "9841b39a18224b51"
       }
     ],
-    "/assets/leela/states/59-plane-of-reality.png": [
+    "/assets/deck/leela/59-640.webp": [
       {
-        "path": "/assets/leela/states/59-plane-of-reality-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/59-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33952,
+        "version": "7760b850a13174e3"
       },
       {
-        "path": "/assets/leela/states/59-plane-of-reality.png",
-        "width": 607
+        "path": "/assets/deck/leela/59-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 88316,
+        "version": "339abaa6ace13269"
       }
     ],
-    "/assets/leela/states/60-positive-intellect.png": [
+    "/assets/deck/leela/60-640.webp": [
       {
-        "path": "/assets/leela/states/60-positive-intellect-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/60-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33430,
+        "version": "2e31035ae477c56f"
       },
       {
-        "path": "/assets/leela/states/60-positive-intellect.png",
-        "width": 607
+        "path": "/assets/deck/leela/60-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 95850,
+        "version": "29ece5279778b5e0"
       }
     ],
-    "/assets/leela/states/61-negative-intellect.png": [
+    "/assets/deck/leela/61-640.webp": [
       {
-        "path": "/assets/leela/states/61-negative-intellect-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/61-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33968,
+        "version": "e8b3320846c282fa"
       },
       {
-        "path": "/assets/leela/states/61-negative-intellect.png",
-        "width": 607
+        "path": "/assets/deck/leela/61-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 87096,
+        "version": "118243c68c6b4a60"
       }
     ],
-    "/assets/leela/states/62-happiness.png": [
+    "/assets/deck/leela/62-640.webp": [
       {
-        "path": "/assets/leela/states/62-happiness-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/62-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34270,
+        "version": "41d016f3fea30a6c"
       },
       {
-        "path": "/assets/leela/states/62-happiness.png",
-        "width": 607
+        "path": "/assets/deck/leela/62-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 88630,
+        "version": "23c6090c0906a8ba"
       }
     ],
-    "/assets/leela/states/63-darkness.png": [
+    "/assets/deck/leela/63-640.webp": [
       {
-        "path": "/assets/leela/states/63-darkness-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/63-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35594,
+        "version": "fd8908ab7a3489e8"
       },
       {
-        "path": "/assets/leela/states/63-darkness.png",
-        "width": 607
+        "path": "/assets/deck/leela/63-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 91708,
+        "version": "73ba901b69a99470"
       }
     ],
-    "/assets/leela/states/64-phenomenal-plane.png": [
+    "/assets/deck/leela/64-640.webp": [
       {
-        "path": "/assets/leela/states/64-phenomenal-plane-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/64-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 33816,
+        "version": "34c8a10fb1771719"
       },
       {
-        "path": "/assets/leela/states/64-phenomenal-plane.png",
-        "width": 607
+        "path": "/assets/deck/leela/64-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 87768,
+        "version": "c8e1583b21a28822"
       }
     ],
-    "/assets/leela/states/65-plane-of-inner-space.png": [
+    "/assets/deck/leela/65-640.webp": [
       {
-        "path": "/assets/leela/states/65-plane-of-inner-space-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/65-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 31712,
+        "version": "00dd881306d8b320"
       },
       {
-        "path": "/assets/leela/states/65-plane-of-inner-space.png",
-        "width": 607
+        "path": "/assets/deck/leela/65-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 87806,
+        "version": "fc2e48710513ac9b"
       }
     ],
-    "/assets/leela/states/66-plane-of-bliss.png": [
+    "/assets/deck/leela/66-640.webp": [
       {
-        "path": "/assets/leela/states/66-plane-of-bliss-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/66-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34498,
+        "version": "4061beab1bccabff"
       },
       {
-        "path": "/assets/leela/states/66-plane-of-bliss.png",
-        "width": 607
+        "path": "/assets/deck/leela/66-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 90026,
+        "version": "85fd0171b9807c71"
       }
     ],
-    "/assets/leela/states/67-plane-of-cosmic-good.png": [
+    "/assets/deck/leela/67-640.webp": [
       {
-        "path": "/assets/leela/states/67-plane-of-cosmic-good-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/67-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 34880,
+        "version": "6119a294e23c87cb"
       },
       {
-        "path": "/assets/leela/states/67-plane-of-cosmic-good.png",
-        "width": 607
+        "path": "/assets/deck/leela/67-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 92642,
+        "version": "b476903ff78cd2a3"
       }
     ],
-    "/assets/leela/states/68-cosmic-consciousness.png": [
+    "/assets/deck/leela/68-640.webp": [
       {
-        "path": "/assets/leela/states/68-cosmic-consciousness-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/68-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35290,
+        "version": "a68c3c71fd19df0a"
       },
       {
-        "path": "/assets/leela/states/68-cosmic-consciousness.png",
-        "width": 607
+        "path": "/assets/deck/leela/68-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 92936,
+        "version": "ff00f4d0085d2118"
       }
     ],
-    "/assets/leela/states/69-absolute-plane.png": [
+    "/assets/deck/leela/69-640.webp": [
       {
-        "path": "/assets/leela/states/69-absolute-plane-small.png",
-        "width": 302
+        "path": "/assets/deck/leela/69-360.webp",
+        "width": 360,
+        "height": 595,
+        "bytes": 33596,
+        "version": "ba68baf877c2c965"
       },
       {
-        "path": "/assets/leela/states/69-absolute-plane.png",
-        "width": 605
+        "path": "/assets/deck/leela/69-640.webp",
+        "width": 640,
+        "height": 1058,
+        "bytes": 86502,
+        "version": "ea17af74e710e6da"
       }
     ],
-    "/assets/leela/states/70-true-nature.png": [
+    "/assets/deck/leela/70-640.webp": [
       {
-        "path": "/assets/leela/states/70-true-nature-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/70-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35216,
+        "version": "71a24ac937ac285b"
       },
       {
-        "path": "/assets/leela/states/70-true-nature.png",
-        "width": 607
+        "path": "/assets/deck/leela/70-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 95458,
+        "version": "365ac873f6c6a5f3"
       }
     ],
-    "/assets/leela/states/71-activity.png": [
+    "/assets/deck/leela/71-640.webp": [
       {
-        "path": "/assets/leela/states/71-activity-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/71-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 31742,
+        "version": "c74896f9e3d1dde6"
       },
       {
-        "path": "/assets/leela/states/71-activity.png",
-        "width": 607
+        "path": "/assets/deck/leela/71-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 90910,
+        "version": "b6a48f9f46110863"
       }
     ],
-    "/assets/leela/states/72-inertia.png": [
+    "/assets/deck/leela/72-640.webp": [
       {
-        "path": "/assets/leela/states/72-inertia-small.png",
-        "width": 303
+        "path": "/assets/deck/leela/72-360.webp",
+        "width": 360,
+        "height": 593,
+        "bytes": 35174,
+        "version": "35178de346f11d34"
       },
       {
-        "path": "/assets/leela/states/72-inertia.png",
-        "width": 607
+        "path": "/assets/deck/leela/72-640.webp",
+        "width": 640,
+        "height": 1055,
+        "bytes": 90202,
+        "version": "722f1c4f8ea34c77"
+      }
+    ],
+    "/assets/deck/hexagrams/01-the-creative-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/01-the-creative-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33836,
+        "version": "99372348ab6cfbac"
+      },
+      {
+        "path": "/assets/deck/hexagrams/01-the-creative-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 90648,
+        "version": "3343eb9a0bcbef60"
+      }
+    ],
+    "/assets/deck/hexagrams/02-the-receptive-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/02-the-receptive-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34452,
+        "version": "e3a4c3842faa4b32"
+      },
+      {
+        "path": "/assets/deck/hexagrams/02-the-receptive-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 91494,
+        "version": "6f07261c419e4a84"
+      }
+    ],
+    "/assets/deck/hexagrams/03-difficulty-at-the-beginning-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/03-difficulty-at-the-beginning-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 32290,
+        "version": "caca0a229640386e"
+      },
+      {
+        "path": "/assets/deck/hexagrams/03-difficulty-at-the-beginning-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 89960,
+        "version": "c37d4c786c9fa848"
+      }
+    ],
+    "/assets/deck/hexagrams/04-youthful-folly-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/04-youthful-folly-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33336,
+        "version": "5f2b557163268e03"
+      },
+      {
+        "path": "/assets/deck/hexagrams/04-youthful-folly-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 94724,
+        "version": "3bd87e8d79473525"
+      }
+    ],
+    "/assets/deck/hexagrams/05-waiting-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/05-waiting-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34212,
+        "version": "be47d77b3ba03a41"
+      },
+      {
+        "path": "/assets/deck/hexagrams/05-waiting-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 90418,
+        "version": "b4eb55816a3d2b40"
+      }
+    ],
+    "/assets/deck/hexagrams/06-conflict-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/06-conflict-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35408,
+        "version": "bef3c3312a7f4cc8"
+      },
+      {
+        "path": "/assets/deck/hexagrams/06-conflict-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 90750,
+        "version": "5d871584810c0a05"
+      }
+    ],
+    "/assets/deck/hexagrams/07-the-army-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/07-the-army-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33982,
+        "version": "3100e061f213e8f2"
+      },
+      {
+        "path": "/assets/deck/hexagrams/07-the-army-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 90748,
+        "version": "2c53d58005de217d"
+      }
+    ],
+    "/assets/deck/hexagrams/08-holding-together-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/08-holding-together-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33172,
+        "version": "01975aa20dc7132c"
+      },
+      {
+        "path": "/assets/deck/hexagrams/08-holding-together-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 97170,
+        "version": "6e276b6d9ccbd4d7"
+      }
+    ],
+    "/assets/deck/hexagrams/09-small-taming-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/09-small-taming-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34298,
+        "version": "69cd3288beb00c33"
+      },
+      {
+        "path": "/assets/deck/hexagrams/09-small-taming-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 90968,
+        "version": "5e0ed867d221b9ff"
+      }
+    ],
+    "/assets/deck/hexagrams/10-treading-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/10-treading-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35670,
+        "version": "34499e1da53b7932"
+      },
+      {
+        "path": "/assets/deck/hexagrams/10-treading-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 96282,
+        "version": "b9f16b9faf74dfd2"
+      }
+    ],
+    "/assets/deck/hexagrams/11-peace-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/11-peace-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 32020,
+        "version": "2fcf8c42e49d14ea"
+      },
+      {
+        "path": "/assets/deck/hexagrams/11-peace-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 88058,
+        "version": "8e129581747996b2"
+      }
+    ],
+    "/assets/deck/hexagrams/12-standstill-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/12-standstill-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33902,
+        "version": "96c8d5c16cdc2345"
+      },
+      {
+        "path": "/assets/deck/hexagrams/12-standstill-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 93592,
+        "version": "77fc44ac8fcde03d"
+      }
+    ],
+    "/assets/deck/hexagrams/13-fellowship-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/13-fellowship-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33612,
+        "version": "d06a338257734089"
+      },
+      {
+        "path": "/assets/deck/hexagrams/13-fellowship-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 89292,
+        "version": "8f99cef5e78bc11c"
+      }
+    ],
+    "/assets/deck/hexagrams/14-great-possession-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/14-great-possession-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 31654,
+        "version": "325bc1042fd54c49"
+      },
+      {
+        "path": "/assets/deck/hexagrams/14-great-possession-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 95780,
+        "version": "0c7f35ae9eadee8f"
+      }
+    ],
+    "/assets/deck/hexagrams/15-modesty-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/15-modesty-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35896,
+        "version": "de7b39677b364018"
+      },
+      {
+        "path": "/assets/deck/hexagrams/15-modesty-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 91842,
+        "version": "8f1cec0707c27b36"
+      }
+    ],
+    "/assets/deck/hexagrams/16-enthusiasm-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/16-enthusiasm-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 32938,
+        "version": "ca2f95f7a4f25f6e"
+      },
+      {
+        "path": "/assets/deck/hexagrams/16-enthusiasm-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 96466,
+        "version": "ea23d5392bf7879e"
+      }
+    ],
+    "/assets/deck/hexagrams/17-following-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/17-following-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33456,
+        "version": "9115913e30185274"
+      },
+      {
+        "path": "/assets/deck/hexagrams/17-following-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 97620,
+        "version": "7488cc8f610829ca"
+      }
+    ],
+    "/assets/deck/hexagrams/18-repairing-decay-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/18-repairing-decay-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33486,
+        "version": "f24adbc062e0a16c"
+      },
+      {
+        "path": "/assets/deck/hexagrams/18-repairing-decay-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 97972,
+        "version": "406a17b2a4e579eb"
+      }
+    ],
+    "/assets/deck/hexagrams/19-approach-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/19-approach-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33728,
+        "version": "f069779717a513fe"
+      },
+      {
+        "path": "/assets/deck/hexagrams/19-approach-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 90598,
+        "version": "e36536ddec66ccc9"
+      }
+    ],
+    "/assets/deck/hexagrams/20-contemplation-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/20-contemplation-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35944,
+        "version": "caacbc3fb870c330"
+      },
+      {
+        "path": "/assets/deck/hexagrams/20-contemplation-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 94656,
+        "version": "6e2b1bc14f1ad863"
+      }
+    ],
+    "/assets/deck/hexagrams/21-biting-through-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/21-biting-through-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34152,
+        "version": "965ba4b97b82e370"
+      },
+      {
+        "path": "/assets/deck/hexagrams/21-biting-through-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 94482,
+        "version": "2d07d19908c861b8"
+      }
+    ],
+    "/assets/deck/hexagrams/22-grace-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/22-grace-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35392,
+        "version": "72d6a38c328e662b"
+      },
+      {
+        "path": "/assets/deck/hexagrams/22-grace-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 86464,
+        "version": "813ba460bb24544b"
+      }
+    ],
+    "/assets/deck/hexagrams/23-splitting-apart-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/23-splitting-apart-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 32256,
+        "version": "6b1648871f60fe48"
+      },
+      {
+        "path": "/assets/deck/hexagrams/23-splitting-apart-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 96020,
+        "version": "9bf05aa8f55fcd78"
+      }
+    ],
+    "/assets/deck/hexagrams/24-return-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/24-return-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 32956,
+        "version": "4f0963ccab6a1666"
+      },
+      {
+        "path": "/assets/deck/hexagrams/24-return-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 93978,
+        "version": "db618303c4f52fe2"
+      }
+    ],
+    "/assets/deck/hexagrams/25-innocence-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/25-innocence-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34160,
+        "version": "ef7565045fa5230e"
+      },
+      {
+        "path": "/assets/deck/hexagrams/25-innocence-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 92240,
+        "version": "c70dc8bd3cccd072"
+      }
+    ],
+    "/assets/deck/hexagrams/26-great-taming-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/26-great-taming-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34836,
+        "version": "ed2285439e9bca82"
+      },
+      {
+        "path": "/assets/deck/hexagrams/26-great-taming-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 90642,
+        "version": "797570d5559e84a7"
+      }
+    ],
+    "/assets/deck/hexagrams/27-nourishment-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/27-nourishment-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34850,
+        "version": "257c83024c32ebc2"
+      },
+      {
+        "path": "/assets/deck/hexagrams/27-nourishment-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 90192,
+        "version": "704d08e8a819cc03"
+      }
+    ],
+    "/assets/deck/hexagrams/28-great-exceeding-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/28-great-exceeding-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35226,
+        "version": "e5925b29f59bdaf2"
+      },
+      {
+        "path": "/assets/deck/hexagrams/28-great-exceeding-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 93166,
+        "version": "42cfea46e8b7f3e2"
+      }
+    ],
+    "/assets/deck/hexagrams/29-the-abyss-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/29-the-abyss-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35292,
+        "version": "dcfb2ff5bd92c3b6"
+      },
+      {
+        "path": "/assets/deck/hexagrams/29-the-abyss-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 90944,
+        "version": "19c1b1fff0e07684"
+      }
+    ],
+    "/assets/deck/hexagrams/30-clinging-fire-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/30-clinging-fire-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35360,
+        "version": "f0927a0599e96057"
+      },
+      {
+        "path": "/assets/deck/hexagrams/30-clinging-fire-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 95446,
+        "version": "9e8960f5efa1d645"
+      }
+    ],
+    "/assets/deck/hexagrams/31-influence-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/31-influence-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35018,
+        "version": "e0561dd51abce081"
+      },
+      {
+        "path": "/assets/deck/hexagrams/31-influence-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 91620,
+        "version": "3bda567a37a37260"
+      }
+    ],
+    "/assets/deck/hexagrams/32-duration-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/32-duration-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34220,
+        "version": "b073ebd0889aed59"
+      },
+      {
+        "path": "/assets/deck/hexagrams/32-duration-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 90320,
+        "version": "56205b83944ee36a"
+      }
+    ],
+    "/assets/deck/hexagrams/33-retreat-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/33-retreat-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35954,
+        "version": "bfab9ae7b2625887"
+      },
+      {
+        "path": "/assets/deck/hexagrams/33-retreat-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 92452,
+        "version": "590caa623f0290be"
+      }
+    ],
+    "/assets/deck/hexagrams/34-great-power-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/34-great-power-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35380,
+        "version": "c5278a59a0e97d37"
+      },
+      {
+        "path": "/assets/deck/hexagrams/34-great-power-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 93234,
+        "version": "dab28bde8b42c299"
+      }
+    ],
+    "/assets/deck/hexagrams/35-progress-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/35-progress-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34424,
+        "version": "bb51309e6fd51eae"
+      },
+      {
+        "path": "/assets/deck/hexagrams/35-progress-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 91820,
+        "version": "d198010c49710681"
+      }
+    ],
+    "/assets/deck/hexagrams/36-darkening-of-the-light-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/36-darkening-of-the-light-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33876,
+        "version": "b613b0673a6d22e1"
+      },
+      {
+        "path": "/assets/deck/hexagrams/36-darkening-of-the-light-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 97900,
+        "version": "538d814ccb5369ef"
+      }
+    ],
+    "/assets/deck/hexagrams/37-the-family-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/37-the-family-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34930,
+        "version": "3e137011d1dbd77a"
+      },
+      {
+        "path": "/assets/deck/hexagrams/37-the-family-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 97556,
+        "version": "dd12cc027c55f9dd"
+      }
+    ],
+    "/assets/deck/hexagrams/38-opposition-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/38-opposition-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34790,
+        "version": "018785bfb0725188"
+      },
+      {
+        "path": "/assets/deck/hexagrams/38-opposition-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 97664,
+        "version": "a3a7d2afe80f78ca"
+      }
+    ],
+    "/assets/deck/hexagrams/39-obstruction-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/39-obstruction-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34172,
+        "version": "01b017a4a9acae48"
+      },
+      {
+        "path": "/assets/deck/hexagrams/39-obstruction-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 94180,
+        "version": "4cba53db4c132f4e"
+      }
+    ],
+    "/assets/deck/hexagrams/40-release-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/40-release-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34914,
+        "version": "1dd759970f377572"
+      },
+      {
+        "path": "/assets/deck/hexagrams/40-release-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 92538,
+        "version": "f490d61de0f4d7d0"
+      }
+    ],
+    "/assets/deck/hexagrams/41-decrease-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/41-decrease-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 32216,
+        "version": "b9b29ac1fcee0f87"
+      },
+      {
+        "path": "/assets/deck/hexagrams/41-decrease-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 93918,
+        "version": "4da811a134dc6096"
+      }
+    ],
+    "/assets/deck/hexagrams/42-increase-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/42-increase-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35370,
+        "version": "5ffe8612a77eb02d"
+      },
+      {
+        "path": "/assets/deck/hexagrams/42-increase-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 91598,
+        "version": "6393f05d800cf62c"
+      }
+    ],
+    "/assets/deck/hexagrams/43-breakthrough-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/43-breakthrough-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33592,
+        "version": "4f18cd2ef840b1ba"
+      },
+      {
+        "path": "/assets/deck/hexagrams/43-breakthrough-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 96138,
+        "version": "3aa4913490f3fb31"
+      }
+    ],
+    "/assets/deck/hexagrams/44-coming-to-meet-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/44-coming-to-meet-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35754,
+        "version": "60097c80b872b86f"
+      },
+      {
+        "path": "/assets/deck/hexagrams/44-coming-to-meet-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 91884,
+        "version": "ea6c58563c75420a"
+      }
+    ],
+    "/assets/deck/hexagrams/45-gathering-together-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/45-gathering-together-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33176,
+        "version": "5783088d5eb56165"
+      },
+      {
+        "path": "/assets/deck/hexagrams/45-gathering-together-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 88628,
+        "version": "30d80f0c92394a38"
+      }
+    ],
+    "/assets/deck/hexagrams/46-pushing-upward-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/46-pushing-upward-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34382,
+        "version": "5941b3c79117c83e"
+      },
+      {
+        "path": "/assets/deck/hexagrams/46-pushing-upward-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 91514,
+        "version": "d17c9f94e5b62068"
+      }
+    ],
+    "/assets/deck/hexagrams/47-oppression-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/47-oppression-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35196,
+        "version": "2bdc6fe05bdf1989"
+      },
+      {
+        "path": "/assets/deck/hexagrams/47-oppression-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 93824,
+        "version": "639821ebf3683c14"
+      }
+    ],
+    "/assets/deck/hexagrams/48-the-well-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/48-the-well-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35198,
+        "version": "29ea03d6d85b0ec2"
+      },
+      {
+        "path": "/assets/deck/hexagrams/48-the-well-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 93550,
+        "version": "31d4438a376162a3"
+      }
+    ],
+    "/assets/deck/hexagrams/49-revolution-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/49-revolution-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35618,
+        "version": "bf970495d476193f"
+      },
+      {
+        "path": "/assets/deck/hexagrams/49-revolution-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 93908,
+        "version": "b498c6b2de281612"
+      }
+    ],
+    "/assets/deck/hexagrams/50-the-cauldron-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/50-the-cauldron-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34988,
+        "version": "7e3857a35c75423f"
+      },
+      {
+        "path": "/assets/deck/hexagrams/50-the-cauldron-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 92818,
+        "version": "a05a6cb38397dd93"
+      }
+    ],
+    "/assets/deck/hexagrams/51-thunder-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/51-thunder-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34814,
+        "version": "3b706b0e61d88833"
+      },
+      {
+        "path": "/assets/deck/hexagrams/51-thunder-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 92538,
+        "version": "f5ac44808de9ecfe"
+      }
+    ],
+    "/assets/deck/hexagrams/52-keeping-still-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/52-keeping-still-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 32818,
+        "version": "6b6d21d10e1e3078"
+      },
+      {
+        "path": "/assets/deck/hexagrams/52-keeping-still-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 95176,
+        "version": "9113619d8e92d9a1"
+      }
+    ],
+    "/assets/deck/hexagrams/53-gradual-progress-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/53-gradual-progress-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 32434,
+        "version": "5150dc30b34e81cd"
+      },
+      {
+        "path": "/assets/deck/hexagrams/53-gradual-progress-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 97666,
+        "version": "1b40a80cfe60d25d"
+      }
+    ],
+    "/assets/deck/hexagrams/54-the-marrying-maiden-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/54-the-marrying-maiden-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34682,
+        "version": "f908aa35d65e7a1f"
+      },
+      {
+        "path": "/assets/deck/hexagrams/54-the-marrying-maiden-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 93454,
+        "version": "2e709efb0da448bc"
+      }
+    ],
+    "/assets/deck/hexagrams/55-abundance-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/55-abundance-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 32554,
+        "version": "12e7215f0a1f5f24"
+      },
+      {
+        "path": "/assets/deck/hexagrams/55-abundance-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 97512,
+        "version": "3c0454073f13402f"
+      }
+    ],
+    "/assets/deck/hexagrams/56-the-wanderer-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/56-the-wanderer-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34866,
+        "version": "e9e511848465c179"
+      },
+      {
+        "path": "/assets/deck/hexagrams/56-the-wanderer-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 90000,
+        "version": "732a5fce100bee2f"
+      }
+    ],
+    "/assets/deck/hexagrams/57-the-gentle-wind-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/57-the-gentle-wind-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 31922,
+        "version": "f067d89985bc3123"
+      },
+      {
+        "path": "/assets/deck/hexagrams/57-the-gentle-wind-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 92584,
+        "version": "82da3089bef280d4"
+      }
+    ],
+    "/assets/deck/hexagrams/58-the-joyous-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/58-the-joyous-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35152,
+        "version": "941c64c0818c3a73"
+      },
+      {
+        "path": "/assets/deck/hexagrams/58-the-joyous-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 91836,
+        "version": "7ead20e3c68b2d9a"
+      }
+    ],
+    "/assets/deck/hexagrams/59-dispersion-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/59-dispersion-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34178,
+        "version": "99865d69277c342c"
+      },
+      {
+        "path": "/assets/deck/hexagrams/59-dispersion-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 89634,
+        "version": "ae6caa19340b00a2"
+      }
+    ],
+    "/assets/deck/hexagrams/60-limitation-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/60-limitation-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33770,
+        "version": "2afe26ddd23035c3"
+      },
+      {
+        "path": "/assets/deck/hexagrams/60-limitation-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 97332,
+        "version": "d4d7ea92ee79718f"
+      }
+    ],
+    "/assets/deck/hexagrams/61-inner-truth-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/61-inner-truth-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35036,
+        "version": "62131cb71d7534c1"
+      },
+      {
+        "path": "/assets/deck/hexagrams/61-inner-truth-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 97044,
+        "version": "63acdae8e5ab8416"
+      }
+    ],
+    "/assets/deck/hexagrams/62-small-exceeding-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/62-small-exceeding-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33992,
+        "version": "c692f76b499cc248"
+      },
+      {
+        "path": "/assets/deck/hexagrams/62-small-exceeding-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 97526,
+        "version": "bcd566ff9ad710d5"
+      }
+    ],
+    "/assets/deck/hexagrams/63-after-completion-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/63-after-completion-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 32822,
+        "version": "b5f91e53be949652"
+      },
+      {
+        "path": "/assets/deck/hexagrams/63-after-completion-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 93838,
+        "version": "8c0e6a09b241d82f"
+      }
+    ],
+    "/assets/deck/hexagrams/64-before-completion-640.webp": [
+      {
+        "path": "/assets/deck/hexagrams/64-before-completion-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 32894,
+        "version": "47a7b41f3cfd9973"
+      },
+      {
+        "path": "/assets/deck/hexagrams/64-before-completion-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 96808,
+        "version": "a51f8f16ec37d8ac"
+      }
+    ],
+    "/assets/deck/trigrams/trigram-qian-640.webp": [
+      {
+        "path": "/assets/deck/trigrams/trigram-qian-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35664,
+        "version": "2babd6a7c6804337"
+      },
+      {
+        "path": "/assets/deck/trigrams/trigram-qian-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 90652,
+        "version": "1da9b6e67e63302c"
+      }
+    ],
+    "/assets/deck/trigrams/trigram-kun-640.webp": [
+      {
+        "path": "/assets/deck/trigrams/trigram-kun-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34856,
+        "version": "8561efe892a010d1"
+      },
+      {
+        "path": "/assets/deck/trigrams/trigram-kun-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 92656,
+        "version": "36c34051e431b76e"
+      }
+    ],
+    "/assets/deck/trigrams/trigram-zhen-640.webp": [
+      {
+        "path": "/assets/deck/trigrams/trigram-zhen-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34680,
+        "version": "f162888f5a60691f"
+      },
+      {
+        "path": "/assets/deck/trigrams/trigram-zhen-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 90752,
+        "version": "8aacb7dd0fedf3d2"
+      }
+    ],
+    "/assets/deck/trigrams/trigram-xun-640.webp": [
+      {
+        "path": "/assets/deck/trigrams/trigram-xun-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35280,
+        "version": "ca06b6506a15a281"
+      },
+      {
+        "path": "/assets/deck/trigrams/trigram-xun-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 95036,
+        "version": "1014f055c31b25c5"
+      }
+    ],
+    "/assets/deck/trigrams/trigram-kan-640.webp": [
+      {
+        "path": "/assets/deck/trigrams/trigram-kan-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 35154,
+        "version": "85d4d2af0a57d0bf"
+      },
+      {
+        "path": "/assets/deck/trigrams/trigram-kan-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 95580,
+        "version": "6e2dd0332c51a53b"
+      }
+    ],
+    "/assets/deck/trigrams/trigram-li-640.webp": [
+      {
+        "path": "/assets/deck/trigrams/trigram-li-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 33578,
+        "version": "6b474687953e5a31"
+      },
+      {
+        "path": "/assets/deck/trigrams/trigram-li-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 97960,
+        "version": "eaf639beabaf695d"
+      }
+    ],
+    "/assets/deck/trigrams/trigram-gen-640.webp": [
+      {
+        "path": "/assets/deck/trigrams/trigram-gen-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 32812,
+        "version": "693c4ac4f949e122"
+      },
+      {
+        "path": "/assets/deck/trigrams/trigram-gen-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 88322,
+        "version": "906d21992cb553c2"
+      }
+    ],
+    "/assets/deck/trigrams/trigram-dui-640.webp": [
+      {
+        "path": "/assets/deck/trigrams/trigram-dui-360.webp",
+        "width": 360,
+        "height": 540,
+        "bytes": 34152,
+        "version": "01dab0a1b8408f8c"
+      },
+      {
+        "path": "/assets/deck/trigrams/trigram-dui-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 94718,
+        "version": "f2bc81cb55736c7a"
+      }
+    ],
+    "/assets/deck/splash/splash-960.webp": [
+      {
+        "path": "/assets/deck/splash/splash-480.webp",
+        "width": 480,
+        "height": 720,
+        "bytes": 58916,
+        "version": "f6718e3fef689448"
+      },
+      {
+        "path": "/assets/deck/splash/splash-960.webp",
+        "width": 960,
+        "height": 1440,
+        "bytes": 136672,
+        "version": "d372e61a9cf00e7e"
       }
     ]
+  },
+  "hexagramTargets": {
+    "63": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "0": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "17": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "34": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "23": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "58": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "2": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "16": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "55": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "59": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "7": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "56": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "61": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "47": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "4": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "8": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "25": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "38": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "3": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "48": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "41": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "37": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "32": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "1": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "57": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "39": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "33": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "30": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "18": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "45": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "28": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "14": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "60": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "15": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "40": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "5": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "53": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "43": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "20": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "10": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "35": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "49": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "31": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "62": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "24": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "6": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "26": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "22": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "29": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "46": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "9": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "36": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "52": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "11": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "13": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "44": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "54": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "27": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "50": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "19": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "51": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "12": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "21": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    },
+    "42": {
+      "upper": [
+        13.671875,
+        80.143229,
+        37.304688,
+        92.903646
+      ],
+      "lower": [
+        62.695312,
+        80.143229,
+        86.328125,
+        92.903646
+      ]
+    }
   }
 }

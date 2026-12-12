@@ -1,0 +1,2620 @@
+{
+  "leela": [
+    {
+      "id": "01",
+      "source": "01-genesis.png",
+      "variants": [
+        {
+          "path": "leela/01-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 31850
+        },
+        {
+          "path": "leela/01-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 93916
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "source": "02-illusion.png",
+      "variants": [
+        {
+          "path": "leela/02-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35786
+        },
+        {
+          "path": "leela/02-640.webp",
+          "width": 640,
+          "height": 1054,
+          "bytes": 91200
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "source": "03-anger.png",
+      "variants": [
+        {
+          "path": "leela/03-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35146
+        },
+        {
+          "path": "leela/03-640.webp",
+          "width": 640,
+          "height": 1054,
+          "bytes": 89670
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "source": "04-greed.png",
+      "variants": [
+        {
+          "path": "leela/04-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35608
+        },
+        {
+          "path": "leela/04-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 93102
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "source": "05-physical-plane.png",
+      "variants": [
+        {
+          "path": "leela/05-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34622
+        },
+        {
+          "path": "leela/05-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 89728
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "source": "06-delusion.png",
+      "variants": [
+        {
+          "path": "leela/06-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33624
+        },
+        {
+          "path": "leela/06-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 87890
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "source": "07-conceit.png",
+      "variants": [
+        {
+          "path": "leela/07-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 31884
+        },
+        {
+          "path": "leela/07-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 90164
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "source": "08-avarice.png",
+      "variants": [
+        {
+          "path": "leela/08-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33508
+        },
+        {
+          "path": "leela/08-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 96546
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "source": "09-sensual-plane.png",
+      "variants": [
+        {
+          "path": "leela/09-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 32638
+        },
+        {
+          "path": "leela/09-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 93136
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "source": "10-purification.png",
+      "variants": [
+        {
+          "path": "leela/10-360.webp",
+          "width": 360,
+          "height": 594,
+          "bytes": 35886
+        },
+        {
+          "path": "leela/10-640.webp",
+          "width": 640,
+          "height": 1056,
+          "bytes": 88086
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "source": "11-entertainment.png",
+      "variants": [
+        {
+          "path": "leela/11-360.webp",
+          "width": 360,
+          "height": 594,
+          "bytes": 33962
+        },
+        {
+          "path": "leela/11-640.webp",
+          "width": 640,
+          "height": 1056,
+          "bytes": 94076
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "source": "12-envy.png",
+      "variants": [
+        {
+          "path": "leela/12-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34374
+        },
+        {
+          "path": "leela/12-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 87762
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "source": "13-nullity.png",
+      "variants": [
+        {
+          "path": "leela/13-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33290
+        },
+        {
+          "path": "leela/13-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 94016
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "source": "14-astral-plane.png",
+      "variants": [
+        {
+          "path": "leela/14-360.webp",
+          "width": 360,
+          "height": 594,
+          "bytes": 33108
+        },
+        {
+          "path": "leela/14-640.webp",
+          "width": 640,
+          "height": 1056,
+          "bytes": 91944
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "source": "15-plane-of-fantasy.png",
+      "variants": [
+        {
+          "path": "leela/15-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 36098
+        },
+        {
+          "path": "leela/15-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 94288
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "source": "16-jealousy.png",
+      "variants": [
+        {
+          "path": "leela/16-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34136
+        },
+        {
+          "path": "leela/16-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 88408
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "source": "17-mercy.png",
+      "variants": [
+        {
+          "path": "leela/17-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33276
+        },
+        {
+          "path": "leela/17-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 96658
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "source": "18-plane-of-joy.png",
+      "variants": [
+        {
+          "path": "leela/18-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35434
+        },
+        {
+          "path": "leela/18-640.webp",
+          "width": 640,
+          "height": 1054,
+          "bytes": 91408
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "source": "19-plane-of-action.png",
+      "variants": [
+        {
+          "path": "leela/19-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 32752
+        },
+        {
+          "path": "leela/19-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 90398
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "source": "20-charity.png",
+      "variants": [
+        {
+          "path": "leela/20-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33456
+        },
+        {
+          "path": "leela/20-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 96210
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "source": "21-atonement.png",
+      "variants": [
+        {
+          "path": "leela/21-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35762
+        },
+        {
+          "path": "leela/21-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 89068
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "source": "22-plane-of-dharma.png",
+      "variants": [
+        {
+          "path": "leela/22-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33476
+        },
+        {
+          "path": "leela/22-640.webp",
+          "width": 640,
+          "height": 1054,
+          "bytes": 97198
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "source": "23-celestial-plane.png",
+      "variants": [
+        {
+          "path": "leela/23-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34440
+        },
+        {
+          "path": "leela/23-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 96462
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "source": "24-bad-company.png",
+      "variants": [
+        {
+          "path": "leela/24-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34762
+        },
+        {
+          "path": "leela/24-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 86092
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "source": "25-good-company.png",
+      "variants": [
+        {
+          "path": "leela/25-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34506
+        },
+        {
+          "path": "leela/25-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 88254
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "source": "26-sorrow.png",
+      "variants": [
+        {
+          "path": "leela/26-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 32838
+        },
+        {
+          "path": "leela/26-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 94146
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "source": "27-selfless-service.png",
+      "variants": [
+        {
+          "path": "leela/27-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34488
+        },
+        {
+          "path": "leela/27-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 96910
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "source": "28-apt-religion.png",
+      "variants": [
+        {
+          "path": "leela/28-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34626
+        },
+        {
+          "path": "leela/28-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 89090
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "source": "29-irreligiosity.png",
+      "variants": [
+        {
+          "path": "leela/29-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34432
+        },
+        {
+          "path": "leela/29-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 88404
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "source": "30-good-tendencies.png",
+      "variants": [
+        {
+          "path": "leela/30-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 31460
+        },
+        {
+          "path": "leela/30-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 89650
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "source": "31-plane-of-sanctity.png",
+      "variants": [
+        {
+          "path": "leela/31-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 36352
+        },
+        {
+          "path": "leela/31-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 91900
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "source": "32-plane-of-balance.png",
+      "variants": [
+        {
+          "path": "leela/32-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34336
+        },
+        {
+          "path": "leela/32-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 97198
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "source": "33-plane-of-fragrance.png",
+      "variants": [
+        {
+          "path": "leela/33-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33662
+        },
+        {
+          "path": "leela/33-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 88094
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "source": "34-plane-of-taste.png",
+      "variants": [
+        {
+          "path": "leela/34-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 31826
+        },
+        {
+          "path": "leela/34-640.webp",
+          "width": 640,
+          "height": 1054,
+          "bytes": 90678
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "source": "35-purgatory.png",
+      "variants": [
+        {
+          "path": "leela/35-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35398
+        },
+        {
+          "path": "leela/35-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 91360
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "source": "36-clarity-of-consciousness.png",
+      "variants": [
+        {
+          "path": "leela/36-360.webp",
+          "width": 360,
+          "height": 590,
+          "bytes": 32682
+        },
+        {
+          "path": "leela/36-640.webp",
+          "width": 640,
+          "height": 1048,
+          "bytes": 93594
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "source": "37-true-awareness.png",
+      "variants": [
+        {
+          "path": "leela/37-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33992
+        },
+        {
+          "path": "leela/37-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 95984
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "source": "38-plane-of-life-energy.png",
+      "variants": [
+        {
+          "path": "leela/38-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35516
+        },
+        {
+          "path": "leela/38-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 88950
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "source": "39-plane-of-elimination.png",
+      "variants": [
+        {
+          "path": "leela/39-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 32146
+        },
+        {
+          "path": "leela/39-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 92964
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "source": "40-plane-of-circulation.png",
+      "variants": [
+        {
+          "path": "leela/40-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34714
+        },
+        {
+          "path": "leela/40-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 87612
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "source": "41-human-plane.png",
+      "variants": [
+        {
+          "path": "leela/41-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34838
+        },
+        {
+          "path": "leela/41-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 88758
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "source": "42-plane-of-fire.png",
+      "variants": [
+        {
+          "path": "leela/42-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35166
+        },
+        {
+          "path": "leela/42-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 93588
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "source": "43-birth-of-man.png",
+      "variants": [
+        {
+          "path": "leela/43-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33226
+        },
+        {
+          "path": "leela/43-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 95934
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "source": "44-ignorance.png",
+      "variants": [
+        {
+          "path": "leela/44-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35406
+        },
+        {
+          "path": "leela/44-640.webp",
+          "width": 640,
+          "height": 1054,
+          "bytes": 87582
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "source": "45-right-knowledge.png",
+      "variants": [
+        {
+          "path": "leela/45-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33314
+        },
+        {
+          "path": "leela/45-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 86616
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "source": "46-conscience.png",
+      "variants": [
+        {
+          "path": "leela/46-360.webp",
+          "width": 360,
+          "height": 594,
+          "bytes": 33912
+        },
+        {
+          "path": "leela/46-640.webp",
+          "width": 640,
+          "height": 1056,
+          "bytes": 85754
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "source": "47-plane-of-neutrality.png",
+      "variants": [
+        {
+          "path": "leela/47-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 31832
+        },
+        {
+          "path": "leela/47-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 91874
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "source": "48-solar-plane.png",
+      "variants": [
+        {
+          "path": "leela/48-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 31860
+        },
+        {
+          "path": "leela/48-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 94484
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "source": "49-lunar-plane.png",
+      "variants": [
+        {
+          "path": "leela/49-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 32400
+        },
+        {
+          "path": "leela/49-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 93352
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "source": "50-plane-of-austerity.png",
+      "variants": [
+        {
+          "path": "leela/50-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33986
+        },
+        {
+          "path": "leela/50-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 95376
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "source": "51-earth.png",
+      "variants": [
+        {
+          "path": "leela/51-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 32344
+        },
+        {
+          "path": "leela/51-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 94360
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "source": "52-plane-of-violence.png",
+      "variants": [
+        {
+          "path": "leela/52-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 32056
+        },
+        {
+          "path": "leela/52-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 93330
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "source": "53-liquid-plane.png",
+      "variants": [
+        {
+          "path": "leela/53-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 32346
+        },
+        {
+          "path": "leela/53-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 94186
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "source": "54-spiritual-devotion.png",
+      "variants": [
+        {
+          "path": "leela/54-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35944
+        },
+        {
+          "path": "leela/54-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 89420
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "source": "55-egotism.png",
+      "variants": [
+        {
+          "path": "leela/55-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34556
+        },
+        {
+          "path": "leela/55-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 88282
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "source": "56-plane-of-primal-vibrations.png",
+      "variants": [
+        {
+          "path": "leela/56-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35894
+        },
+        {
+          "path": "leela/56-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 92370
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "source": "57-gaseous-plane.png",
+      "variants": [
+        {
+          "path": "leela/57-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 32246
+        },
+        {
+          "path": "leela/57-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 93242
+        }
+      ]
+    },
+    {
+      "id": "58",
+      "source": "58-plane-of-radiation.png",
+      "variants": [
+        {
+          "path": "leela/58-360.webp",
+          "width": 360,
+          "height": 594,
+          "bytes": 34248
+        },
+        {
+          "path": "leela/58-640.webp",
+          "width": 640,
+          "height": 1056,
+          "bytes": 87418
+        }
+      ]
+    },
+    {
+      "id": "59",
+      "source": "59-plane-of-reality.png",
+      "variants": [
+        {
+          "path": "leela/59-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33952
+        },
+        {
+          "path": "leela/59-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 88316
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "source": "60-positive-intellect.png",
+      "variants": [
+        {
+          "path": "leela/60-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33430
+        },
+        {
+          "path": "leela/60-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 95850
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "source": "61-negative-intellect.png",
+      "variants": [
+        {
+          "path": "leela/61-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33968
+        },
+        {
+          "path": "leela/61-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 87096
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "source": "62-happiness.png",
+      "variants": [
+        {
+          "path": "leela/62-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34270
+        },
+        {
+          "path": "leela/62-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 88630
+        }
+      ]
+    },
+    {
+      "id": "63",
+      "source": "63-darkness.png",
+      "variants": [
+        {
+          "path": "leela/63-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35594
+        },
+        {
+          "path": "leela/63-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 91708
+        }
+      ]
+    },
+    {
+      "id": "64",
+      "source": "64-phenomenal-plane.png",
+      "variants": [
+        {
+          "path": "leela/64-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 33816
+        },
+        {
+          "path": "leela/64-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 87768
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "source": "65-plane-of-inner-space.png",
+      "variants": [
+        {
+          "path": "leela/65-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 31712
+        },
+        {
+          "path": "leela/65-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 87806
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "source": "66-plane-of-bliss.png",
+      "variants": [
+        {
+          "path": "leela/66-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34498
+        },
+        {
+          "path": "leela/66-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 90026
+        }
+      ]
+    },
+    {
+      "id": "67",
+      "source": "67-plane-of-cosmic-good.png",
+      "variants": [
+        {
+          "path": "leela/67-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 34880
+        },
+        {
+          "path": "leela/67-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 92642
+        }
+      ]
+    },
+    {
+      "id": "68",
+      "source": "68-cosmic-consciousness.png",
+      "variants": [
+        {
+          "path": "leela/68-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35290
+        },
+        {
+          "path": "leela/68-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 92936
+        }
+      ]
+    },
+    {
+      "id": "69",
+      "source": "69-absolute-plane.png",
+      "variants": [
+        {
+          "path": "leela/69-360.webp",
+          "width": 360,
+          "height": 595,
+          "bytes": 33596
+        },
+        {
+          "path": "leela/69-640.webp",
+          "width": 640,
+          "height": 1058,
+          "bytes": 86502
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "source": "70-true-nature.png",
+      "variants": [
+        {
+          "path": "leela/70-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35216
+        },
+        {
+          "path": "leela/70-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 95458
+        }
+      ]
+    },
+    {
+      "id": "71",
+      "source": "71-activity.png",
+      "variants": [
+        {
+          "path": "leela/71-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 31742
+        },
+        {
+          "path": "leela/71-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 90910
+        }
+      ]
+    },
+    {
+      "id": "72",
+      "source": "72-inertia.png",
+      "variants": [
+        {
+          "path": "leela/72-360.webp",
+          "width": 360,
+          "height": 593,
+          "bytes": 35174
+        },
+        {
+          "path": "leela/72-640.webp",
+          "width": 640,
+          "height": 1055,
+          "bytes": 90202
+        }
+      ]
+    }
+  ],
+  "hexagrams": [
+    {
+      "id": "01-the-creative",
+      "source": "01-the-creative.png",
+      "variants": [
+        {
+          "path": "hexagrams/01-the-creative-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33836
+        },
+        {
+          "path": "hexagrams/01-the-creative-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 90648
+        }
+      ]
+    },
+    {
+      "id": "02-the-receptive",
+      "source": "02-the-receptive.png",
+      "variants": [
+        {
+          "path": "hexagrams/02-the-receptive-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34452
+        },
+        {
+          "path": "hexagrams/02-the-receptive-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 91494
+        }
+      ]
+    },
+    {
+      "id": "03-difficulty-at-the-beginning",
+      "source": "03-difficulty-at-the-beginning.png",
+      "variants": [
+        {
+          "path": "hexagrams/03-difficulty-at-the-beginning-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 32290
+        },
+        {
+          "path": "hexagrams/03-difficulty-at-the-beginning-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 89960
+        }
+      ]
+    },
+    {
+      "id": "04-youthful-folly",
+      "source": "04-youthful-folly.png",
+      "variants": [
+        {
+          "path": "hexagrams/04-youthful-folly-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33336
+        },
+        {
+          "path": "hexagrams/04-youthful-folly-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 94724
+        }
+      ]
+    },
+    {
+      "id": "05-waiting",
+      "source": "05-waiting.png",
+      "variants": [
+        {
+          "path": "hexagrams/05-waiting-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34212
+        },
+        {
+          "path": "hexagrams/05-waiting-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 90418
+        }
+      ]
+    },
+    {
+      "id": "06-conflict",
+      "source": "06-conflict.png",
+      "variants": [
+        {
+          "path": "hexagrams/06-conflict-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35408
+        },
+        {
+          "path": "hexagrams/06-conflict-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 90750
+        }
+      ]
+    },
+    {
+      "id": "07-the-army",
+      "source": "07-the-army.png",
+      "variants": [
+        {
+          "path": "hexagrams/07-the-army-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33982
+        },
+        {
+          "path": "hexagrams/07-the-army-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 90748
+        }
+      ]
+    },
+    {
+      "id": "08-holding-together",
+      "source": "08-holding-together.png",
+      "variants": [
+        {
+          "path": "hexagrams/08-holding-together-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33172
+        },
+        {
+          "path": "hexagrams/08-holding-together-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 97170
+        }
+      ]
+    },
+    {
+      "id": "09-small-taming",
+      "source": "09-small-taming.png",
+      "variants": [
+        {
+          "path": "hexagrams/09-small-taming-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34298
+        },
+        {
+          "path": "hexagrams/09-small-taming-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 90968
+        }
+      ]
+    },
+    {
+      "id": "10-treading",
+      "source": "10-treading.png",
+      "variants": [
+        {
+          "path": "hexagrams/10-treading-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35670
+        },
+        {
+          "path": "hexagrams/10-treading-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 96282
+        }
+      ]
+    },
+    {
+      "id": "11-peace",
+      "source": "11-peace.png",
+      "variants": [
+        {
+          "path": "hexagrams/11-peace-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 32020
+        },
+        {
+          "path": "hexagrams/11-peace-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 88058
+        }
+      ]
+    },
+    {
+      "id": "12-standstill",
+      "source": "12-standstill.png",
+      "variants": [
+        {
+          "path": "hexagrams/12-standstill-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33902
+        },
+        {
+          "path": "hexagrams/12-standstill-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 93592
+        }
+      ]
+    },
+    {
+      "id": "13-fellowship",
+      "source": "13-fellowship.png",
+      "variants": [
+        {
+          "path": "hexagrams/13-fellowship-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33612
+        },
+        {
+          "path": "hexagrams/13-fellowship-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 89292
+        }
+      ]
+    },
+    {
+      "id": "14-great-possession",
+      "source": "14-great-possession.png",
+      "variants": [
+        {
+          "path": "hexagrams/14-great-possession-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 31654
+        },
+        {
+          "path": "hexagrams/14-great-possession-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 95780
+        }
+      ]
+    },
+    {
+      "id": "15-modesty",
+      "source": "15-modesty.png",
+      "variants": [
+        {
+          "path": "hexagrams/15-modesty-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35896
+        },
+        {
+          "path": "hexagrams/15-modesty-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 91842
+        }
+      ]
+    },
+    {
+      "id": "16-enthusiasm",
+      "source": "16-enthusiasm.png",
+      "variants": [
+        {
+          "path": "hexagrams/16-enthusiasm-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 32938
+        },
+        {
+          "path": "hexagrams/16-enthusiasm-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 96466
+        }
+      ]
+    },
+    {
+      "id": "17-following",
+      "source": "17-following.png",
+      "variants": [
+        {
+          "path": "hexagrams/17-following-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33456
+        },
+        {
+          "path": "hexagrams/17-following-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 97620
+        }
+      ]
+    },
+    {
+      "id": "18-repairing-decay",
+      "source": "18-repairing-decay.png",
+      "variants": [
+        {
+          "path": "hexagrams/18-repairing-decay-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33486
+        },
+        {
+          "path": "hexagrams/18-repairing-decay-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 97972
+        }
+      ]
+    },
+    {
+      "id": "19-approach",
+      "source": "19-approach.png",
+      "variants": [
+        {
+          "path": "hexagrams/19-approach-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33728
+        },
+        {
+          "path": "hexagrams/19-approach-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 90598
+        }
+      ]
+    },
+    {
+      "id": "20-contemplation",
+      "source": "20-contemplation.png",
+      "variants": [
+        {
+          "path": "hexagrams/20-contemplation-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35944
+        },
+        {
+          "path": "hexagrams/20-contemplation-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 94656
+        }
+      ]
+    },
+    {
+      "id": "21-biting-through",
+      "source": "21-biting-through.png",
+      "variants": [
+        {
+          "path": "hexagrams/21-biting-through-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34152
+        },
+        {
+          "path": "hexagrams/21-biting-through-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 94482
+        }
+      ]
+    },
+    {
+      "id": "22-grace",
+      "source": "22-grace.png",
+      "variants": [
+        {
+          "path": "hexagrams/22-grace-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35392
+        },
+        {
+          "path": "hexagrams/22-grace-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 86464
+        }
+      ]
+    },
+    {
+      "id": "23-splitting-apart",
+      "source": "23-splitting-apart.png",
+      "variants": [
+        {
+          "path": "hexagrams/23-splitting-apart-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 32256
+        },
+        {
+          "path": "hexagrams/23-splitting-apart-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 96020
+        }
+      ]
+    },
+    {
+      "id": "24-return",
+      "source": "24-return.png",
+      "variants": [
+        {
+          "path": "hexagrams/24-return-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 32956
+        },
+        {
+          "path": "hexagrams/24-return-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 93978
+        }
+      ]
+    },
+    {
+      "id": "25-innocence",
+      "source": "25-innocence.png",
+      "variants": [
+        {
+          "path": "hexagrams/25-innocence-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34160
+        },
+        {
+          "path": "hexagrams/25-innocence-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 92240
+        }
+      ]
+    },
+    {
+      "id": "26-great-taming",
+      "source": "26-great-taming.png",
+      "variants": [
+        {
+          "path": "hexagrams/26-great-taming-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34836
+        },
+        {
+          "path": "hexagrams/26-great-taming-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 90642
+        }
+      ]
+    },
+    {
+      "id": "27-nourishment",
+      "source": "27-nourishment.png",
+      "variants": [
+        {
+          "path": "hexagrams/27-nourishment-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34850
+        },
+        {
+          "path": "hexagrams/27-nourishment-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 90192
+        }
+      ]
+    },
+    {
+      "id": "28-great-exceeding",
+      "source": "28-great-exceeding.png",
+      "variants": [
+        {
+          "path": "hexagrams/28-great-exceeding-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35226
+        },
+        {
+          "path": "hexagrams/28-great-exceeding-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 93166
+        }
+      ]
+    },
+    {
+      "id": "29-the-abyss",
+      "source": "29-the-abyss.png",
+      "variants": [
+        {
+          "path": "hexagrams/29-the-abyss-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35292
+        },
+        {
+          "path": "hexagrams/29-the-abyss-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 90944
+        }
+      ]
+    },
+    {
+      "id": "30-clinging-fire",
+      "source": "30-clinging-fire.png",
+      "variants": [
+        {
+          "path": "hexagrams/30-clinging-fire-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35360
+        },
+        {
+          "path": "hexagrams/30-clinging-fire-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 95446
+        }
+      ]
+    },
+    {
+      "id": "31-influence",
+      "source": "31-influence.png",
+      "variants": [
+        {
+          "path": "hexagrams/31-influence-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35018
+        },
+        {
+          "path": "hexagrams/31-influence-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 91620
+        }
+      ]
+    },
+    {
+      "id": "32-duration",
+      "source": "32-duration.png",
+      "variants": [
+        {
+          "path": "hexagrams/32-duration-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34220
+        },
+        {
+          "path": "hexagrams/32-duration-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 90320
+        }
+      ]
+    },
+    {
+      "id": "33-retreat",
+      "source": "33-retreat.png",
+      "variants": [
+        {
+          "path": "hexagrams/33-retreat-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35954
+        },
+        {
+          "path": "hexagrams/33-retreat-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 92452
+        }
+      ]
+    },
+    {
+      "id": "34-great-power",
+      "source": "34-great-power.png",
+      "variants": [
+        {
+          "path": "hexagrams/34-great-power-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35380
+        },
+        {
+          "path": "hexagrams/34-great-power-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 93234
+        }
+      ]
+    },
+    {
+      "id": "35-progress",
+      "source": "35-progress.png",
+      "variants": [
+        {
+          "path": "hexagrams/35-progress-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34424
+        },
+        {
+          "path": "hexagrams/35-progress-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 91820
+        }
+      ]
+    },
+    {
+      "id": "36-darkening-of-the-light",
+      "source": "36-darkening-of-the-light.png",
+      "variants": [
+        {
+          "path": "hexagrams/36-darkening-of-the-light-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33876
+        },
+        {
+          "path": "hexagrams/36-darkening-of-the-light-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 97900
+        }
+      ]
+    },
+    {
+      "id": "37-the-family",
+      "source": "37-the-family.png",
+      "variants": [
+        {
+          "path": "hexagrams/37-the-family-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34930
+        },
+        {
+          "path": "hexagrams/37-the-family-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 97556
+        }
+      ]
+    },
+    {
+      "id": "38-opposition",
+      "source": "38-opposition.png",
+      "variants": [
+        {
+          "path": "hexagrams/38-opposition-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34790
+        },
+        {
+          "path": "hexagrams/38-opposition-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 97664
+        }
+      ]
+    },
+    {
+      "id": "39-obstruction",
+      "source": "39-obstruction.png",
+      "variants": [
+        {
+          "path": "hexagrams/39-obstruction-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34172
+        },
+        {
+          "path": "hexagrams/39-obstruction-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 94180
+        }
+      ]
+    },
+    {
+      "id": "40-release",
+      "source": "40-release.png",
+      "variants": [
+        {
+          "path": "hexagrams/40-release-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34914
+        },
+        {
+          "path": "hexagrams/40-release-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 92538
+        }
+      ]
+    },
+    {
+      "id": "41-decrease",
+      "source": "41-decrease.png",
+      "variants": [
+        {
+          "path": "hexagrams/41-decrease-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 32216
+        },
+        {
+          "path": "hexagrams/41-decrease-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 93918
+        }
+      ]
+    },
+    {
+      "id": "42-increase",
+      "source": "42-increase.png",
+      "variants": [
+        {
+          "path": "hexagrams/42-increase-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35370
+        },
+        {
+          "path": "hexagrams/42-increase-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 91598
+        }
+      ]
+    },
+    {
+      "id": "43-breakthrough",
+      "source": "43-breakthrough.png",
+      "variants": [
+        {
+          "path": "hexagrams/43-breakthrough-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33592
+        },
+        {
+          "path": "hexagrams/43-breakthrough-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 96138
+        }
+      ]
+    },
+    {
+      "id": "44-coming-to-meet",
+      "source": "44-coming-to-meet.png",
+      "variants": [
+        {
+          "path": "hexagrams/44-coming-to-meet-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35754
+        },
+        {
+          "path": "hexagrams/44-coming-to-meet-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 91884
+        }
+      ]
+    },
+    {
+      "id": "45-gathering-together",
+      "source": "45-gathering-together.png",
+      "variants": [
+        {
+          "path": "hexagrams/45-gathering-together-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33176
+        },
+        {
+          "path": "hexagrams/45-gathering-together-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 88628
+        }
+      ]
+    },
+    {
+      "id": "46-pushing-upward",
+      "source": "46-pushing-upward.png",
+      "variants": [
+        {
+          "path": "hexagrams/46-pushing-upward-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34382
+        },
+        {
+          "path": "hexagrams/46-pushing-upward-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 91514
+        }
+      ]
+    },
+    {
+      "id": "47-oppression",
+      "source": "47-oppression.png",
+      "variants": [
+        {
+          "path": "hexagrams/47-oppression-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35196
+        },
+        {
+          "path": "hexagrams/47-oppression-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 93824
+        }
+      ]
+    },
+    {
+      "id": "48-the-well",
+      "source": "48-the-well.png",
+      "variants": [
+        {
+          "path": "hexagrams/48-the-well-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35198
+        },
+        {
+          "path": "hexagrams/48-the-well-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 93550
+        }
+      ]
+    },
+    {
+      "id": "49-revolution",
+      "source": "49-revolution.png",
+      "variants": [
+        {
+          "path": "hexagrams/49-revolution-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35618
+        },
+        {
+          "path": "hexagrams/49-revolution-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 93908
+        }
+      ]
+    },
+    {
+      "id": "50-the-cauldron",
+      "source": "50-the-cauldron.png",
+      "variants": [
+        {
+          "path": "hexagrams/50-the-cauldron-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34988
+        },
+        {
+          "path": "hexagrams/50-the-cauldron-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 92818
+        }
+      ]
+    },
+    {
+      "id": "51-thunder",
+      "source": "51-thunder.png",
+      "variants": [
+        {
+          "path": "hexagrams/51-thunder-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34814
+        },
+        {
+          "path": "hexagrams/51-thunder-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 92538
+        }
+      ]
+    },
+    {
+      "id": "52-keeping-still",
+      "source": "52-keeping-still.png",
+      "variants": [
+        {
+          "path": "hexagrams/52-keeping-still-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 32818
+        },
+        {
+          "path": "hexagrams/52-keeping-still-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 95176
+        }
+      ]
+    },
+    {
+      "id": "53-gradual-progress",
+      "source": "53-gradual-progress.png",
+      "variants": [
+        {
+          "path": "hexagrams/53-gradual-progress-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 32434
+        },
+        {
+          "path": "hexagrams/53-gradual-progress-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 97666
+        }
+      ]
+    },
+    {
+      "id": "54-the-marrying-maiden",
+      "source": "54-the-marrying-maiden.png",
+      "variants": [
+        {
+          "path": "hexagrams/54-the-marrying-maiden-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34682
+        },
+        {
+          "path": "hexagrams/54-the-marrying-maiden-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 93454
+        }
+      ]
+    },
+    {
+      "id": "55-abundance",
+      "source": "55-abundance.png",
+      "variants": [
+        {
+          "path": "hexagrams/55-abundance-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 32554
+        },
+        {
+          "path": "hexagrams/55-abundance-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 97512
+        }
+      ]
+    },
+    {
+      "id": "56-the-wanderer",
+      "source": "56-the-wanderer.png",
+      "variants": [
+        {
+          "path": "hexagrams/56-the-wanderer-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34866
+        },
+        {
+          "path": "hexagrams/56-the-wanderer-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 90000
+        }
+      ]
+    },
+    {
+      "id": "57-the-gentle-wind",
+      "source": "57-the-gentle-wind.png",
+      "variants": [
+        {
+          "path": "hexagrams/57-the-gentle-wind-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 31922
+        },
+        {
+          "path": "hexagrams/57-the-gentle-wind-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 92584
+        }
+      ]
+    },
+    {
+      "id": "58-the-joyous",
+      "source": "58-the-joyous.png",
+      "variants": [
+        {
+          "path": "hexagrams/58-the-joyous-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35152
+        },
+        {
+          "path": "hexagrams/58-the-joyous-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 91836
+        }
+      ]
+    },
+    {
+      "id": "59-dispersion",
+      "source": "59-dispersion.png",
+      "variants": [
+        {
+          "path": "hexagrams/59-dispersion-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34178
+        },
+        {
+          "path": "hexagrams/59-dispersion-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 89634
+        }
+      ]
+    },
+    {
+      "id": "60-limitation",
+      "source": "60-limitation.png",
+      "variants": [
+        {
+          "path": "hexagrams/60-limitation-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33770
+        },
+        {
+          "path": "hexagrams/60-limitation-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 97332
+        }
+      ]
+    },
+    {
+      "id": "61-inner-truth",
+      "source": "61-inner-truth.png",
+      "variants": [
+        {
+          "path": "hexagrams/61-inner-truth-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35036
+        },
+        {
+          "path": "hexagrams/61-inner-truth-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 97044
+        }
+      ]
+    },
+    {
+      "id": "62-small-exceeding",
+      "source": "62-small-exceeding.png",
+      "variants": [
+        {
+          "path": "hexagrams/62-small-exceeding-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33992
+        },
+        {
+          "path": "hexagrams/62-small-exceeding-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 97526
+        }
+      ]
+    },
+    {
+      "id": "63-after-completion",
+      "source": "63-after-completion.png",
+      "variants": [
+        {
+          "path": "hexagrams/63-after-completion-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 32822
+        },
+        {
+          "path": "hexagrams/63-after-completion-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 93838
+        }
+      ]
+    },
+    {
+      "id": "64-before-completion",
+      "source": "64-before-completion.png",
+      "variants": [
+        {
+          "path": "hexagrams/64-before-completion-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 32894
+        },
+        {
+          "path": "hexagrams/64-before-completion-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 96808
+        }
+      ]
+    }
+  ],
+  "trigrams": [
+    {
+      "id": "trigram-dui",
+      "source": "trigram-dui.png",
+      "variants": [
+        {
+          "path": "trigrams/trigram-dui-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34152
+        },
+        {
+          "path": "trigrams/trigram-dui-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 94718
+        }
+      ]
+    },
+    {
+      "id": "trigram-gen",
+      "source": "trigram-gen.png",
+      "variants": [
+        {
+          "path": "trigrams/trigram-gen-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 32812
+        },
+        {
+          "path": "trigrams/trigram-gen-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 88322
+        }
+      ]
+    },
+    {
+      "id": "trigram-kan",
+      "source": "trigram-kan.png",
+      "variants": [
+        {
+          "path": "trigrams/trigram-kan-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35154
+        },
+        {
+          "path": "trigrams/trigram-kan-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 95580
+        }
+      ]
+    },
+    {
+      "id": "trigram-kun",
+      "source": "trigram-kun.png",
+      "variants": [
+        {
+          "path": "trigrams/trigram-kun-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34856
+        },
+        {
+          "path": "trigrams/trigram-kun-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 92656
+        }
+      ]
+    },
+    {
+      "id": "trigram-li",
+      "source": "trigram-li.png",
+      "variants": [
+        {
+          "path": "trigrams/trigram-li-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 33578
+        },
+        {
+          "path": "trigrams/trigram-li-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 97960
+        }
+      ]
+    },
+    {
+      "id": "trigram-qian",
+      "source": "trigram-qian.png",
+      "variants": [
+        {
+          "path": "trigrams/trigram-qian-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35664
+        },
+        {
+          "path": "trigrams/trigram-qian-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 90652
+        }
+      ]
+    },
+    {
+      "id": "trigram-xun",
+      "source": "trigram-xun.png",
+      "variants": [
+        {
+          "path": "trigrams/trigram-xun-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 35280
+        },
+        {
+          "path": "trigrams/trigram-xun-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 95036
+        }
+      ]
+    },
+    {
+      "id": "trigram-zhen",
+      "source": "trigram-zhen.png",
+      "variants": [
+        {
+          "path": "trigrams/trigram-zhen-360.webp",
+          "width": 360,
+          "height": 540,
+          "bytes": 34680
+        },
+        {
+          "path": "trigrams/trigram-zhen-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 90752
+        }
+      ]
+    }
+  ],
+  "splash": [
+    {
+      "id": "splash",
+      "source": "art.png",
+      "variants": [
+        {
+          "path": "splash/splash-480.webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 58916
+        },
+        {
+          "path": "splash/splash-960.webp",
+          "width": 960,
+          "height": 1440,
+          "bytes": 136672
+        }
+      ]
+    }
+  ]
+}

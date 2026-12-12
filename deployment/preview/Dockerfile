@@ -15,6 +15,8 @@ COPY app/public/journey/hexagram-labels.json ./app/public/journey/hexagram-label
 RUN node scripts/build-state-catalog.mjs
 COPY scripts/version-web-assets.mjs ./scripts/version-web-assets.mjs
 RUN node scripts/version-web-assets.mjs
+# Keep retained PNG masters in Git/reference storage, outside browser delivery.
+RUN rm -f app/public/assets/leela/states/*.png app/public/assets/splash/*.png
 
 FROM docker.io/library/haskell:9.10.3-slim-bookworm AS build
 

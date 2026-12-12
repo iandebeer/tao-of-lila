@@ -126,3 +126,12 @@ body[data-journey-screen=casting] main{padding-top:.5rem;padding-bottom:.5rem;mi
 .journey-actions .card-front-art{width:auto;height:6rem;max-width:100%;margin:0 auto .5rem}.journey-actions .mini-hexagram{display:block;max-width:5rem;margin:auto}.mini-hexagram .state-lines{padding:0}.mini-hexagram .state-line{height:.4rem;margin:.25rem 0}.mini-hexagram small{display:none}
 body[data-journey-screen=casting] .masthead{min-height:4.5rem;height:4.5rem;padding-block:.5rem}
 body[data-journey-screen=casting] .masthead nav,body[data-journey-screen=casting] .brand{display:none}
+/* Approved hexagram/trigram frames are part of the unchanged 2:3 artwork. */
+[data-card^="hexagram-"] .card-frame,[data-card^="trigram-"] .card-frame{aspect-ratio:2/3;border:0;background:#f8f1df}
+.card-hex-front.approved-front{height:100%;flex:none}
+.card-trigrams.card-trigram-overlay{position:absolute;inset:0;display:block;padding:0;background:none;pointer-events:none}
+.card-trigram-overlay .card-trigram-target{position:absolute;pointer-events:auto;padding:0;min-height:0;background:transparent;border:0;border-radius:.6rem}
+.card-trigram-overlay .card-trigram-target:hover{background:#ffffff18!important;outline:2px solid #765c31;outline-offset:2px}
+.card-trigram-overlay .card-trigram-target:focus-visible{outline:3px solid #352511;outline-offset:3px;background:#ffffff20}
+.card-changing-cues{position:absolute;left:0;right:0;bottom:1.1%;display:flex;justify-content:center;gap:.5rem;font-size:.7rem;line-height:1.1;pointer-events:none;color:#3a2816}
+.card-changing-cues span{background:#f8ecd1;padding:.12rem .3rem;border-radius:.3rem}

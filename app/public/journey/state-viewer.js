@@ -1,11 +1,12 @@
-import {appPath} from './paths.js?v=06a13a130bc99f36';
-import {cardShell,installCardGestures} from './card-shell.js?v=06a13a130bc99f36';
-import {esc,paragraphs,createParagraphRenderer} from './text.js?v=06a13a130bc99f36';
+import {setArtwork,responsiveArtwork} from './art-assets.js?v=215bc49d186fb37e';
+import {appPath} from './paths.js?v=215bc49d186fb37e';
+import {cardShell,installCardGestures} from './card-shell.js?v=215bc49d186fb37e';
+import {esc,paragraphs,createParagraphRenderer} from './text.js?v=215bc49d186fb37e';
 
 export function safeAsset(path){return typeof path==='string' && /^\/assets\/[a-zA-Z0-9_./-]+$/.test(path) && !path.includes('..')?path:null;}
 export function imageMarkup(path,alt){const safe=safeAsset(path);return safe?`<img class="state-art" src="${esc(appPath(safe))}" alt="${esc(alt)}" loading="lazy">`:'';}
 let deckAssets={};
-export function setDeckAssets(assets){deckAssets=assets||{};}
+export function setDeckAssets(assets){deckAssets=assets||{};setArtwork(deckAssets);}
 const colour=v=>/^#[0-9a-f]{6}$/i.test(v?.hue||'')?v.hue:'transparent';
 const artwork=v=>imageMarkup(v?.imageAsset,'State artwork');
 const stateById=(catalog,id)=>catalog.stateViews.find(s=>s.identity.stateId===Number(id));
@@ -63,14 +64,10 @@ function hexagramReferenceMarkup(catalog,selection){
 }
 
 // All identities are catalogue keys. No name-based routing or artwork hit boxes.
-function cardImage(path,title){
-  const safe=safeAsset(path);if(!safe)return null;
-  const variants=(deckAssets.responsive?.[safe]||[]).filter(v=>safeAsset(v.path)&&Number.isInteger(v.width)&&v.width>0);
-  return `<img class="card-front-art" src="${esc(appPath(safe))}"${variants.length?` srcset="${variants.map(v=>`${esc(appPath(v.path))} ${v.width}w`).join(', ')}" sizes="(max-width: 480px) 90vw, 512px"`:''} alt="${esc(title)} artwork" loading="lazy">`;
-}
+const cardImage=(path,title,options={})=>responsiveArtwork(path,`${title} artwork`,options);
 export function hexagramThumbnail(catalog,binary){
   const h=hexById(catalog,binary);if(!h)return '';
-  return cardImage(deckAssets.hexagrams?.[binary],`${h.kingWenNumber} · ${h.translatedName}`)||`<span class="mini-hexagram">${lineFigure(binary,6)}</span>`;
+  return cardImage(deckAssets.hexagrams?.[binary],`${h.kingWenNumber} · ${h.translatedName}`,{thumbnail:true})||`<span class="mini-hexagram">${lineFigure(binary,6)}</span>`;
 }
 function interpretationMarkup(value){return typeof value==='string'?paragraphs(value):Array.isArray(value)?value.map(paragraphs).join(''):'';}
 function encounterText(context,part){
@@ -81,25 +78,27 @@ function encounterText(context,part){
 export function leelaCard(catalog,id,context=null){
   const view=stateById(catalog,id);if(!view)return '<p role="status">Loading tile…</p>';
   const title=`${id} · ${view.identity.stateName}`;
-  return cardShell({id:`leela-${id}`,title,front:cardImage(view.visualIdentity.imageAsset,title)||`<div class="card-front-reference"><h2>${esc(title)}</h2><p>Approved artwork unavailable</p></div>`,back:encounterText(context,'context')+leelaReferenceMarkup(catalog,id,{},context?.persona).replace('id="state-view-title"','')});
+  return cardShell({id:`leela-${id}`,title,front:cardImage(deckAssets.states?.[id]||view.visualIdentity.imageAsset,title)||`<div class="card-front-reference"><h2>${esc(title)}</h2><p>Approved artwork unavailable</p></div>`,back:encounterText(context,'context')+leelaReferenceMarkup(catalog,id,{},context?.persona).replace('id="state-view-title"','')});
 }
 export function leelaMarkup(catalog,id,transition={},personaName=''){
   const view=stateById(catalog,id);if(!view)throw Error('This tile is not in the state catalogue.');
   const title=`${id} · ${view.identity.stateName}`;
-  return `<h2 class="sr-only" id="state-view-title">${esc(title)}</h2>`+cardShell({id:`leela-${id}`,title,front:cardImage(view.visualIdentity.imageAsset,title)||`<div class="card-front-reference"><h2>${esc(title)}</h2><p>Approved artwork unavailable</p></div>`,back:'<p class="eyebrow">Reference text</p>'+leelaReferenceMarkup(catalog,id,transition,personaName).replace('id="state-view-title"','')});
+  return `<h2 class="sr-only" id="state-view-title">${esc(title)}</h2>`+cardShell({id:`leela-${id}`,title,front:cardImage(deckAssets.states?.[id]||view.visualIdentity.imageAsset,title)||`<div class="card-front-reference"><h2>${esc(title)}</h2><p>Approved artwork unavailable</p></div>`,back:'<p class="eyebrow">Reference text</p>'+leelaReferenceMarkup(catalog,id,transition,personaName).replace('id="state-view-title"','')});
 }
-const trigramButton=(t,position)=>`<button type="button" data-view-trigram="${t.trigramBinary}" aria-label="${position} trigram: ${esc(t.naturalImage)} · ${esc(t.trigramPinyin)}"><strong>${esc(t.naturalImage)}</strong><br><span lang="zh">${esc(t.trigramChinese)}</span> · ${esc(t.trigramPinyin)}${lineFigure(t.trigramBinary,3)}</button>`;
+const trigramButton=(t,position,bounds=null,selection=null)=>`<button type="button" data-view-trigram="${t.trigramBinary}"${selection?` data-primary="${selection.primary}" data-resulting="${selection.resulting}" data-changing="${selection.changing.join(',')}" data-role="${selection.role}"`:''}${bounds?` class="card-trigram-target" style="left:${bounds[0]}%;top:${bounds[1]}%;width:${bounds[2]-bounds[0]}%;height:${bounds[3]-bounds[1]}%"`: ''} aria-label="${position} trigram: ${esc(t.naturalImage)} · ${esc(t.trigramPinyin)}"><span class="${bounds?'sr-only':''}"><strong>${esc(t.naturalImage)}</strong><br><span lang="zh">${esc(t.trigramChinese)}</span> · ${esc(t.trigramPinyin)}${lineFigure(t.trigramBinary,3)}</span></button>`;
 export function hexagramCard(catalog,selection,context=null){
   const b=selection.role==='resulting'?selection.resulting:selection.primary,h=hexById(catalog,b);if(!h)return '<p>Hexagram unavailable.</p>';
   const upper=catalog.trigramViews.find(t=>t.trigramBinary===h.upperBinary),lower=catalog.trigramViews.find(t=>t.trigramBinary===h.lowerBinary),title=`${h.kingWenNumber} · ${h.translatedName}`;
   const image=cardImage(deckAssets.hexagrams?.[b]||h.hexagramVisual?.imageAsset||h.visualIdentity?.imageAsset,title);
-  return cardShell({id:`hexagram-${b}`,title,front:`<div class="card-hex-front">${image||`<div class="card-front-reference"><h2>${esc(title)}</h2><p lang="zh">${esc(h.chineseName)}</p>${lineFigure(b,6,selection.role==='primary'?selection.changing:[])}<small>Reference figure · approved artwork unavailable</small></div>`}</div><nav class="card-trigrams" aria-label="Trigram details">${trigramButton(upper,'Upper')}<div aria-label="Full hexagram">${lineFigure(b,6,selection.role==='primary'?selection.changing:[])}</div>${trigramButton(lower,'Lower')}</nav>`,back:encounterText(context,selection.role==='resulting'?'transformation':'primary_hexagram')+hexagramReferenceMarkup(catalog,selection).replace('id="state-view-title"','')});
+  const targets=image?deckAssets.hexagramTargets?.[b]:null;
+  const changing=selection.role==='primary'?selection.changing:[];
+  return cardShell({id:`hexagram-${b}`,title,front:`<div class="card-hex-front ${image?'approved-front':''}">${image||`<div class="card-front-reference"><h2>${esc(title)}</h2><p lang="zh">${esc(h.chineseName)}</p>${lineFigure(b,6,selection.role==='primary'?selection.changing:[])}<small>Reference figure · approved artwork unavailable</small></div>`}${targets?`<nav class="card-trigrams card-trigram-overlay" aria-label="Trigram details">${trigramButton(upper,'Upper',targets.upper,selection)}<div class="sr-only" aria-label="Full hexagram">${lineFigure(b,6,changing)}</div>${trigramButton(lower,'Lower',targets.lower,selection)}</nav><div class="card-changing-cues" aria-label="Changing lines">${changing.map(n=>`<span aria-label="Line ${n} changing">${n} •</span>`).join('')}</div>`:''}</div>${targets?'':`<nav class="card-trigrams" aria-label="Trigram details">${trigramButton(upper,'Upper',null,selection)}<div aria-label="Full hexagram">${lineFigure(b,6,changing)}</div>${trigramButton(lower,'Lower',null,selection)}</nav>`}`,back:encounterText(context,selection.role==='resulting'?'transformation':'primary_hexagram')+hexagramReferenceMarkup(catalog,selection).replace('id="state-view-title"','')});
 }
 export function hexagramMarkup(catalog,selection,context=null){return '<h2 class="sr-only" id="state-view-title">Hexagram details</h2>'+hexagramCard(catalog,selection,context);}
 function trigramCard(catalog,id,selection,context){
   const t=catalog.trigramViews.find(t=>t.trigramBinary===Number(id));if(!t)throw Error('This trigram is not in the catalogue.');
   const title=`${t.naturalImage} · ${t.trigramPinyin}`;
-  return `<h2 class="sr-only" id="state-view-title">${esc(title)}</h2><button type="button" data-trigram-back>← Back to hexagram</button>`+cardShell({id:`trigram-${id}`,title,front:cardImage(deckAssets.trigrams?.[t.trigramBinary]||t.trigramVisual.imageAsset,title)||`<div class="card-front-reference">${trigramMarkup(t,'Trigram reference')}<small>Approved artwork unavailable</small></div>`,back:encounterText(context,'primary_hexagram')+trigramMarkup(t,'Reference associations')+(selection?hexagramSources(hexById(catalog,selection.role==='resulting'?selection.resulting:selection.primary)?.sourceText,{...selection,changing:[]}):'')});
+  return `<h2 class="sr-only" id="state-view-title">${esc(title)}</h2><button type="button" data-trigram-back>← Back to hexagram</button>`+cardShell({id:`trigram-${id}`,title,front:(cardImage(deckAssets.trigrams?.[t.trigramBinary]||t.trigramVisual.imageAsset,`${title} · ${t.trigramChinese} · ${t.animal} · ${t.laterHeavenDirection} · ${t.trigramVisual.element} · ${t.family}`))||`<div class="card-front-reference">${trigramMarkup(t,'Trigram reference')}<small>Approved artwork unavailable</small></div>`,back:encounterText(context,'primary_hexagram')+trigramMarkup(t,'Reference associations')+(selection?hexagramSources(hexById(catalog,selection.role==='resulting'?selection.resulting:selection.primary)?.sourceText,{...selection,changing:[]}):'')});
 }
 export function changingLineMarkup(catalog,selection,context=null){
   const h=hexById(catalog,selection.primary),text=h?.sourceText;
@@ -112,7 +111,7 @@ export function changingLineMarkup(catalog,selection,context=null){
 export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=>'',getEncounter=()=>null}={}){
   let catalogPromise,dialog,opener,request=0,currentSelection=null,activeEncounter=null;
   installCardGestures();
-  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=06a13a130bc99f36':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
+  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=215bc49d186fb37e':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
   const close=()=>dialog?.close();
   document.addEventListener('click',async event=>{
     // Resolve the card's real button so text, artwork and padding all open
@@ -141,7 +140,7 @@ export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=
       if(button.hasAttribute('data-view-state'))content.innerHTML=leelaMarkup(catalog,button.dataset.viewState,{type:button.dataset.transition,destination:Number(button.dataset.destination)},getPersonaName());
       else if(button.hasAttribute('data-view-trigram')){
         // A trigram opened from the reading inherits that exact casting pair.
-        currentSelection??=encounter?.selection||getEncounter()?.selection||null;
+        currentSelection=button.hasAttribute('data-primary')?pairSelection(Number(button.dataset.primary),Number(button.dataset.resulting),(button.dataset.changing||'').split(',').filter(Boolean).map(Number),button.dataset.role):currentSelection||encounter?.selection||getEncounter()?.selection||null;
         content.innerHTML=trigramCard(catalog,button.dataset.viewTrigram,currentSelection,encounter);
       }else if(button.hasAttribute('data-trigram-back'))content.innerHTML=hexagramMarkup(catalog,currentSelection,encounter);
       else{

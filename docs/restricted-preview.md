@@ -40,13 +40,12 @@ from the canonical engine names (for example Genesis/Birth and Inertia/Tamas);
 images retain the approved lettering, while accessible labels and references
 retain the engine identity.
 
-**Still missing:** the approved Chinese/Taoist 64-hexagram deck, eight trigram
-fronts, and their `deck.json`. The supplied local folder has Leela tiles only.
-Reference figures are visibly labeled as such; they are not replacement art.
-Supply those PNGs keyed by binary IDs through `deck-assets.json` (`hexagrams`
-0–63 and `trigrams` 0–7). No image is chosen by name or guessed coordinates.
-The HTML trigram plaques are independently clickable below the art area;
-final alignment against the approved complete deck still needs visual review.
+**Resolved, 12 December 2026:** Ian supplied `Dao-of-Leela-Web-Assets.zip`
+with the approved Image-and-Judgment deck and responsive WebPs for all 72 Leela,
+64 hexagram and eight trigram fronts. `scripts/import-web-assets.py` maps King Wen
+numbers through the engine catalogue to binary keys and maps stable trigram IDs.
+The complete manifest now passes the strict 64+8 check. Original reference metadata
+is preserved under `docs/web-assets-source/`; PNG paths there are archival.
 
 Double-click toggles; left swipe reveals text, right restores art. Trackpad
 wheel gestures lock their initial axis and latch through momentum. Vertical
@@ -241,14 +240,12 @@ for zoom/larger type. All reveal surfaces share left-to-open/right-to-close beha
 
 ### Outstanding acceptance
 
-The ZIP does **not** contain the approved master deck: the manifest currently has
-72 Leela fronts, zero hexagram fronts and zero trigram fronts. The strict
-`node scripts/card-interactions-test.mjs --require-complete` check remains a release
-acceptance blocker until those exact PNGs and their `deck.json` are supplied.
-Reference figures are labeled and are not represented as approved replacement art.
-Private Library retrieval requires separate access approval. No replacement art is
-generated. Physical iPhone/Safari chrome and Mac natural-scroll trackpad checks
-still require hardware; browser viewport and synthetic gestures are separate checks.
+The first kit lacked the master deck; this blocker is resolved by the later
+`Dao-of-Leela-Web-Assets.zip` import described below. Private Library retrieval
+is no longer needed for these assets. Physical iPhone/Safari chrome and Mac
+natural-scroll trackpad checks still require hardware; browser viewport and
+synthetic gestures are separate checks. Signed-in remote acceptance remains
+pending the existing tester login.
 
 Prior preview rollback target: Railway deployment
 `b135b889-fdfd-4784-bcc2-79183c6244fa`, application commit
@@ -295,3 +292,54 @@ production game `/health` returned 200. Command-line requests to the Cloudflare
 Pages domains returned 403, including the unchanged landing/reading domains, so
 those are not reported as successful public-page acceptance. Signed-in remote
 acceptance requires the existing tester login; no gate or allowlist was changed.
+
+## Responsive approved artwork — 12 December 2026
+
+`Dao-of-Leela-Web-Assets.zip` supplies 290 unchanged WebPs: two widths for each
+of 72 Leela cards, 64 hexagrams, eight trigrams and the splash. Total artwork is
+18,405,492 bytes. `scripts/import-web-assets.py ARCHIVE.zip` validates every
+variant’s actual WebP dimensions and byte count, deck completeness, King Wen ↔
+binary identity, bottom-first line bits, stable trigram keys and plaque bounds
+before writing any assets. Reference metadata and the pack note are preserved
+under `docs/web-assets-source/`; the ZIP and full-resolution masters are not copied
+into the public tree. Original Leela/splash PNGs remain in Git/reference storage;
+the preview Docker build excludes those retained PNGs from its final public tree.
+Production build configuration is unchanged.
+
+`journey/art-assets.js` creates responsive, dimensioned images with content-hashed
+URLs, `srcset` and `sizes`. Only the active card/splash loads eagerly; thumbnails
+use the small variant and lazy loading. No deck preload or PNG fallback is added.
+The restricted preview deliberately retains its existing `Cache-Control: no-store`
+policy rather than weakening gate behavior to implement the asset note’s cache
+suggestion. Engine state, API identifiers and board rules are unchanged.
+
+Hexagram fronts use their native 2:3 proportions. Trigram controls overlay the
+supplied plaque bounds instead of duplicating the printed plaques below the image.
+The original title, Chinese/pinyin names, central figure and borders are uncropped.
+Changing-line cues remain HTML from the saved casting, and all controls keep
+accessible labels. Trigram buttons carry the exact primary/resulting pair and line
+context, including when opened outside a saved reading. Detail Back returns to that
+same hexagram; approved trigram artwork exposes animal/direction/phase/family in its
+accessible description as well as in the reference reverse.
+
+Validation: `node scripts/card-interactions-test.mjs --require-complete` passes
+all 64 binary keys and eight trigrams, all variant file bytes/content hashes, the
+72 Leela images and 59’s Wind-left/Water-right ordering. Browser checks opened
+both trigram plaques independently and returned to 59 at 375px; the complete
+artwork and independent controls were also inspected at 320px. `cabal test` passes
+all four suites; database acceptance was skipped for this artwork-only run (it
+passed with the preceding implementation). Physical hardware tests remain pending.
+
+Cold image delivery was checked on a local `no-store` server with image transfer
+limited to 1.5 Mbit/s. At 375px and device pixel ratio 2, the signed-out splash
+requested only `splash-960.webp` (136,672 artwork bytes); the initial hexagram-59
+view requested only `59-dispersion-640.webp` (89,634 artwork bytes). There were no
+hidden card, full PNG or whole-deck requests. Opening Wind fetched its 95,036-byte
+trigram image on demand. These figures exclude HTML, JS, JSON and UI SVG bytes;
+this controlled local check is not claimed as physical-device or live-network
+performance acceptance.
+
+Rollback for this asset update is the previously healthy preview application
+commit `05e3ba634506ddf90f1181d60794c247b629cf00`, Railway deployment
+`6a5755c7-65c3-405a-8037-de60f2deff2e`, on the same isolated preview service and
+environment. No database rollback is needed for the artwork update.

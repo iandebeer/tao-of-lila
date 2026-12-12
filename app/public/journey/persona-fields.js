@@ -1,4 +1,4 @@
-import {esc} from './text.js?v=06a13a130bc99f36';
+import {esc} from './text.js?v=215bc49d186fb37e';
 
 // Structured narrative attributes use the existing PersonaAttribute domain
 // boundary. No attribute is inferred from a Player, a name, or another field.

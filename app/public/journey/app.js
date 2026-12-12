@@ -1,18 +1,18 @@
-import {diaryCover,installDiaryGestures,latestReading,diarySelection} from './diary.js?v=06a13a130bc99f36';
-import {horizontalFlip} from './card-shell.js?v=06a13a130bc99f36';
-import {appPath} from './paths.js?v=06a13a130bc99f36';
-import {createPrivateCasting} from './private-casting.js?v=06a13a130bc99f36';
-import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=06a13a130bc99f36';
-import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=06a13a130bc99f36';
-import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=06a13a130bc99f36';
-import {localStateField} from './local-field.js?v=06a13a130bc99f36';
-import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail} from './state-viewer.js?v=06a13a130bc99f36';
-import {api} from './api.js?v=06a13a130bc99f36';
-import {createInterpretationFlow} from './interpretation-flow.js?v=06a13a130bc99f36';
-import {journey,preview,scenario} from './service.js?v=06a13a130bc99f36';
-import {scenarios} from './demo.js?v=06a13a130bc99f36';
-import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=06a13a130bc99f36';
-import {mountJourneyCeremony} from './ceremony.js?v=06a13a130bc99f36';
+import {diaryCover,installDiaryGestures,latestReading,diarySelection} from './diary.js?v=215bc49d186fb37e';
+import {horizontalFlip} from './card-shell.js?v=215bc49d186fb37e';
+import {appPath} from './paths.js?v=215bc49d186fb37e';
+import {createPrivateCasting} from './private-casting.js?v=215bc49d186fb37e';
+import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=215bc49d186fb37e';
+import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=215bc49d186fb37e';
+import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=215bc49d186fb37e';
+import {localStateField} from './local-field.js?v=215bc49d186fb37e';
+import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail} from './state-viewer.js?v=215bc49d186fb37e';
+import {api} from './api.js?v=215bc49d186fb37e';
+import {createInterpretationFlow} from './interpretation-flow.js?v=215bc49d186fb37e';
+import {journey,preview,scenario} from './service.js?v=215bc49d186fb37e';
+import {scenarios} from './demo.js?v=215bc49d186fb37e';
+import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=215bc49d186fb37e';
+import {mountJourneyCeremony} from './ceremony.js?v=215bc49d186fb37e';
 const main=document.querySelector('main'), nav=document.querySelector('#navigation'), status=document.querySelector('#status');
 const interpretationFlow=createInterpretationFlow(journey);
 const privateCasting=createPrivateCasting();
@@ -170,12 +170,12 @@ function render(){
 }
 function go(route=stage()){location.hash=route;render();}
 function loadStateInfo(){
-  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=06a13a130bc99f36':appPath('/state-views'))
+  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=215bc49d186fb37e':appPath('/state-views'))
     .then(response=>{if(response.ok===false)throw Error('Tile references could not be loaded. Please reload to retry.');return response.json();})
     .then(catalog=>{stateCatalog=catalog;return catalog;})
     .catch(error=>{stateCatalogPromise=null;throw error;}));
 }
-async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=06a13a130bc99f36').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
+async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=215bc49d186fb37e').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
 async function command(action,text=null,visual=null){sync(await journey.command(action,text,visual));}
 function saveLabel(text){const node=document.querySelector('#save-state');if(node)node.textContent=text;}
 function showError(error){if(error.staleSession)return;const node=document.querySelector('#form-error')||status;node.textContent=error.message;node.classList.add('error');saveLabel('Not saved yet. Your writing is still here; retry before leaving.');}
@@ -268,7 +268,7 @@ addEventListener('pageshow',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)void saveDraft().catch(showError);});
 installStateViewer({preview,loadCatalog:loadStateInfo,getPersonaName:selectedPersonaName,getEncounter:()=>data?encounter():null});
 await loadAssets();
-try{labels=await fetch('./hexagram-labels.json?v=06a13a130bc99f36').then(r=>r.json());}catch{}
+try{labels=await fetch('./hexagram-labels.json?v=215bc49d186fb37e').then(r=>r.json());}catch{}
 render();
 if(!preview&&api.authenticated){const resumeRoute=location.hash.slice(1);try{await choosePersonas();try{const game=await api.game();const id=game.gameJourney.journeyPersonaId;if(personas.some(p=>p.personaId===id)){selectedPersonaId=id;await load();go(['tile','history','paused','diary-cover','diary','saved-reading','settings'].includes(resumeRoute.split('/')[0])?resumeRoute:stage());}}catch(error){if(error.status!==409&&error.status!==400)throw error;}}catch(error){if(!error.staleSession&&!api.authenticated){personaLoading=false;personas=[];data=null;if(!['#login','#signup'].includes(location.hash))go('login');}showError(error);}}
 if(preview){status.textContent='Loading your saved journey…';try{await load();status.textContent='';if(location.hash && location.hash!=='#splash')go();else render();}catch(error){showError(error);}}

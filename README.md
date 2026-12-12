@@ -549,3 +549,10 @@ preview-only rollback are documented in
 [restricted preview](docs/restricted-preview.md#consolidated-kit-implementation--12-december-2026).
 New consent/source-only HTTP acceptance can be run against a disposable loopback
 API with `python3 scripts/kit-api-test.py http://127.0.0.1:8080`.
+
+
+Approved responsive artwork can be imported reproducibly with
+`python3 scripts/import-web-assets.py /path/to/Dao-of-Leela-Web-Assets.zip`.
+Run `node scripts/card-interactions-test.mjs --require-complete` afterward to check
+all 72+64+8 fronts, binary identity, responsive variants and content hashes.
+The supplied pack’s metadata is retained in `docs/web-assets-source/`.
