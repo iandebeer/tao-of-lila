@@ -89,12 +89,15 @@ generateAvatar draft = do
   base <- parseRequest "https://api.openai.com/v1/images/generations"
   let request = base
         { method = "POST"
+        , checkResponse = \_ _ -> pure ()
         , requestHeaders = [("authorization", "Bearer " <> TE.encodeUtf8 (T.pack key)), ("content-type", "application/json")]
         , requestBody = RequestBodyLBS (encode (object ["model" .= model, "prompt" .= prompt, "n" .= (1 :: Int), "size" .= ("1024x1024" :: Text), "quality" .= ("low" :: Text), "output_format" .= ("png" :: Text)]))
         , responseTimeout = responseTimeoutMicro 180000000
         }
   attempted <- try (httpLbs request manager) :: IO (Either HttpException (Response LBS.ByteString))
   response <- case attempted of
+    Left (HttpExceptionRequest _ (StatusCodeException rejected body)) ->
+      reportFailure (statusCode (responseStatus rejected)) (avatarProviderFailure (statusCode (responseStatus rejected)) (LBS.fromStrict body))
     Left (HttpExceptionRequest _ ResponseTimeout) -> reportFailure 0
       (AvatarFailure "timeout" "The image provider took too long to finish this portrait. Your details are still here; try Generate Avatar again without signing out.")
     Left _ -> reportFailure 0 (AvatarFailure "network" "The avatar service could not reach the image provider. Your details are still here; try Generate Avatar again later.")
