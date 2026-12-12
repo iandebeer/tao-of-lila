@@ -374,8 +374,10 @@ to the provider, with provider storage disabled.
 ## Restricted preview shell
 
 `API.Preview` is an optional outer WAI middleware enabled only by
-`LEELA_PREVIEW=1`. It gates the complete `/preview` namespace, strips that exact
+`LEELA_PREVIEW=1`. It mounts the complete `/preview` namespace, strips that exact
 prefix for the existing API/static application and rejects unprefixed routes.
+Preview entry is public at Ian’s request; normal API account authentication
+protects player-owned data. There is no additional invitation-code gate.
 The main process checks the preview database name before migration. The
 preview Docker entry point requires preview mode and its own configuration.
 A separate Cloudflare Worker mounts only the two preview routes; see

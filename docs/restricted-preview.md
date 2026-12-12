@@ -1,4 +1,12 @@
-# Restricted Leela preview
+# Leela preview
+
+**Current entry, 12 December 2026:** Ian requested removal of both upfront gates.
+`https://leela.day/preview` opens the app directly, with normal app account sign-in
+and registration. Cloudflare Access uses a preview-scoped Everyone/Bypass policy;
+the Railway preview shell no longer requires an invitation code. The service and
+branch retain their existing names. Earlier gated-deployment notes below are
+historical and are superseded by the public-entry section at the end.
+
 
 Implementation branch: `codex/restricted-leela-preview`.
 Base: `cabc44e91bc8946c97ce9ab93149ca892e20210d` on
@@ -343,3 +351,38 @@ Rollback for this asset update is the previously healthy preview application
 commit `05e3ba634506ddf90f1181d60794c247b629cf00`, Railway deployment
 `6a5755c7-65c3-405a-8037-de60f2deff2e`, on the same isolated preview service and
 environment. No database rollback is needed for the artwork update.
+
+## Direct public preview entry — 12 December 2026
+
+Ian explicitly requested removing Cloudflare login and the separate invitation
+code so anyone given `https://leela.day/preview` can open it. The normal game
+account sign-in/create-account form remains. Existing player/persona ownership,
+password hashing/throttling, AI consent, journey revision guards and isolated
+`leela_preview` database are unchanged.
+
+`API.Preview.previewRouter` now mounts anonymous UI, artwork and public catalogue
+requests under `/preview`, forwarding account-owned APIs to their existing
+application authentication. `/preview` redirects to `/preview/journey/`; old
+`/preview/access` links redirect there too. Startup no longer reads or requires
+`PREVIEW_ACCESS_KEY`, while `LEELA_PREVIEW=1` and the preview database-name check
+remain mandatory. All unprefixed game routes still return 404. `no-store` and
+`noindex, nofollow, noarchive` headers remain.
+
+Cloudflare application `fcf7202e-2a11-4acb-b016-4518ee457314` covers only
+`leela.day/preview`. Its new policy `Leela preview public entry`
+(`8b6b224f-7f15-4232-8bca-fdad5c23f348`) uses Bypass with Include Everyone.
+Bypass evaluates before the retained invited-testers Allow policy, so no Cloudflare
+identity check runs for the preview. The former policy is preserved for recovery;
+other applications, DNS, Worker routes and production services are unchanged.
+The existing Worker forwards the public preview without an additional gate.
+The unused Railway invitation variable may remain for rollback compatibility;
+it is not consulted by the new application.
+
+Validation: real Servant/WAI tests verify anonymous UI/catalogue/asset access and
+401 responses for unauthenticated player APIs. Local HTTP checks run without a
+preview cookie or invitation key and verify entry, the 59 artwork, old invitation
+links, normal registration and account-owned persona access. Unprefixed `/game`
+remains 404. The previous gated revision is `a5f5842f57baf7883b250fa99b0e962a9ad13974`;
+restoring that revision would also restore the origin code requirement. Requiring
+Cloudflare login again would additionally require detaching the preview-only
+Bypass policy; no production rollback is involved.

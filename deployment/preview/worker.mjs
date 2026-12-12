@@ -1,5 +1,5 @@
-// Mount only /preview and descendants. Authentication is enforced by the
-// preview origin for HTML, assets and every API request, including direct URLs.
+// Mount the public preview only under /preview and descendants.
+// Player accounts and owned game data retain normal application authentication.
 export default {
   async fetch(request,env){
     const url=new URL(request.url);

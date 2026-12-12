@@ -556,3 +556,9 @@ Approved responsive artwork can be imported reproducibly with
 Run `node scripts/card-interactions-test.mjs --require-complete` afterward to check
 all 72+64+8 fronts, binary identity, responsive variants and content hashes.
 The supplied pack’s metadata is retained in `docs/web-assets-source/`.
+
+
+The preview at `https://leela.day/preview` opens directly, without a Cloudflare
+login or invitation code. Testers use the app’s normal sign-in/create-account
+form. The preview service and database remain separate from production; see
+[direct preview entry](docs/restricted-preview.md#direct-public-preview-entry--12-december-2026).

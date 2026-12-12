@@ -5,7 +5,7 @@ module Main
 where
 
 import API.Server (app)
-import API.Preview (PreviewConfig(..), previewRouter)
+import API.Preview (previewRouter)
 import Database.PostgreSQL.Simple (query_, Only(..))
 import API.Admin (AdminConfig(..), adminRouter, validOrigin)
 import Domain.Reference (loadReferenceLibrary)
@@ -23,13 +23,10 @@ import Text.Read (readMaybe)
 
 main :: IO ()
 main = do
-  previewKey <- lookupEnv "PREVIEW_ACCESS_KEY"
   previewMode <- lookupEnv "LEELA_PREVIEW"
-  previewConfig <- case previewMode of
-    Just "1" -> case previewKey of
-      Just key | length key >= 32 -> pure (Just (PreviewConfig (B8.pack key)))
-      _ -> fail "Restricted preview requires PREVIEW_ACCESS_KEY (at least 32 characters)"
-    Nothing -> pure Nothing
+  previewEnabled <- case previewMode of
+    Just "1" -> pure True
+    Nothing -> pure False
     _ -> fail "LEELA_PREVIEW must be unset or 1"
   port <- resolvePort
   loaded <- loadDomainData "data"
@@ -40,9 +37,9 @@ main = do
       databaseUrl <- resolveDatabaseUrl
       let store = newStore (B8.pack databaseUrl)
       library <- loadReferenceLibrary "data/references/library.json" >>= either fail pure
-      case previewConfig of
-        Nothing -> pure ()
-        Just _ -> do
+      case previewEnabled of
+        False -> pure ()
+        True -> do
           isolated <- withStore store (\connection -> query_ connection "SELECT current_database()" :: IO [Only String])
           if isolated == [Only "leela_preview"] then pure ()
             else fail "Preview refuses to migrate or use any database except leela_preview"
@@ -57,9 +54,9 @@ main = do
         Just value | validOrigin (T.pack value) -> pure (Just (AdminConfig (T.pack value) (T.pack (maybe "" id setupToken))))
         _ -> fail "ADMIN_ORIGIN must be a lowercase HTTPS origin without a path or port"
       let publicApp = app "app/public" library domain stateCatalog store model
-      run port (case previewConfig of
-        Just config -> previewRouter config publicApp
-        Nothing -> adminRouter admin store "app/admin" publicApp)
+      run port (case previewEnabled of
+        True -> previewRouter publicApp
+        False -> adminRouter admin store "app/admin" publicApp)
 
 resolvePort :: IO Int
 resolvePort = do
