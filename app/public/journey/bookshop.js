@@ -4,30 +4,50 @@ import {appPath} from './paths.js';
 import {personaAvatar} from './personas.js';
 
 export const bookPrompt=globalThis.LeelaBookshopPrompt;
+// The illustrated pages follow the approved Bookshop PDF. Dialogue is kept
+// separate from narration so it can be read and selected independently.
 const panels=[
-  ['01-village','The humid air follows me through a crooked street near Bodhidharma’s cave. A small bookshop stands open.',''],
-  ['02-single-book','Inside, I smell old paper. There is one book on the table and a bell beside it.',''],
-  ['03-monk-appears','I ring the bell. An elderly monk emerges.','What can I do for you, fellow traveller?'],
-  ['04-offering-the-book','I look around the empty shop.','You have only one book?'],
-  ['05-book-within-the-book',bookPrompt,'The book holds an answer. Look inside.'],
-  ['06-monk-replies','The picture inside shows the street I have just walked.','Whose eyes will you look through?'],
-  ['07-monk-explains','Choose a perspective for the journey.','Private, Historical, or Fictional. Each has a diary of its own.'],
-  ['08-empty-diary-cover','The monk places a diary before me. Its cover waits for a name.',''],
-  ['09-blank-diary-spread','I open the diary to its first page. I can describe the person whose journey I will follow.',''],
-  ['08-empty-diary-cover','A portrait may be placed in the round space on the cover. I can leave it empty.',''],
-  ['11-casting-stalks',bookPrompt,'The stalks wait beside the open diary.']
+  {art:'01-village',caption:'It was a warm, humid day as I walked through the village on my pilgrimage to Bodhidharma’s cave. In a small crooked street, I came upon a bookshop. I’ve always loved books, and the smell of old paper drew me inside.'},
+  {art:'02-single-book',caption:'There was no one inside. Just one book on the shelf, and a bell on the counter.'},
+  {art:'03-monk-appears',caption:'I rang the bell. An old man in a monk’s robes appeared.',dialogue:[['monk','art','What can I do for you, fellow traveller?']]},
+  {art:'04-offering-the-book',dialogue:[['pilgrim','before','You only have one book on your shelf. May I have a look at it?'],['monk','art','You may.']]},
+  {art:'05-book-within-the-book',caption:'I opened the book and read the first page.',inscription:true},
+  {art:'06-monk-replies',dialogue:[['pilgrim','before','Is that a question or a statement?'],['monk','after','That is for you to find out, my friend. Ponder it and hold it in your mind as you go through the book.']]},
+  {art:'07-monk-explains',caption:'The old man looked at me and smiled.',dialogue:[['monk','art','This book holds the answer to the question everyone is searching for.'],['monk','after','You can read it through your own eyes, through the eyes of someone from history, or through the eyes of a character you imagine.']]},
+  {art:'08-empty-diary-cover',caption:'A red cloth ribbon hung from the bottom of the book.',dialogue:[['monk','after','Leave the ribbon where you stop. When you come back, start there.']]},
+  {art:'09-blank-diary-spread',caption:'I turned the page. It asked whose eyes I would read through.'},
+  {art:'10-example-portrait-cover',caption:'When the book closed, Lin’s portrait was set into the cover.',exampleCover:true,closing:'I turned to the first casting.'},
+  {art:'11-casting-stalks',caption:'I held those words in mind as I prepared to cast the six lines of the I Ching, one at a time.',inscription:true}
 ];
 export const panelCount=panels.length;
+const perspectiveOptions=[['Private','My own perspective'],['Historical','Someone from history'],['Fictional','An imagined character']];
+function bubble([speaker,position,words]){
+  return `<p class="comic-bubble ${speaker} bubble-${position}"><span class="comic-speaker">${speaker==='monk'?'Monk':'Pilgrim'}: </span>${esc(words)}</p>`;
+}
 export function prologue(page,perspective){
-  const [art,narration,speech]=panels[page]||panels[0];
-  const src=appPath('/assets/bookshop/'+art+'.webp');
+  const panel=panels[page]||panels[0];
+  const dialogue=panel.dialogue||[];
+  const at=position=>dialogue.filter(d=>d[1]===position).map(bubble).join('');
+  const src=appPath('/assets/bookshop/'+panel.art+'.webp');
   return `<section class="bookshop-comic" aria-label="Bookshop prologue">
     <p class="book-kicker">Bookshop · ${page+1} of ${panelCount}</p>
-    <figure class="comic-panel"><img src="${src}" alt="" ${page?'loading="lazy"':''}>${page===4?`<span class="illustrated-prompt">${esc(bookPrompt)}</span>`:''}</figure>
-    <p class="comic-caption">${esc(narration)}</p>${speech?`<p class="comic-speech">${esc(speech)}</p>`:''}
-    ${page===6?`<fieldset class="perspectives"><legend>Choose a perspective</legend>${['Private','Historical','Fictional'].map(p=>`<button type="button" data-book-perspective="${p}" aria-pressed="${p===perspective}">${p}</button>`).join('')}<p>Supply the details yourself. Choosing a perspective sends nothing to an AI provider.</p></fieldset>`:''}
+    ${panel.inscription&&page===10?`<p class="comic-koan">${esc(bookPrompt)}</p>`:''}
+    ${panel.exampleCover?'<p class="book-kicker">Illustrated example</p>':''}
+    ${panel.caption?`<p class="comic-caption">${esc(panel.caption)}</p>`:''}
+    <figure class="comic-panel" data-comic-page="${page+1}">
+      ${at('before')}
+      <div class="comic-art"><img src="${src}" alt="" ${page?'loading="lazy"':''}>
+        ${at('art')}
+        ${panel.inscription&&page===4?`<span class="illustrated-prompt">${esc(bookPrompt)}</span>`:''}
+        ${panel.exampleCover?'<span class="comic-example-title">Lin’s Diary</span>':''}
+      </div>
+      ${at('after')}
+    </figure>
+    ${panel.closing?`<p class="comic-caption">${esc(panel.closing)}</p>`:''}
+    ${page===8?`<fieldset class="perspectives"><legend>Choose a perspective</legend>${perspectiveOptions.map(([p,description])=>`<button type="button" data-book-perspective="${p}" aria-pressed="${p===perspective}"><strong>${p}</strong><small>${description}</small></button>`).join('')}
+      <p>Supply the details yourself. Choosing a perspective sends nothing to an AI provider.</p></fieldset>`:''}
     <nav class="book-navigation" aria-label="Prologue pages">${page?`<button type="button" data-book-page="-1">Previous</button>`:''}
-    ${page===6?`<button type="button" data-book-page="1" ${perspective?'':'disabled'}>Next</button>`:page===panelCount-1?'<button type="button" data-action="book-create">Create diary</button>':'<button type="button" data-book-page="1">Next</button>'}</nav>
+    ${page===8?`<button type="button" data-book-page="1" ${perspective?'':'disabled'}>Next</button>`:page===panelCount-1?'<button type="button" data-action="book-create">Create diary</button>':'<button type="button" data-book-page="1">Next</button>'}</nav>
   </section>`;
 }
 export function bookCover(persona){

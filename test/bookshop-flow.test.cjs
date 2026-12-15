@@ -38,7 +38,7 @@ test('one leaf at a time, with a separate escaped note and reflection',async()=>
 });
 test('perspectives and navigation never generate a portrait',async()=>{
   const b=await modulePromise;
-  const panel=b.prologue(6,'Private');
+  const panel=b.prologue(8,'Private');
   for(const p of ['Private','Historical','Fictional'])assert.ok(panel.includes(p));
   assert.match(panel,/aria-pressed="true"/);
   assert.doesNotMatch(panel,/fetch|generate-avatar/);

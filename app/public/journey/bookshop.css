@@ -1,14 +1,45 @@
 .bookshop-comic,.bookshop-spread{width:min(100%,440px);margin:0 auto;color:#39291d;font-family:Georgia,'Times New Roman',serif}
 .book-kicker{font:600 .72rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#795336;margin:0 0 .7rem}
-.comic-panel{position:relative;margin:0;overflow:hidden;border:3px solid #62442d;border-radius:7px;background:#dfceb4}
-.comic-panel img{width:100%;display:block;height:auto}
-.illustrated-prompt{position:absolute;left:8%;top:32%;width:37%;font:clamp(.85rem,3.6vw,1.3rem)/1.25 Georgia,serif;text-align:center;transform:rotate(-2deg);color:#4a301d}
-.comic-caption{font:1.15rem/1.5 Georgia,serif;margin:1rem 0 .5rem}
-.comic-speech{border:1px solid #ae9370;border-radius:1rem;background:#fff5df;padding:.7rem 1rem;margin:.5rem 0}
+/* The illustration and its dialogue can overlap. The panel remains open at
+   its edges so longer balloons can sit outside the artwork on small screens. */
+.comic-panel{position:relative;margin:0;overflow:visible}
+.comic-art{position:relative;isolation:isolate}
+.comic-art img{width:100%;display:block;height:auto;border:3px solid #62442d;border-radius:7px;box-sizing:border-box}
+.comic-caption{font:1.15rem/1.5 Georgia,serif;margin:.7rem 0}
+.comic-bubble{position:relative;z-index:2;box-sizing:border-box;background:#fff9eb;color:#30241b;border:2px solid #493528;border-radius:1rem;padding:.55rem .8rem;font:1rem/1.32 system-ui,sans-serif;margin:.65rem .2rem;overflow-wrap:break-word;user-select:text}
+.comic-speaker{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.comic-bubble::before,.comic-bubble::after{content:"";position:absolute;pointer-events:none}
+.bubble-before{margin:.7rem .2rem -.45rem .65rem}
+.bubble-before::before{left:-13px;bottom:8px;width:16px;height:19px;background:#493528;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.bubble-before::after{left:-9px;bottom:10px;width:13px;height:14px;background:#fff9eb;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.bubble-art{position:absolute;top:13%;left:4%;width:34%;text-align:center;margin:0}
+.bubble-art::before{right:-20px;top:45%;width:22px;height:16px;background:#493528;clip-path:polygon(0 0,100% 100%,0 100%)}
+.bubble-art::after{right:-15px;top:calc(45% + 3px);width:17px;height:11px;background:#fff9eb;clip-path:polygon(0 0,100% 100%,0 100%)}
+[data-comic-page="4"] .bubble-art{top:22%;width:30%}
+[data-comic-page="7"] .bubble-art{top:8%;width:38%}
+.bubble-after{margin:-.6rem .3rem .7rem;max-width:none;text-align:center}
+.bubble-after::before{left:64%;top:-20px;width:17px;height:22px;background:#493528;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.bubble-after::after{left:calc(64% + 2px);top:-15px;width:13px;height:18px;background:#fff9eb;clip-path:polygon(50% 0,100% 100%,0 100%)}
+[data-comic-page="7"] .bubble-after{margin-top:-.6rem}
+[data-comic-page="8"] .bubble-after::before,[data-comic-page="8"] .bubble-after::after{left:80%}
+.illustrated-prompt,.comic-example-title{position:absolute;left:9%;top:34%;width:33%;font:italic clamp(1rem,4vw,1.35rem)/1.3 Georgia,serif;text-align:center;color:#4a301d}
+.comic-example-title{left:28%;top:57%;width:45%;color:#f4d69a;text-shadow:0 1px 2px #24180e}
+.comic-koan{font:italic 1.4rem/1.35 Georgia,serif;margin:.7rem 0}
 .perspectives{border:1px solid #bda383;padding:.8rem;margin:1rem 0}
-.perspectives button{padding:.5rem .75rem;margin:.2rem}
+.perspectives button{padding:.5rem .75rem;margin:.2rem;text-align:left}
+.perspectives button small{display:block;font: .8rem/1.4 system-ui,sans-serif}
 .perspectives button[aria-pressed=true]{background:#68482e;color:#fff8e9}
 .perspectives p{font: .85rem/1.5 system-ui,sans-serif}
+@media(max-width:480px){
+  [data-comic-page="7"]{display:grid}
+  [data-comic-page="7"] .comic-art{display:contents}
+  [data-comic-page="7"] .comic-art img{grid-row:1}
+  [data-comic-page="7"] .bubble-art{position:relative;grid-row:2;top:auto;left:auto;width:auto;margin:-.55rem 1.3rem .6rem .2rem;text-align:left}
+  [data-comic-page="7"] .bubble-art::before{right:18%;top:-20px;width:17px;height:22px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  [data-comic-page="7"] .bubble-art::after{right:calc(18% + 2px);top:-15px;width:13px;height:18px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  [data-comic-page="7"] .bubble-after{grid-row:3;margin:.1rem .2rem .7rem;text-align:left}
+  .bubble-after{margin:-.45rem .2rem .7rem;text-align:left}
+}
 .book-navigation,.book-actions{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
 .book-navigation button,.book-actions button{font:600 .9rem/1.3 system-ui,sans-serif;padding:.6rem 1rem}
 .leela-book{position:relative;aspect-ratio: .69;isolation:isolate;border:2px solid #4c2c1e;background:linear-gradient(90deg,#4e3021,#795238 6%,#68432c 95%,#4d2e1d);border-radius:12px 17px 17px 12px;padding:9px 11px 13px;box-shadow:0 3px 0 #4d3020,0 8px 18px #4b301b40}
