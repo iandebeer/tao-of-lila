@@ -369,6 +369,10 @@ addEventListener('pageshow',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)void saveDraft().catch(showError);});
 installStateViewer({preview,loadCatalog:loadStateInfo,getPersonaName:selectedPersonaName,getEncounter:()=>data?encounter():null});
 await loadAssets();
+if(previewPrefix){
+  try{const response=await fetch('./bookshop-reading.json');if(!response.ok)throw Error('Reading summaries unavailable');bookSummaries=await response.json();}
+  catch{status.textContent='Reading summaries could not be loaded. Reload to retry.';}
+}
 try{labels=await fetch('./hexagram-labels.json?v=5da650aeb10c73c6').then(r=>r.json());}catch{}
 render();
 if(!preview&&api.authenticated){const resumeRoute=location.hash.slice(1);try{await choosePersonas();try{const game=await api.game();const id=game.gameJourney.journeyPersonaId;if(personas.some(p=>p.personaId===id)){selectedPersonaId=id;await load();go(['tile','history','paused','diary-cover','diary','saved-reading','settings'].includes(resumeRoute.split('/')[0])?resumeRoute:stage());}}catch(error){if(error.status!==409&&error.status!==400)throw error;}}catch(error){if(!error.staleSession&&!api.authenticated){personaLoading=false;personas=[];data=null;if(!['#login','#signup'].includes(location.hash))go('login');}showError(error);}}
