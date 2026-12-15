@@ -43,3 +43,9 @@ test('perspectives and navigation never generate a portrait',async()=>{
   assert.match(panel,/aria-pressed="true"/);
   assert.doesNotMatch(panel,/fetch|generate-avatar/);
 });
+test('older entries show dates and link to their own identifiers',async()=>{
+  const b=await modulePromise;
+  const html=b.bookSpread({leaf:'notes',tileId:3,historical:true,entry:{createdAt:'2026-12-15T12:00:00Z'},previous:{eventId:8,createdAt:'2026-12-10T12:00:00Z'}});
+  assert.match(html,/Entry · 2026-12-15/);
+  assert.match(html,/#diary\/8">Earlier · 2026-12-10/);
+});

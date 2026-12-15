@@ -56,16 +56,17 @@ function bookView(){
   const tileId=event?.from??w().workflowFrom??data.game.gameCurrentState.stateId;
   const result=event?.casting??null, leaf=bookLeaf;
   const field=(kind,fallback)=>bookEdits.get(bookKey(kind,event?.eventId))?.text??fallback??'';
-  const actions=historical? action('resume','Return to current journey',true)
+  const savedReadingLink=event?.interpretation?`<a class="button secondary" href="#saved-reading/${event.eventId}">Saved interpretation</a>`:'';
+  const actions=historical? savedReadingLink+action('resume','Return to current journey',true)
     : ['progress','question'].includes(stage())?action('book-begin','Begin casting')
     : stage()==='casting'?action('continue-casting','Resume casting')
-    : ['result','interpretation'].includes(stage())?`<details><summary>Cast details and movement</summary>${readingActions(result||w().workflowCasting.result)}</details>${data.aiConsent!==false&&!data.interpretation?`<p role="status">${interpretationFlow.pending?'Preparing the saved reading…':'Reading unavailable.'}</p>${interpretationFlow.pending?'':action('generate','Retry reading',true)}`:action('board-move','Continue to reflection')}`
+    : ['result','interpretation'].includes(stage())?`<details><summary>Cast details and movement</summary>${readingActions(result||w().workflowCasting.result)}${savedReadingLink}</details>${data.aiConsent!==false&&!data.interpretation?`<p role="status">${interpretationFlow.pending?'Preparing the saved reading…':'Reading unavailable.'}</p>${interpretationFlow.pending?'':action('generate','Retry reading',true)}`:action('board-move','Continue to reflection')}`
     : stage()==='reflection'?action('book-finish','Continue to movement')
     : stage()==='movement'?movementDerivation(w().workflowCasting.result)+action('acknowledge','Acknowledge movement')
     : action('resume','Continue journey');
   return bookSpread({leaf,tileId,note:field('note',event?.tileNote??data.tileNote),reflection:field('reflection',event?.journal),
     result,summaries:bookSummaries,name:result?name(result.primaryKingWenNumber):'',status:bookEdits.size?'Changes waiting to save':'',
-    bookmark:events.length>0,entry:event,previous:events[index+1]?.eventId,next:events[index-1]?.eventId,
+    bookmark:events.length>0,entry:event,previous:events[index+1],next:events[index-1],
     historical,actions:leaf==='notes'?actions:`${stateControl(tileId)}${stage()==='casting'&&!historical?action('continue-casting','Resume casting'):''}`});
 }
 function bookKey(kind,eventId){return `${selectedPersonaId}:${eventId??'draft'}:${kind}`;}
@@ -112,7 +113,7 @@ function history(){return `<section>${heading(data.terminal?'Journey complete':'
 function activePersona(){return personas.find(p=>p.personaId===selectedPersonaId);}
 function closedDiary(){const p=activePersona();return p?diaryCover(p,data.history):personaSelection();}
 function savedReading(){
-  const id=Number(location.hash.split('/')[1]),event=data.history.find(e=>e.eventId===id&&e.completed&&e.interpretation);
+  const id=Number(location.hash.split('/')[1]),event=data.history.find(e=>e.eventId===id&&e.interpretation);
   if(!event)return `<section><p>No completed saved reading is available.</p>${buttons(action('diary-cover','Return to diary'))}</section>`;
   return `<section class="diary-paper"><h1>Saved AI interpretation</h1><p>${esc(event.createdAt?.slice(0,10))} · Encounter ${event.eventId}</p>${questionDisplay(event.question)}${reading(event.interpretation)}${buttons(action('diary-cover','Return to diary'))}</section>`;
 }

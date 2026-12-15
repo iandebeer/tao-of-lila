@@ -52,6 +52,7 @@ export function bookSpread({leaf='tile',tileId,note='',reflection='',result=null
     <div class="leela-book ${right?'right-leaf':'left-leaf'}" data-book-surface>
       <div class="book-paper">
       ${right?`<div class="book-writing">
+        ${entry?.createdAt?`<p class="book-kicker">Entry · ${esc(entry.createdAt.slice(0,10))}</p>`:''}
         <p class="book-kicker">The question</p><h2>${esc(bookPrompt)}</h2>
         <label for="tile-note">My note for this tile <small>(optional)</small></label>
         <textarea id="tile-note" class="ruled-note" data-book-field="note" placeholder="${esc(noteHint(tileId))}">${esc(note)}</textarea>
@@ -65,8 +66,8 @@ export function bookSpread({leaf='tile',tileId,note='',reflection='',result=null
     </div>
     <nav class="book-navigation" aria-label="Diary pages">
       <button type="button" data-book-leaf="${right?'tile':'notes'}">${right?'Tile page':'Notes / Reading page'}</button>
-      ${historical&&previous?`<a class="button secondary" href="#diary/${previous}">Earlier entry</a>`:''}
-      ${historical&&next?`<a class="button secondary" href="#diary/${next}">Later entry</a>`:''}
+      ${historical&&previous?`<a class="button secondary" href="#diary/${previous.eventId}">Earlier · ${esc(previous.createdAt?.slice(0,10)||'Entry')}</a>`:''}
+      ${historical&&next?`<a class="button secondary" href="#diary/${next.eventId}">Later · ${esc(next.createdAt?.slice(0,10)||'Entry')}</a>`:''}
     </nav>
     <div class="book-actions">${actions}</div>
   </section>`;
