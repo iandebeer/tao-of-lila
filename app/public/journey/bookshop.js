@@ -38,7 +38,7 @@ export function prologue(page,perspective){
       ${at('before')}
       <div class="comic-art"><img src="${src}" alt="" ${page?'loading="lazy"':''}>
         ${at('art')}
-        ${panel.inscription&&page===4?`<span class="illustrated-prompt">${esc(bookPrompt)}</span>`:''}
+        ${panel.inscription&&page===4?'<span class="illustrated-prompt">I am,<br>before I become,<br>what I was.</span>':''}
         ${panel.exampleCover?'<span class="comic-example-title">Lin’s Diary</span>':''}
       </div>
       ${at('after')}
