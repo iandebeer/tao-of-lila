@@ -1,6 +1,6 @@
 import {diaryCover,installDiaryGestures,latestReading,diarySelection} from './diary.js?v=5da650aeb10c73c6';
 import {horizontalFlip} from './card-shell.js?v=5da650aeb10c73c6';
-import {appPath} from './paths.js?v=5da650aeb10c73c6';
+import {appPath,previewPrefix} from './paths.js?v=5da650aeb10c73c6';
 import {createPrivateCasting} from './private-casting.js?v=5da650aeb10c73c6';
 import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=5da650aeb10c73c6';
 import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=5da650aeb10c73c6';
@@ -13,6 +13,7 @@ import {journey,preview,scenario} from './service.js?v=5da650aeb10c73c6';
 import {scenarios} from './demo.js?v=5da650aeb10c73c6';
 import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=5da650aeb10c73c6';
 import {mountJourneyCeremony} from './ceremony.js?v=5da650aeb10c73c6';
+import {bookPrompt,panelCount,prologue,bookCover,bookSpread,installBookTurns} from './bookshop.js';
 const main=document.querySelector('main'), nav=document.querySelector('#navigation'), status=document.querySelector('#status');
 const interpretationFlow=createInterpretationFlow(journey);
 const privateCasting=createPrivateCasting();
@@ -20,6 +21,8 @@ let accountAIConsent=false;
 let personas=[], editingPersona=null, selectedPersonaId=null, acceptedAvatar=null, pendingAvatar=null, disposeSplash=()=>{},disposeDiary=()=>{};
 let stateCatalog=null, stateCatalogPromise, personaLoading=api.authenticated;
 let data=null, catalog=[], labels={}, draft='', journal='', dirty=false, timer, ceremony, ceremonyComplete=false, busy=false, queue=Promise.resolve();
+let bookPage=0, perspective='', bookLeaf=location.hash.startsWith('#tile')?'tile':'notes', bookSummaries=[], disposeBook=()=>{}, bookTimer;
+const bookEdits=new Map();
 const link=(route,text,secondary=false)=>`<a class="button ${secondary?'secondary':''}" href="#${route}">${text}</a>`;
 const w=()=>data.workflow;
 const heading=(eyebrow,title)=>`<div class="page-head"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1></div>`;
@@ -27,20 +30,58 @@ const buttons=content=>`<div class="actions">${content}</div>`;
 const fieldError='<p id="form-error" class="error" role="alert"></p>';
 const context=()=>`<div class="context"><small>FROM ${label(data.previousState)}</small><p>CURRENT · ${label(data.fromState)}</p></div>`;
 function personaSelection(){return personaCards(personas,selectedPersonaId);}
-function createPersonaScreen(){return personaForm(editingPersona,acceptedAvatar);}
-function personaDraft(){return {draftName:document.querySelector('#persona-name').value,draftDescription:document.querySelector('#persona-description').value,draftContext:editingPersona?.personaContext||'',draftAttributes:readPersonaFields(document,editingPersona),draftAvatar:acceptedAvatar,draftRevision:editingPersona?.personaRevision??null};}
+function createPersonaScreen(){
+  const form=personaForm(editingPersona,acceptedAvatar);
+  return previewPrefix?form.replace('<p id="avatar-status"',`<label for="portrait-file">Choose a local portrait</label><input id="portrait-file" type="file" accept="image/png,image/jpeg,image/webp">
+    <label class="ai-choice"><input id="portrait-consent" type="checkbox"> I consent to sending these persona details to OpenAI to generate a portrait.</label><p id="avatar-status"`):form;
+}
+function personaDraft(){return {draftName:document.querySelector('#persona-name').value,draftDescription:document.querySelector('#persona-description').value,draftContext:editingPersona?.personaContext||(previewPrefix?perspective:''),draftAttributes:readPersonaFields(document,editingPersona),draftAvatar:acceptedAvatar,draftRevision:editingPersona?.personaRevision??null};}
 async function selectPersona(id){await saveDraft();await api.request(`/personas/${id}/select`,'POST');selectedPersonaId=Number(id);journey.clear();data=null;await load();go('diary-cover');}
 async function choosePersonas(){
   await saveDraft();accountAIConsent=(await api.request('/account-preferences')).readingAIConsent;personas=availablePersonas(await api.request('/personas'));editingPersona=null;acceptedAvatar=null;pendingAvatar=null;
   if(personas.length===1){selectedPersonaId=personas[0].personaId;await api.request(`/personas/${selectedPersonaId}/select`,'POST');}
   else if(!personas.some(p=>p.personaId===selectedPersonaId))selectedPersonaId=null;
-  personaLoading=false;go(personaEntryRoute(personas));
+  personaLoading=false;if(previewPrefix&&!personas.length){bookPage=0;perspective='';go('bookshop');}else go(personaEntryRoute(personas));
 }
 function castingLinks(r){const pair={primary:r.primaryBinaryValue,resulting:r.transformedBinaryValue,changing:r.changingLines};return hexControl(r.primaryBinaryValue,`${r.primaryKingWenNumber} · ${name(r.primaryKingWenNumber)}`,pair)+(r.numberChanging?` → ${hexControl(r.transformedBinaryValue,`${r.transformedKingWenNumber} · ${name(r.transformedKingWenNumber)}`,{...pair,role:'resulting'})}`:'');}
 function identity(){const r=w().workflowCasting?.result;return r?castingLinks(r):'';}
 function name(number){return catalog.find(h=>h.hexagramNumber===number)?.hexagramName||Object.values(labels).find(h=>h.hexagramNumber===number)?.hexagramName||'Name not supplied';}
 
 function splash(){return splashMarkup();}
+function bookView(){
+  const route=location.hash.slice(1), historical=route.startsWith('diary/');
+  const events=data.history||[], index=historical?events.findIndex(e=>e.eventId===Number(route.split('/')[1])):-1;
+  if(historical&&index<0)return `<p>This diary entry is unavailable.</p>${action('resume','Return to journey')}`;
+  const event=historical?events[index]:events.find(e=>e.eventId===w().workflowEventId);
+  const tileId=event?.from??w().workflowFrom??data.game.gameCurrentState.stateId;
+  const result=event?.casting??null, leaf=bookLeaf;
+  const field=(kind,fallback)=>bookEdits.get(bookKey(kind,event?.eventId))?.text??fallback??'';
+  const actions=historical? action('resume','Return to current journey',true)
+    : ['progress','question'].includes(stage())?action('book-begin','Begin casting')
+    : stage()==='casting'?action('continue-casting','Resume casting')
+    : ['result','interpretation'].includes(stage())?`<details><summary>Cast details and movement</summary>${readingActions(result||w().workflowCasting.result)}</details>${data.aiConsent!==false&&!data.interpretation?`<p role="status">${interpretationFlow.pending?'Preparing the saved reading…':'Reading unavailable.'}</p>${interpretationFlow.pending?'':action('generate','Retry reading',true)}`:action('board-move','Continue to reflection')}`
+    : stage()==='reflection'?action('book-finish','Continue to movement')
+    : stage()==='movement'?movementDerivation(w().workflowCasting.result)+action('acknowledge','Acknowledge movement')
+    : action('resume','Continue journey');
+  return bookSpread({leaf,tileId,note:field('note',event?.tileNote??data.tileNote),reflection:field('reflection',event?.journal),
+    result,summaries:bookSummaries,name:result?name(result.primaryKingWenNumber):'',status:bookEdits.size?'Changes waiting to save':'',
+    bookmark:events.length>0,entry:event,previous:events[index+1]?.eventId,next:events[index-1]?.eventId,
+    historical,actions:leaf==='notes'?actions:`${stateControl(tileId)}${stage()==='casting'&&!historical?action('continue-casting','Resume casting'):''}`});
+}
+function bookKey(kind,eventId){return `${selectedPersonaId}:${eventId??'draft'}:${kind}`;}
+function saveBookEdits(){
+  clearTimeout(bookTimer);
+  const operation=async()=>{
+    for(const [key,edit] of [...bookEdits]){
+      if(edit.persona!==selectedPersonaId)continue;
+      const label=document.querySelector('.book-save');if(label)label.textContent='Saving…';
+      try{await command(edit.eventId?(edit.kind==='note'?'entry-note':'entry-reflection'):'tile-note',edit.text,edit.eventId?{eventId:edit.eventId}:null);}catch(error){if(label)label.textContent='Not saved. Your edits remain here for retry.';throw error;}
+      if(bookEdits.get(key)===edit)bookEdits.delete(key);
+    }
+    const label=document.querySelector('.book-save');if(label)label.textContent=bookEdits.size?'Changes waiting to save':'Saved to your diary';
+  };
+  queue=queue.catch(()=>{}).then(operation);return queue;
+}
 function auth(signup){return splashMarkup(signup);}function encounter(){
   const r=w()?.workflowCasting?.result;
   return data&&w().workflowEventId?{persona:selectedPersonaName(),eventId:w().workflowEventId,question:w().workflowQuestion,interpretation:data.interpretation,pending:interpretationFlow.pending,error:interpretationFlow.error,aiConsent:data.aiConsent,selection:r?{primary:r.primaryBinaryValue,resulting:r.transformedBinaryValue,changing:r.changingLines,role:'primary'}:null}:null;
@@ -58,7 +99,7 @@ function readingActions(r){
 }
 function selectedPersonaName(){return personas.find(p=>p.personaId===(data?.game?.gameJourney?.journeyPersonaId??selectedPersonaId))?.personaName||'';}
 function question(){return `<section class="narrow">${heading('An intention for this encounter','What is asking<br>for your attention?')}${context()}<form id="question-form">${preview?'':buttons(action('suggest','Use a question from the last interpretation',true))}<label for="question">${esc(selectedPersonaName()?`${selectedPersonaName()}’s question`:'Your question')} · edit or replace freely</label><textarea id="question" required placeholder="What might I understand more clearly?">${esc(draft)}</textarea><small id="save-state" class="help">${dirty?'Unsaved changes':'Changes are saved as you write.'}</small>${fieldError}${buttons('<button type="submit">Begin Casting</button>'+action('view-tile','View tile',true))}</form></section>`;}
-function casting(){const lines=w().workflowCasting.completedLines;return `<section class="ceremony-panels"><div class="ceremony-stage"><button type="button" class="casting-display" data-action="next" aria-label="${w().workflowCasting.result?'View saved hexagram':`Tap the stalks to cast line ${lines.length+1}`}"><svg id="scene" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yarrow stalk arrangement"></svg><span class="casting-tap-hint">${w().workflowCasting.result?'View hexagram':'Tap the stalks'}</span></button><div class="ceremony-dock"><div id="casting-lines">${castingLines()}</div><p id="caption" aria-live="polite"></p><p id="casting-status"></p>${fieldError}${buttons(action('view-tile','View tile',true)+(preview?action('skip','Preview: complete casting',true):''))}</div></div></section>`;}
+function casting(){const lines=w().workflowCasting.completedLines;return `<section class="ceremony-panels">${previewPrefix?`<h2 class="casting-prompt">${esc(bookPrompt)}</h2>`:''}<div class="ceremony-stage"><button type="button" class="casting-display" data-action="next" aria-label="${w().workflowCasting.result?'View saved hexagram':`Tap the stalks to cast line ${lines.length+1}`}"><svg id="scene" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yarrow stalk arrangement"></svg><span class="casting-tap-hint">${w().workflowCasting.result?'View hexagram':'Tap the stalks'}</span></button><div class="ceremony-dock"><div id="casting-lines">${castingLines()}</div><p id="caption" aria-live="polite"></p><p id="casting-status"></p>${fieldError}${buttons(action('view-tile','View tile',true)+(preview?action('skip','Preview: complete casting',true):''))}</div></div></section>`;}
 
 function interpretation(){
   const r=w().workflowCasting.result;
@@ -108,14 +149,30 @@ function render(){
   let route=(location.hash.slice(1)||'splash').split('/')[0];
   if(route!=='private-casting'&&privateCasting.active)privateCasting.clear();
   if(route==='private-casting'&&(!api.authenticated||!privateCasting.active)){if(!api.authenticated)privateCasting.clear();route=api.authenticated?'personas':'login';}
-  if(data && !['private-casting','splash','login','signup','paused','history','personas','create-persona','tile','settings','diary','diary-cover','saved-reading'].includes(route))route=stage();
-  if(!data && !['private-casting','splash','login','signup','personas','create-persona','settings'].includes(route))route='login';
+  if(data && !['private-casting','splash','login','signup','paused','history','personas','create-persona','tile','settings','diary','diary-cover','saved-reading','bookshop'].includes(route))route=stage();
+  if(!data && !['private-casting','splash','login','signup','personas','create-persona','settings','bookshop'].includes(route))route='login';
   const screens={settings,diary,'diary-cover':closedDiary,'saved-reading':savedReading,'private-casting':()=>privateCasting.markup(name),personas:personaSelection,'create-persona':createPersonaScreen,splash,login:()=>auth(false),signup:()=>auth(true),progress,tile,question,casting,result:interpretation,interpretation,reflection,movement:consequence,completion:history,history,paused};
+  if(previewPrefix){
+    Object.assign(screens,{bookshop:()=>prologue(bookPage,perspective),'create-persona':()=>((!editingPersona&&perspective)?`<div id="new-cover">${bookCover({personaName:'',personaAvatar:acceptedAvatar})}</div>`:'')+createPersonaScreen(),'diary-cover':()=>activePersona()?bookCover(activePersona())+buttons(action('resume','Continue journey')):personaSelection(),
+      progress:bookView,tile:bookView,question:bookView,result:bookView,interpretation:bookView,reflection:bookView,movement:bookView});
+    if(route==='diary'&&location.hash.includes('/'))screens.diary=bookView;
+  }
   document.querySelector('.masthead').hidden=!screens[route];
   document.body.dataset.journeyScreen=route;
   renderPersonaOrb(route);
   nav.innerHTML=route==='private-casting'?`${action('private-exit','My Personas',true)}${action('account-settings','Account',true)}${action('logout','Log out',true)}`:data?`${preview?'':action('personas','My Personas',true)}${action('pause','Pause',true)}${action('history','History',true)}${action('account-settings','Account',true)}${action('logout','Log out',true)}`:api.authenticated?`${action('personas','My Personas',true)}${action('account-settings','Account',true)}${action('logout','Log out',true)}`:'<a href="#login">Log In</a>';
   main.innerHTML=(preview?`<div class="demo-banner">Development preview · ${esc(scenario)} · browser-only example, no account or interpretation request <label for="scenario">Example</label><select id="scenario">${scenarios.map(s=>`<option ${s===scenario?'selected':''}>${s}</option>`).join('')}</select> ${action('reset','Reset example',true)}</div>`:'')+(screens[route]||splash)();
+  disposeBook();disposeBook=installBookTurns(main,leaf=>{if(bookLeaf!==leaf){bookLeaf=leaf;render();}});
+  main.querySelectorAll('[data-book-leaf]').forEach(button=>button.addEventListener('click',()=>{bookLeaf=button.dataset.bookLeaf;render();}));
+  main.querySelectorAll('[data-book-page]').forEach(button=>button.addEventListener('click',()=>{bookPage=Math.max(0,Math.min(panelCount-1,bookPage+Number(button.dataset.bookPage)));render();}));
+  main.querySelectorAll('[data-book-perspective]').forEach(button=>button.addEventListener('click',()=>{perspective=button.dataset.bookPerspective;render();}));
+  main.querySelectorAll('[data-book-field]').forEach(field=>field.addEventListener('input',()=>{
+    const eventId=location.hash.startsWith('#diary/')?Number(location.hash.split('/')[1]):w().workflowEventId;
+    const kind=field.dataset.bookField,key=bookKey(kind,eventId);
+    bookEdits.set(key,{persona:selectedPersonaId,eventId,kind,text:field.value});
+    const label=main.querySelector('.book-save');if(label)label.textContent='Unsaved changes';
+    clearTimeout(bookTimer);bookTimer=setTimeout(()=>{if(busy){bookTimer=setTimeout(()=>void saveBookEdits().catch(showError),900);}else void saveBookEdits().catch(showError);},900);
+  }));
   window.LeelaScreenInfo?.update(route==='create-persona'&&editingPersona?'edit-persona':(screens[route]?route:'splash'));
   document.title=`${route.charAt(0).toUpperCase()+route.slice(1)} · Dao of Leela`;
   disposeSplash=bindSplashTerms(document);
@@ -129,10 +186,12 @@ function render(){
   document.querySelector('#account-settings')?.addEventListener('submit',e=>{e.preventDefault();const consent=document.querySelector('#reading-ai').checked;run(async()=>{await api.request('/account-preferences','PUT',{readingAIConsent:consent});accountAIConsent=consent;if(data)await load();status.textContent='Preferences saved.';render();});});
   bindPersonaFields(document);
   document.querySelector('#persona-form')?.addEventListener('submit',e=>{e.preventDefault();run(async()=>{
-    const body=personaDraft();
-    const saved=await api.request(editingPersona?`/personas/${editingPersona.personaId}`:'/personas',editingPersona?'PUT':'POST',body);if(editingPersona){personas=personas.map(p=>p.personaId===saved.personaId?saved:p);await load();go('diary-cover');}else{personas.push(saved);await selectPersona(saved.personaId);}
+      const body=personaDraft();
+      const saved=await api.request(editingPersona?`/personas/${editingPersona.personaId}`:'/personas',editingPersona?'PUT':'POST',body);if(editingPersona){personas=personas.map(p=>p.personaId===saved.personaId?saved:p);await load();go('diary-cover');}else{personas.push(saved);await selectPersona(saved.personaId);if(previewPrefix&&stage()==='progress'){await command('question',bookPrompt);perspective='';go('question');}}
   });});
+  document.querySelector('#persona-name')?.addEventListener('input',e=>{const title=document.querySelector('#new-cover .cover-title');if(title)title.textContent=e.target.value?`${e.target.value}’s Diary`:'New diary';});
   document.querySelector('#generate-avatar')?.addEventListener('click',()=>run(async()=>{
+    if(previewPrefix&&!document.querySelector('#portrait-consent').checked)throw Error('Please confirm portrait generation consent first.');
     const body=personaDraft();
     if(!body.draftName.trim()||(!body.draftDescription.trim()&&!body.draftAttributes.some(a=>a.attributeValue!==null)))throw Error('Add a name and some persona details before generating an avatar.');
     const message=document.querySelector('#avatar-status');message.textContent='Generating your avatar…';
@@ -144,9 +203,25 @@ function render(){
       message.textContent='Preview ready. Accept this avatar or regenerate it.';
     }catch(error){message.textContent='Your persona details are still here. Keep this page open; you can retry without signing out.';throw error;}
   }));
+  document.querySelector('#portrait-file')?.addEventListener('change',async e=>{
+    const file=e.target.files[0];if(!file)return;
+    const message=document.querySelector('#avatar-status');
+    if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>8*1024*1024){message.textContent='Choose a PNG, JPEG or WebP image under 8 MB.';return;}
+    const url=URL.createObjectURL(file);
+    try{
+      const image=new Image();image.src=url;await image.decode();
+      const size=Math.min(image.naturalWidth,image.naturalHeight),canvas=document.createElement('canvas');canvas.width=canvas.height=512;
+      canvas.getContext('2d').drawImage(image,(image.naturalWidth-size)/2,(image.naturalHeight-size)/2,size,size,0,0,512,512);
+      acceptedAvatar={avatarDescription:'Player-selected portrait',avatarAsset:canvas.toDataURL('image/png')};
+      document.querySelector('#avatar-preview').innerHTML=personaAvatar(acceptedAvatar,'your persona');
+      const inlay=document.querySelector('#new-cover .cover-inlay');if(inlay)inlay.innerHTML=personaAvatar(acceptedAvatar,document.querySelector('#persona-name').value);
+      pendingAvatar=null;document.querySelector('#accept-avatar').hidden=true;message.textContent='Portrait selected locally. Save the diary to keep it.';
+    }catch{message.textContent='This image could not be opened.';}finally{URL.revokeObjectURL(url);}
+  });
   document.querySelector('#accept-avatar')?.addEventListener('click',()=>{
     if(busy||!pendingAvatar)return;acceptedAvatar=pendingAvatar;pendingAvatar=null;
     document.querySelector('#accept-avatar').hidden=true;document.querySelector('#avatar-status').textContent='Avatar accepted. Save the persona to keep it.';
+    const inlay=document.querySelector('#new-cover .cover-inlay');if(inlay)inlay.innerHTML=personaAvatar(acceptedAvatar,document.querySelector('#persona-name').value);
   });
   document.querySelectorAll('[data-persona-audit]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();run(async()=>{const history=await api.request(`/personas/${link.dataset.personaAudit}/history`);const details=document.createElement('pre');details.style.whiteSpace='pre-wrap';details.textContent=JSON.stringify(history,null,2);link.replaceWith(details);});}));
   document.querySelectorAll('[data-persona]').forEach(button=>button.addEventListener('click',()=>run(async()=>{await selectPersona(button.dataset.persona);})));
@@ -166,7 +241,13 @@ function render(){
     });
   }
 }
-function go(route=stage()){location.hash=route;render();}
+function go(route=stage()){
+  if(previewPrefix){
+    if(['tile','progress'].includes(route))bookLeaf='tile';
+    if(['question','result','interpretation','reflection','movement'].includes(route)||route.startsWith('diary/'))bookLeaf='notes';
+  }
+  location.hash=route;render();
+}
 function loadStateInfo(){
   return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=5da650aeb10c73c6':appPath('/state-views'))
     .then(response=>{if(response.ok===false)throw Error('Tile references could not be loaded. Please reload to retry.');return response.json();})
@@ -188,6 +269,7 @@ function saveDraft(){
     dirty=text!==(kind==='draft'?draft:journal);
     saveLabel(dirty?'Unsaved changes':preview?'Saved in this preview':'Saved to your journey');
   };
+  if(bookEdits.size)return saveBookEdits().then(()=>{queue=queue.catch(()=>{}).then(operation);return queue;});
   queue=queue.catch(()=>{}).then(operation);return queue;
 }
 async function run(operation){
@@ -227,12 +309,31 @@ document.addEventListener('click',e=>{
   const button=e.target.closest('[data-action]');if(!button)return;
   const a=button.dataset.action;
   run(async()=>{
+    if(a==='book-create'){editingPersona=null;acceptedAvatar=null;pendingAvatar=null;go('create-persona');return;}
+    if(a==='book-begin'){
+      await saveDraft();
+      if(stage()==='progress')await command('question',bookPrompt);
+      else if(w().workflowQuestion!==bookPrompt){
+        if(w().workflowQuestion&&!data.tileNote)await command('tile-note',w().workflowQuestion);
+        await command('draft',bookPrompt);
+      }
+      await command('begin');go();return;
+    }
+    if(a==='book-finish'){await saveDraft();await command('movement',w().workflowJournal);go();return;}
+    if(a==='book-bookmark'){
+      await saveDraft();
+      if(stage()==='casting'){go('casting');return;}
+      const saved=data.history?.[0];if(saved)go('diary/'+saved.eventId);return;
+    }
+    if(a==='book-open-diary'){
+      await saveDraft();const saved=data.history?.[0];if(saved)go('diary/'+saved.eventId);else go();return;
+    }
     if(a==='private-casting'||a==='private-new'){await saveDraft();await privateCasting.begin(accountAIConsent);go('private-casting');return;}
     if(a==='private-exit'){privateCasting.clear();await choosePersonas();return;}
     if(a==='private-next'){await ceremony.next();if(privateCasting.complete){if(accountAIConsent)await privateCasting.interpret(render);else render();}return;}
     if(a==='private-interpret'){await privateCasting.interpret(render);return;}
     if(a==='persona-perspective'){openPersonaPerspective();return;}
-    if(a==='create-persona'){editingPersona=null;acceptedAvatar=null;pendingAvatar=null;go('create-persona');return;}
+    if(a==='create-persona'){editingPersona=null;acceptedAvatar=null;pendingAvatar=null;if(previewPrefix){bookPage=0;perspective='';go('bookshop');}else go('create-persona');return;}
     if(a==='diary-cover'){await saveDraft();go('diary-cover');return;}
     if(a==='diary-edit'){const p=activePersona();editingPersona=p;acceptedAvatar=p.personaAvatar;go('create-persona');return;}
     if(a==='account-settings'){await saveDraft();go('settings');return;}
@@ -241,7 +342,7 @@ document.addEventListener('click',e=>{
     if(a==='continue-casting'){go();return;}
     if(a==='edit-question'){go();return;}
     if(a==='open-reading'){if(stage()==='casting')await finishCasting();else go();return;}
-    if(a==='board-move'){if(!data.interpretation&&data.aiConsent!==false)return;await command('reflection');sync(journey.state,true);go();return;}
+    if(a==='board-move'){if(!data.interpretation&&data.aiConsent!==false)return;await saveDraft();await command('reflection');sync(journey.state,true);go();return;}
     if(a==='next'){if(ceremonyComplete){await finishCasting();}else{await ceremony.next();}return;}
     if(a==='pause'){await confirmPause();return;}
     if(a==='resume'){go();return;}
@@ -257,9 +358,9 @@ document.addEventListener('click',e=>{
   });
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.querySelector('.journey-menu');if(menu?.open){menu.open=false;document.querySelector('.brand')?.focus();}}});
-addEventListener('hashchange',()=>{if(!busy)render();});
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#diary/'))bookLeaf='notes';if(!busy)render();});
 document.querySelector('.brand').addEventListener('click',e=>{if(busy)e.preventDefault();});
-addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue='';}});
+addEventListener('beforeunload',e=>{if(dirty||busy||bookEdits.size){e.preventDefault();e.returnValue='';}});
 // Safari can restore a running page without revalidating any HTTP resources.
 // Preserve edits and in-flight work; refresh only an idle page without a form.
 addEventListener('pageshow',e=>{

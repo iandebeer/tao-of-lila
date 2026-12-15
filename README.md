@@ -578,3 +578,17 @@ changing lines, and the movement die (or **Stay**). Swipe a card right for text
 and left for artwork; keyboard users can use Right/Left Arrow or Enter on the
 card. Reading recovery appears on the text side, without extra controls below
 the artwork. The movement derivation remains available below the action strip.
+
+### Bookshop in the restricted preview
+
+The preview at `https://leela.day/preview` includes the illustrated Bookshop
+and a single-leaf diary. New personas enter through the prologue. Existing
+personas can resume their journey or reopen a dated entry from the ribbon.
+The canonical prompt is “I am before I become what I was.”
+
+The authenticated `POST /journey-session` command accepts `tile-note` for
+the current pre-cast draft and `entry-note` or `entry-reflection` with
+`commandVisual: {"eventId": ...}` for an owned entry. Commands use the
+existing persona and revision checks. The cast note snapshot remains fixed
+when an entry is edited. The engine currently permits first landings on
+tiles 1–7, including a stay on tile 1 for zero movement.

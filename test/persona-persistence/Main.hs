@@ -4,14 +4,14 @@ import Control.Exception (SomeException, bracket, finally, try, throwIO)
 import Control.Concurrent (forkIO, newEmptyMVar, putMVar, takeMVar, threadDelay)
 import Data.IORef (newIORef, atomicModifyIORef', readIORef)
 import Interpretation.ContemplationModel (ContemplationModel(..))
-import Control.Monad (unless)
+import Control.Monad (unless, foldM)
 import qualified Data.ByteString.Char8 as B
 import qualified Data.Text as T
 import Data.Time.Clock.POSIX (getPOSIXTime)
 import Database.PostgreSQL.Simple
 import Data.String (fromString)
 import qualified Database.PostgreSQL.Simple.Newtypes as PG
-import Data.Aeson (Value (..), fromJSON, Result (..))
+import Data.Aeson (Value (..), fromJSON, Result (..), object, (.=))
 import qualified Data.Aeson.KeyMap as KM
 import Domain.Contemplation (ContemplationResponse (..), ContemplationView, ModelResult(..))
 import Domain.Game
@@ -231,6 +231,35 @@ acceptance store = do
   _ <- J.getJourney store domain ub
   repairedCasting <- getGameView store domain ub
   assert "incompatible casting is cleared on recovery" (gameCasting repairedCasting==Nothing)
+  -- A note belongs to this encounter even when the same square is visited again.
+  writer <- P.createPersona store owner draft
+  let player = owner {userPersonaId=Just (personaId writer)}
+      send state action body visual = J.commandJourney store domain player
+        (JourneyCommand (revision state) (userPersonaId player) action body visual)
+      workflowOf (Object fields) = case KM.lookup "workflow" fields of
+        Just value -> case fromJSON value of Success workflow -> workflow; _ -> error "Invalid workflow"
+        _ -> error "Missing workflow"
+      workflowOf _ = error "Missing journey"
+  start <- J.getJourney store domain player
+  noted <- send start "tile-note" (Just "Before casting") Nothing
+  asked <- send noted "question" (Just "I am before I become what I was.") Nothing
+  begunBook <- send asked "begin" Nothing Nothing
+  linesDone <- foldM (\state _ -> send state "line" Nothing Nothing) begunBook ([1..6] :: [Int])
+  castBook <- send linesDone "result" Nothing Nothing
+  eventId <- maybe (fail "Missing book entry") pure (workflowEventId (workflowOf castBook))
+  let target = Just (object ["eventId" .= eventId])
+  changed <- send castBook "entry-note" (Just "Edited after casting") target
+  reflected <- send changed "entry-reflection" (Just "A separate reflection") target
+  loaded <- J.getJourney store domain player
+  assert "book edits survive reload" (loaded == reflected)
+  withStore store $ \c -> do
+    saved <- query c "SELECT tile_note,cast_note_snapshot,journal FROM game_events WHERE id=?" (Only eventId) :: IO [(T.Text,T.Text,T.Text)]
+    assert "editing preserves the cast note snapshot" (saved==[("Edited after casting","Before casting","A separate reflection")])
+  sibling <- J.getJourney store domain ub
+  forbidden <- try (J.commandJourney store domain ub (JourneyCommand (revision sibling) (userPersonaId ub) "entry-note" (Just "wrong persona") target)) :: IO (Either StoreError Value)
+  assert "book entries cannot be edited across personas" (case forbidden of Left (Conflict _) -> True; _ -> False)
+  retry <- try (send linesDone "result" Nothing Nothing) :: IO (Either StoreError Value)
+  assert "retry cannot create a duplicate book entry" (case retry of Left (Conflict _) -> True; _ -> False)
   -- Exercise the disposable development reset, not a legacy data migration.
   withStore store $ \c -> do
     _ <- execute_ c "ALTER TABLE journey_workflows ADD COLUMN user_id INTEGER"

@@ -1,0 +1,45 @@
+.bookshop-comic,.bookshop-spread{width:min(100%,440px);margin:0 auto;color:#39291d;font-family:Georgia,'Times New Roman',serif}
+.book-kicker{font:600 .72rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#795336;margin:0 0 .7rem}
+.comic-panel{position:relative;margin:0;overflow:hidden;border:3px solid #62442d;border-radius:7px;background:#dfceb4}
+.comic-panel img{width:100%;display:block;height:auto}
+.illustrated-prompt{position:absolute;left:8%;top:32%;width:37%;font:clamp(.85rem,3.6vw,1.3rem)/1.25 Georgia,serif;text-align:center;transform:rotate(-2deg);color:#4a301d}
+.comic-caption{font:1.15rem/1.5 Georgia,serif;margin:1rem 0 .5rem}
+.comic-speech{border:1px solid #ae9370;border-radius:1rem;background:#fff5df;padding:.7rem 1rem;margin:.5rem 0}
+.perspectives{border:1px solid #bda383;padding:.8rem;margin:1rem 0}
+.perspectives button{padding:.5rem .75rem;margin:.2rem}
+.perspectives button[aria-pressed=true]{background:#68482e;color:#fff8e9}
+.perspectives p{font: .85rem/1.5 system-ui,sans-serif}
+.book-navigation,.book-actions{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+.book-navigation button,.book-actions button{font:600 .9rem/1.3 system-ui,sans-serif;padding:.6rem 1rem}
+.leela-book{position:relative;aspect-ratio: .69;isolation:isolate;border:2px solid #4c2c1e;background:linear-gradient(90deg,#4e3021,#795238 6%,#68432c 95%,#4d2e1d);border-radius:12px 17px 17px 12px;padding:9px 11px 13px;box-shadow:0 3px 0 #4d3020,0 8px 18px #4b301b40}
+.leela-book.right-leaf{border-radius:17px 12px 12px 17px}
+.book-paper{position:relative;height:100%;min-height:0;overflow:hidden;background:#f8edd7;border:1px solid #c6ac87;border-radius:5px 8px 8px 5px;box-shadow:0 2px 0 #d2b78f,0 4px 0 #b99b73,0 6px 0 #d4b994;touch-action:pan-y}
+.left-leaf .book-paper{display:flex;align-items:center;justify-content:center;padding:10px 17px 10px 10px;background:linear-gradient(90deg,#f2dfbd,#fbf1dc 5%,#fbf1dc 91%,#d3b995 98%,#ae8d65);border-radius:5px 1px 1px 5px}
+.right-leaf .book-paper{background:linear-gradient(90deg,#c3a47c,#e6d1ad 2%,#f9edd6 8%,#fcf2df 95%,#e8d4b3);border-radius:1px 6px 6px 1px}
+.left-leaf .book-paper::after,.right-leaf .book-paper::after{content:"";position:absolute;top:3px;bottom:3px;width:2px;background:#9f805b;pointer-events:none}
+.left-leaf .book-paper::after{right:4px}
+.right-leaf .book-paper::after{left:4px}
+.book-tile-mount{position:relative;display:flex;align-items:center;justify-content:center;height:100%;width:100%;padding:4px;border-radius:4% / 2.5%;background:#e9d4b0;box-shadow:inset 0 1px 3px #9c7855aa,0 1px 1px #fff7e4}
+.book-tile-image{display:block;width:100%;height:100%;object-fit:contain;border-radius:4% / 2.5%;filter:drop-shadow(0 1px 1px #70513388)}
+.book-writing{height:100%;overflow:auto;overscroll-behavior:contain;padding:clamp(14px,4vw,24px) 13px 18px 24px;scrollbar-width:thin}
+.book-writing h2{font:400 clamp(1.35rem,5vw,2rem)/1.18 Georgia,serif;margin:.4rem 0 1rem;padding-bottom:.75rem;border-bottom:1px solid #c4ad8d}
+.book-writing label{font:400 1.22rem/1.3 Georgia,serif;margin:.8rem 0 .45rem;color:#3d2b1c}
+.book-writing label small{font: .72rem system-ui,sans-serif;color:#725b43;float:right}
+.book-writing textarea{width:100%;min-height:58px;padding:7px 9px;resize:vertical;border:1px solid #c4aa87;background:#fff8e82b;color:#39291d;font:1rem/1.8 Georgia,serif;border-radius:4px}
+.book-writing textarea::placeholder{color:#776149;font-style:italic;opacity:1}
+.book-writing .ruled-note{min-height:clamp(110px,32vw,190px);background:repeating-linear-gradient(transparent 0,transparent calc(1.8rem - 1px),#c7ad883d calc(1.8rem - 1px),#c7ad883d 1.8rem) content-box}
+.book-writing .ruled-note:has(+ .book-reading){min-height:58px}
+.book-reading{border-top:1px solid #c4ad8d;margin-top:1rem;padding-top:.8rem}
+.book-reading h3{font:400 1.4rem/1.2 Georgia,serif;margin:.3rem 0}
+.book-reading p:not(.book-kicker){font:1rem/1.45 Georgia,serif;margin:.45rem 0}
+.book-reading strong{font-weight:400;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase}
+.book-save{font:.72rem/1.4 system-ui,sans-serif;color:#705a44;margin:.5rem 0}
+.book-ribbon{position:absolute;z-index:2;left:5px;bottom:-15px;width:36px;height:58px;min-height:0;padding:0;background:transparent!important;border:0;border-radius:0;display:flex;align-items:flex-end;justify-content:center}
+.book-ribbon span{width:13px;height:43px;background:linear-gradient(90deg,#713029,#a44b40 45%,#7f332c);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);box-shadow:0 1px 2px #412015}
+.book-cover-art{position:relative;display:block;width:min(100%,400px);aspect-ratio:1;margin:0 auto;padding:0;border:0;background:none!important;min-height:0}
+.book-cover-art>img{width:100%;height:100%;display:block}
+.cover-inlay{position:absolute;left:37.5%;top:13.5%;width:28%;aspect-ratio:1;border-radius:50%;overflow:hidden}
+.cover-inlay .persona-avatar{width:100%;height:100%;margin:0}
+.cover-title{position:absolute;left:27%;width:48%;top:56%;color:#f4d69a;font:400 clamp(1rem,4vw,1.8rem)/1.2 Georgia,serif;text-shadow:0 1px 2px #24180e}
+body[data-journey-screen=bookshop] main,body[data-journey-screen=question] main,body[data-journey-screen=tile] main,body[data-journey-screen=interpretation] main,body[data-journey-screen=result] main,body[data-journey-screen=reflection] main{padding-top:clamp(12px,3vw,30px)}
+@media(max-width:380px){.leela-book{padding:7px 9px 11px}.book-writing{padding:12px 10px 14px 20px}.book-ribbon{left:2px}}

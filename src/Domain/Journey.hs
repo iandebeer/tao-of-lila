@@ -52,6 +52,9 @@ allowedStage action stage = case action of
   "journal" -> stage == "reflection"
   "movement" -> stage == "reflection"
   "acknowledge" -> stage == "movement"
+  "tile-note" -> stage `elem` ["progress", "question", "casting"]
+  "entry-note" -> True
+  "entry-reflection" -> True
   _ -> False
 
 -- A saved encounter must still be usable by the current workflow before resume.

@@ -100,6 +100,10 @@ migrate store = withStore store $ \connection -> withTransaction connection $ do
   _ <- execute_ connection "ALTER TABLE game_events ADD COLUMN IF NOT EXISTS raw_casting JSONB"
   _ <- execute_ connection "ALTER TABLE game_events ADD COLUMN IF NOT EXISTS previous_state_id INTEGER"
   _ <- execute_ connection "ALTER TABLE game_events ADD COLUMN IF NOT EXISTS acknowledged_at TIMESTAMPTZ"
+  _ <- execute_ connection "ALTER TABLE journey_workflows ADD COLUMN IF NOT EXISTS tile_note TEXT NOT NULL DEFAULT ''"
+  _ <- execute_ connection "ALTER TABLE journey_workflows ADD COLUMN IF NOT EXISTS cast_note_snapshot TEXT NOT NULL DEFAULT ''"
+  _ <- execute_ connection "ALTER TABLE game_events ADD COLUMN IF NOT EXISTS tile_note TEXT NOT NULL DEFAULT ''"
+  _ <- execute_ connection "ALTER TABLE game_events ADD COLUMN IF NOT EXISTS cast_note_snapshot TEXT NOT NULL DEFAULT ''"
   PersonaSchema.migratePersonas connection
   Analytics.migrateAnalytics connection
   Reference.migrateReferences connection

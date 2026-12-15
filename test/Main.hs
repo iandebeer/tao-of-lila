@@ -194,6 +194,11 @@ main = do
 
   let patternCounts = [length [() | mask <- [0..63 :: Int], movementFromChangingLines [i+1 | i <- [0..5], testBit mask i] == move] | move <- [0..6]]
   assert "exact balanced Leela movement probabilities" (patternCounts == 10 : replicate 6 9)
+  let firstLandings = [applyCastingMovement 1 (fixture {Casting.lilaMoveSquares=n}) | n <- [0..6]]
+      fixture = case Casting.result (until ((/=Nothing) . Casting.result) Casting.nextCastingState Casting.initialCastingState) of
+        Just result -> result
+        Nothing -> error "Incomplete casting fixture"
+  assert "first entry retains all seven engine landings including a stay" (firstLandings == [1..7])
   assert "fresh castings use the balanced sampler" (all ((== Casting.LeelaBalanced) . Casting.samplingRule) fresh)
   let legacy = Casting.initialCastingState
       legacyWithoutVersion step = case toJSON step of
