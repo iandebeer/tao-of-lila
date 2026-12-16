@@ -1,9 +1,9 @@
-import {castingPictogram} from './pictograms.js?v=cc22369743d76424';
-import {leelaFooterArt} from './leela-footer-art.js?v=cc22369743d76424';
-import {setArtwork,responsiveArtwork} from './art-assets.js?v=cc22369743d76424';
-import {appPath} from './paths.js?v=cc22369743d76424';
-import {cardShell,installCardGestures} from './card-shell.js?v=cc22369743d76424';
-import {esc,paragraphs,createParagraphRenderer} from './text.js?v=cc22369743d76424';
+import {castingPictogram} from './pictograms.js?v=92e5e3df0c3d2e78';
+import {leelaFooterArt} from './leela-footer-art.js?v=92e5e3df0c3d2e78';
+import {setArtwork,responsiveArtwork} from './art-assets.js?v=92e5e3df0c3d2e78';
+import {appPath} from './paths.js?v=92e5e3df0c3d2e78';
+import {cardShell,installCardGestures} from './card-shell.js?v=92e5e3df0c3d2e78';
+import {esc,paragraphs,createParagraphRenderer} from './text.js?v=92e5e3df0c3d2e78';
 
 export function safeAsset(path){return typeof path==='string' && /^\/assets\/[a-zA-Z0-9_./-]+$/.test(path) && !path.includes('..')?path:null;}
 export function imageMarkup(path,alt){const safe=safeAsset(path);return safe?`<img class="state-art" src="${esc(appPath(safe))}" alt="${esc(alt)}" loading="lazy">`:'';}
@@ -134,7 +134,7 @@ export function changingLineMarkup(catalog,selection,context=null){
 export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=>'',getEncounter=()=>null,getLeelaControls=()=>null}={}){
   let catalogPromise,dialog,opener,request=0,currentSelection=null,activeEncounter=null;
   installCardGestures();
-  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=cc22369743d76424':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
+  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=92e5e3df0c3d2e78':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
   const close=()=>dialog?.close();
   document.addEventListener('click',async event=>{
     // Resolve the card's real button so text, artwork and padding all open
