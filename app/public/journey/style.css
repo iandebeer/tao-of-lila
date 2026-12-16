@@ -196,3 +196,14 @@ button.leela-info-button{width:var(--persona-pictogram-size);height:var(--person
 .ceremony-panels .companion-pictogram>svg{width:var(--persona-pictogram-size);height:var(--persona-pictogram-size);min-height:0;aspect-ratio:1;border:0;border-radius:0;background:transparent}
 .ceremony-dock .casting-tile-control{width:var(--persona-pictogram-size);height:var(--persona-pictogram-size);min-height:var(--persona-pictogram-size);padding:0;border:0;background:transparent}
 .leela-brand-tools button.leela-info-button{background:transparent}
+
+/* The books themselves share portrait proportions, without a surrounding scene. */
+.bookshop-shelf{grid-template-columns:repeat(auto-fit,minmax(140px,180px));justify-content:center;align-items:start}
+.bookshop-shelf .shelf-book{width:100%;height:auto;aspect-ratio:2/3;min-width:0;padding:20px 12px;align-items:center;gap:16px}
+.bookshop-shelf .original-book{background:radial-gradient(ellipse at 30% 20%,#42563e,#25372b 85%);border:1px solid #806b3f;border-left:12px solid #203024;border-radius:6px 15px 15px 6px;color:#ead5b6}
+.bookshop-shelf .original-book:hover{background:radial-gradient(ellipse at 30% 20%,#42563e,#25372b 85%)!important}
+.original-book>.shelf-book-emblem{width:52px;height:52px;opacity:.85;filter:sepia(1)}
+.original-book>span{position:static;inset:auto;text-shadow:none;color:inherit;font:inherit}
+.bookshop-shelf .shelf-book>span{max-width:100%;overflow-wrap:anywhere;font-size:clamp(1rem,3.5vw,1.2rem)}
+.bookshop-shelf .new-diary{padding:20px 12px;justify-content:center}
+@media(max-width:460px){.bookshop-shelf{grid-template-columns:repeat(2,minmax(0,180px))}}

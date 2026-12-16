@@ -1,5 +1,5 @@
-import {esc} from './text.js?v=92e5e3df0c3d2e78';
-import {appPath} from './paths.js?v=92e5e3df0c3d2e78';
+import {esc} from './text.js?v=2b58cde4d825e8a4';
+import {appPath} from './paths.js?v=2b58cde4d825e8a4';
 
 const portrait=appPath('/assets/bookshop/06-monk-replies.webp');
 export const stalks='These are yarrow stalks. Each time you tap the bundle, we cast one line. Watch the six lines grow from the bottom up.';

@@ -42,6 +42,7 @@ library
                   , Persistence.Persona
                   , Persistence.Journey
                   , Persistence.Postgres
+                  , Persistence.PreviewReset
   hs-source-dirs:   src
   build-depends:    base >=4.17 && <5
                   , aeson >=2.0

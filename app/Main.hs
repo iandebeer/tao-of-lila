@@ -17,6 +17,7 @@ import Domain.Loading (DataLoadError (..), loadDomainData)
 import Network.Wai.Handler.Warp (run)
 import Interpretation.ContemplationModel (disabledContemplationModel)
 import Interpretation.OpenAI (OpenAIConfig (..), openAIContemplationModel, openAIMonk)
+import Persistence.PreviewReset (resetPreviewActivities)
 import Persistence.Postgres (migrate, newStore, withStore)
 import System.Environment (lookupEnv)
 import Text.Read (readMaybe)
@@ -28,6 +29,10 @@ main = do
     Just "1" -> pure True
     Nothing -> pure False
     _ -> fail "LEELA_PREVIEW must be unset or 1"
+  resetKey <- lookupEnv "LEELA_PREVIEW_ACTIVITY_RESET"
+  case (previewEnabled, resetKey) of
+    (False, Just _) -> fail "LEELA_PREVIEW_ACTIVITY_RESET requires LEELA_PREVIEW=1"
+    _ -> pure ()
   port <- resolvePort
   loaded <- loadDomainData "data"
   case loaded of
@@ -44,6 +49,11 @@ main = do
           if isolated == [Only "leela_preview"] then pure ()
             else fail "Preview refuses to migrate or use any database except leela_preview"
       migrate store
+      case resetKey of
+        Nothing -> pure ()
+        Just key -> do
+          outcome <- resetPreviewActivities store (T.pack key)
+          putStrLn ("Preview activity reset " <> key <> ": " <> show outcome)
       withStore store (\connection -> installReferenceLibrary connection library)
       config <- resolveOpenAIConfig
       model <- maybe (pure disabledContemplationModel) openAIContemplationModel config

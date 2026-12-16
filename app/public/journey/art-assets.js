@@ -1,5 +1,5 @@
-import {appPath} from './paths.js?v=92e5e3df0c3d2e78';
-import {esc} from './text.js?v=92e5e3df0c3d2e78';
+import {appPath} from './paths.js?v=2b58cde4d825e8a4';
+import {esc} from './text.js?v=2b58cde4d825e8a4';
 let artwork={};
 export const setArtwork=value=>{artwork=value||{};};
 export const artworkPath=(kind,id)=>artwork[kind]?.[id];

@@ -1,8 +1,8 @@
-import './bookshop-prompt.js?v=92e5e3df0c3d2e78';
-import {composer,guide} from './monk.js?v=92e5e3df0c3d2e78';
-import {esc} from './text.js?v=92e5e3df0c3d2e78';
-import {appPath} from './paths.js?v=92e5e3df0c3d2e78';
-import {personaAvatar} from './personas.js?v=92e5e3df0c3d2e78';
+import './bookshop-prompt.js?v=2b58cde4d825e8a4';
+import {composer,guide} from './monk.js?v=2b58cde4d825e8a4';
+import {esc} from './text.js?v=2b58cde4d825e8a4';
+import {appPath} from './paths.js?v=2b58cde4d825e8a4';
+import {personaAvatar} from './personas.js?v=2b58cde4d825e8a4';
 
 export const bookPrompt=globalThis.LeelaBookshopPrompt;
 // The illustrated pages follow the approved Bookshop PDF. Dialogue is kept

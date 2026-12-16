@@ -483,3 +483,14 @@ Native footer and companion illustrations share `pictograms.js`: yellow yarrow
 sticks for casting, the existing Bookshop portrait for the monk, and an SVG diary.
 The two independent consultation/diary controls match the persona’s 48px size;
 only the footer control depends on whether the current tile has a vortex.
+
+### Preview release resets
+
+`Persistence.PreviewReset` is preview maintenance in the persistence shell.
+`LEELA_PREVIEW_ACTIVITY_RESET` explicitly opts a release into a single reset.
+The executable refuses this option outside preview mode; the operation itself
+also requires database `leela_preview`. Under a transaction and advisory lock,
+it clears journey content and activity while retaining accounts and credentials.
+A `preview_activity_resets` receipt commits with the deletion and makes the
+release key idempotent across restarts. It does not alter domain transformations
+or introduce a reset command into the public API.

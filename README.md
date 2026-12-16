@@ -588,6 +588,10 @@ preserves the completed casting.
 
 ### Bookshop and independent diaries
 
+The shelf uses equally sized portrait covers for the Dao of Leela and every
+persona diary, including the new-diary control. Covers sit directly on the shelf
+without a background scene.
+
 Returning players enter the familiar Bookshop after login. The monk greets them
 once, and the illustrated game book and named, ribbon-marked diaries provide
 navigation. New players retain the original discovery narrative and three
@@ -669,3 +673,18 @@ existing monk artwork is reused; yellow sticks and the diary are native SVG.
 For deterministic local acceptance run `node scripts/vortex-travel-test.mjs` with
 `LEELA_VORTEX_TEST_DB` set to a disposable loopback `leela_preview` database and
 `LEELA_TEST_URL` set to its local preview API. The test refuses remote fixtures.
+
+### Preview activity reset
+
+For an explicitly authorized preview refresh, set `LEELA_PREVIEW_ACTIVITY_RESET`
+to a unique release key on the isolated preview service. It requires
+`LEELA_PREVIEW=1` and database `leela_preview`. On startup, one transaction clears
+personas, diaries, journeys, castings and recorded activity while keeping
+registrations, password hashes, email, account preferences and authenticated
+sessions. Selected personas are cleared. An internal receipt prevents the same
+release key from clearing new journeys on subsequent restarts. Production
+refuses to start with this reset option.
+
+Preview accounts without diaries enter the street scene after login or refresh,
+then continue through the first-visit Bookshop introduction. Accounts with new
+diaries continue to use the returning Bookshop.

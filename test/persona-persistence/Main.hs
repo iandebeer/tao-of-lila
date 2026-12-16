@@ -26,6 +26,7 @@ import Domain.Loading (loadDomainData)
 import qualified Engine.Casting as Casting
 import Engine.Game (boardTransitions, transitionAt)
 import Persistence.Postgres
+import Persistence.PreviewReset
 import qualified Persistence.Persona as P
 import qualified Persistence.Journey as J
 import System.Environment (lookupEnv)
@@ -356,6 +357,7 @@ acceptance store = do
   assert "obsolete schema refuses destructive automatic reset" (case refused of Left _ -> True; _ -> False)
   afterLegacy <- P.listPersonas store owner
   assert "obsolete schema refusal preserves personas" (beforeLegacy==afterLegacy)
+  previewResetAcceptance store
   putStrLn "PostgreSQL persona acceptance passed"
 
 assert :: String -> Bool -> IO ()
@@ -373,3 +375,37 @@ historyLanding = parseMaybe (withObject "projection" (\obj -> do
   case entries of
     latest:_ -> withObject "event" (.: "landing") latest
     _ -> fail "No history"))
+
+-- This fixture is isolated in this suite's temporary schema. Never reset a
+-- differently named database, even when explicitly supplied for ordinary tests.
+previewResetAcceptance :: Store -> IO ()
+previewResetAcceptance store = do
+  database <- withStore store (\c -> query_ c "SELECT current_database()" :: IO [Only T.Text])
+  if database /= [Only "leela_preview"] then do
+    refused <- try (resetPreviewActivities store "test-release") :: IO (Either StoreError PreviewResetResult)
+    assert "reset refuses a database other than leela_preview" (case refused of Left (InvalidInput _) -> True; _ -> False)
+  else do
+    let credentials = AuthRequest "reset_preview_player" "preview-reset-password" (Just "reset@example.invalid") (Just True)
+        draft = PersonaDraft "Before reset" "A preview journey" [] "" Nothing Nothing
+        snapshot = withStore store (\c -> query_ c "SELECT jsonb_build_object('users',(SELECT jsonb_agg(to_jsonb(u) ORDER BY id) FROM users u),'preferences',(SELECT jsonb_agg(to_jsonb(p) ORDER BY user_id) FROM account_preferences p),'referenceStates',(SELECT count(*) FROM reference_leela),'referenceHexagrams',(SELECT count(*) FROM reference_hexagrams),'administrators',(SELECT count(*) FROM admin_account))" :: IO [Only (PG.Aeson Value)])
+    registered <- register store credentials
+    _ <- P.createPersona store (authUser registered) draft
+    session <- login store credentials
+    before <- snapshot
+    rejected <- try (resetPreviewActivities store " ") :: IO (Either StoreError PreviewResetResult)
+    assert "blank reset key refuses without clearing activity" (case rejected of Left (InvalidInput _) -> True; _ -> False)
+    outcome <- resetPreviewActivities store "preview-fresh-start-test"
+    assert "explicit preview reset applies once" (case outcome of Applied accounts people -> accounts > 0 && people > 0; _ -> False)
+    after <- snapshot
+    assert "reset preserves registrations, hashes, email, preferences, references and administrators" (before == after)
+    withStore store $ \c -> do
+      [Only empty] <- query_ c "SELECT NOT EXISTS(SELECT FROM personas) AND NOT EXISTS(SELECT FROM game_sessions) AND NOT EXISTS(SELECT FROM game_events) AND NOT EXISTS(SELECT FROM contemplations) AND NOT EXISTS(SELECT FROM questions) AND NOT EXISTS(SELECT FROM persona_questions) AND NOT EXISTS(SELECT FROM persona_audit) AND NOT EXISTS(SELECT FROM journey_workflows) AND NOT EXISTS(SELECT FROM diary_entries) AND NOT EXISTS(SELECT FROM vortex_travels) AND NOT EXISTS(SELECT FROM llm_requests) AND NOT EXISTS(SELECT FROM usage_events) AND NOT EXISTS(SELECT FROM player_activity) AND NOT EXISTS(SELECT FROM auth_sessions WHERE persona_id IS NOT NULL)" :: IO [Only Bool]
+      assert "preview reset clears all journeys, diaries, castings, selections and activity" empty
+    keptSession <- authenticate store (authToken session)
+    assert "existing session remains authenticated with no selected persona" (userId keptSession == userId (authUser registered) && userPersonaId keptSession == Nothing)
+    relogged <- login store credentials
+    assert "original password logs into the same account after reset" (userId (authUser relogged) == userId keptSession)
+    fresh <- P.createPersona store keptSession draft
+    repeated <- resetPreviewActivities store "preview-fresh-start-test"
+    remaining <- P.listPersonas store keptSession
+    assert "restart with the same release key preserves new activity" (repeated == AlreadyApplied && map personaId remaining == [personaId fresh])

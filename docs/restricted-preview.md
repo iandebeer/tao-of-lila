@@ -386,3 +386,19 @@ remains 404. The previous gated revision is `a5f5842f57baf7883b250fa99b0e962a9ad
 restoring that revision would also restore the origin code requirement. Requiring
 Cloudflare login again would additionally require detaching the preview-only
 Bypass policy; no production rollback is involved.
+
+## Fresh preview journeys — 16 December 2026
+
+The authorized release reset uses `LEELA_PREVIEW_ACTIVITY_RESET=street-scene-fresh-start-2026-12-16`.
+It runs only with `LEELA_PREVIEW=1`, verifies database `leela_preview`, and records
+a transactionally committed release receipt in `preview_activity_resets`. It
+clears all persona and journey content and usage activity. It retains existing
+registrations, credentials, preferences, admin access, reference texts and auth
+tokens, with their persona selection removed. A restart with this key preserves
+all journeys begun after the reset. No production database is involved.
+
+Signing into an existing preview account with no remaining diaries now opens
+`01-village`, the street scene at the start of the Bookshop prologue, just as for
+a newly registered account. This also applies to a retained session on refresh.
+The returning shelf now presents the game book and all diaries as equally sized
+portrait covers without the game book’s former wooden image background.
