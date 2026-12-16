@@ -1,5 +1,5 @@
-import {api} from './api.js?v=2b58cde4d825e8a4';
-import {createDemo} from './demo.js?v=2b58cde4d825e8a4';
+import {api} from './api.js?v=16f5bd08bc3c2770';
+import {createDemo} from './demo.js?v=16f5bd08bc3c2770';
 const params=new URLSearchParams(location.search);
 export const preview=params.has('demo');
 export const scenario=params.get('scenario')||'ordinary';
@@ -11,7 +11,7 @@ export const journey={
   async load(){
     if(preview){
       if(!fixture){
-        const [seed,traces]=await Promise.all([fetch('./preview.json?v=2b58cde4d825e8a4').then(r=>r.json()),fetch('./castings.json?v=2b58cde4d825e8a4').then(r=>r.json())]);
+        const [seed,traces]=await Promise.all([fetch('./preview.json?v=16f5bd08bc3c2770').then(r=>r.json()),fetch('./castings.json?v=16f5bd08bc3c2770').then(r=>r.json())]);
         fixture=createDemo(seed,traces,scenario);initial=fixture.initial;
         try{const saved=sessionStorage.getItem(cacheKey);if(saved)fixture.restore(JSON.parse(saved));}catch{}
       }

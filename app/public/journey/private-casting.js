@@ -1,6 +1,6 @@
-import {api} from './api.js?v=2b58cde4d825e8a4';
-import {action,esc,hexagram,reading} from './components.js?v=2b58cde4d825e8a4';
-import {mountJourneyCeremony} from './ceremony.js?v=2b58cde4d825e8a4';
+import {api} from './api.js?v=16f5bd08bc3c2770';
+import {action,esc,hexagram,reading} from './components.js?v=16f5bd08bc3c2770';
+import {mountJourneyCeremony} from './ceremony.js?v=16f5bd08bc3c2770';
 
 // Deliberately memory-only: no persona, question, workflow, or browser storage.
 export function createPrivateCasting({transport=api,mount=mountJourneyCeremony}={}){

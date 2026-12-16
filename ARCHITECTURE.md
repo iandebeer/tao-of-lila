@@ -486,7 +486,7 @@ only the footer control depends on whether the current tile has a vortex.
 
 ### Preview release resets
 
-`Persistence.PreviewReset` is preview maintenance in the persistence shell.
+`Persistence.Postgres.resetPreviewActivities` is preview maintenance in the persistence shell.
 `LEELA_PREVIEW_ACTIVITY_RESET` explicitly opts a release into a single reset.
 The executable refuses this option outside preview mode; the operation itself
 also requires database `leela_preview`. Under a transaction and advisory lock,

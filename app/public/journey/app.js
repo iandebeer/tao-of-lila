@@ -1,22 +1,22 @@
-import {tilePictogram} from './pictograms.js?v=2b58cde4d825e8a4';
-import {createExperience,companions,icon,returningBookshop} from './experience.js?v=2b58cde4d825e8a4';
-import {diaryCover,installDiaryGestures,latestReading,diarySelection} from './diary.js?v=2b58cde4d825e8a4';
-import {horizontalFlip} from './card-shell.js?v=2b58cde4d825e8a4';
-import {appPath,previewPrefix} from './paths.js?v=2b58cde4d825e8a4';
-import {createPrivateCasting} from './private-casting.js?v=2b58cde4d825e8a4';
-import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=2b58cde4d825e8a4';
-import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=2b58cde4d825e8a4';
-import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=2b58cde4d825e8a4';
-import {localStateField} from './local-field.js?v=2b58cde4d825e8a4';
-import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail,lineFigure} from './state-viewer.js?v=2b58cde4d825e8a4';
-import {api} from './api.js?v=2b58cde4d825e8a4';
-import {createInterpretationFlow} from './interpretation-flow.js?v=2b58cde4d825e8a4';
-import {journey,preview,scenario} from './service.js?v=2b58cde4d825e8a4';
-import {scenarios} from './demo.js?v=2b58cde4d825e8a4';
-import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=2b58cde4d825e8a4';
-import {mountJourneyCeremony} from './ceremony.js?v=2b58cde4d825e8a4';
-import {bindMonk,composer,guide,stalks} from './monk.js?v=2b58cde4d825e8a4';
-import {bookPrompt,panelCount,prologue,bookCover,bookSpread,castPanel,installBookTurns} from './bookshop.js?v=2b58cde4d825e8a4';
+import {tilePictogram} from './pictograms.js?v=16f5bd08bc3c2770';
+import {createExperience,companions,icon,returningBookshop} from './experience.js?v=16f5bd08bc3c2770';
+import {diaryCover,installDiaryGestures,latestReading,diarySelection} from './diary.js?v=16f5bd08bc3c2770';
+import {horizontalFlip} from './card-shell.js?v=16f5bd08bc3c2770';
+import {appPath,previewPrefix} from './paths.js?v=16f5bd08bc3c2770';
+import {createPrivateCasting} from './private-casting.js?v=16f5bd08bc3c2770';
+import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=16f5bd08bc3c2770';
+import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=16f5bd08bc3c2770';
+import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=16f5bd08bc3c2770';
+import {localStateField} from './local-field.js?v=16f5bd08bc3c2770';
+import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail,lineFigure} from './state-viewer.js?v=16f5bd08bc3c2770';
+import {api} from './api.js?v=16f5bd08bc3c2770';
+import {createInterpretationFlow} from './interpretation-flow.js?v=16f5bd08bc3c2770';
+import {journey,preview,scenario} from './service.js?v=16f5bd08bc3c2770';
+import {scenarios} from './demo.js?v=16f5bd08bc3c2770';
+import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=16f5bd08bc3c2770';
+import {mountJourneyCeremony} from './ceremony.js?v=16f5bd08bc3c2770';
+import {bindMonk,composer,guide,stalks} from './monk.js?v=16f5bd08bc3c2770';
+import {bookPrompt,panelCount,prologue,bookCover,bookSpread,castPanel,installBookTurns} from './bookshop.js?v=16f5bd08bc3c2770';
 const main=document.querySelector('main'), nav=document.querySelector('#navigation'), status=document.querySelector('#status');
 const interpretationFlow=createInterpretationFlow(journey);
 const privateCasting=createPrivateCasting();
@@ -342,12 +342,12 @@ function go(route=stage()){
   location.hash=route;render();
 }
 function loadStateInfo(){
-  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=2b58cde4d825e8a4':appPath('/state-views'))
+  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=16f5bd08bc3c2770':appPath('/state-views'))
     .then(response=>{if(response.ok===false)throw Error('Tile references could not be loaded. Please reload to retry.');return response.json();})
     .then(catalog=>{stateCatalog=catalog;return catalog;})
     .catch(error=>{stateCatalogPromise=null;throw error;}));
 }
-async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=2b58cde4d825e8a4').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
+async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=16f5bd08bc3c2770').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
 async function command(action,text=null,visual=null){sync(await journey.command(action,text,visual));}
 function saveLabel(text){const node=document.querySelector('#save-state');if(node)node.textContent=text;}
 function showError(error){if(error.staleSession)return;const node=document.querySelector('#form-error')||status;node.textContent=error.message;node.classList.add('error');saveLabel('Not saved yet. Your writing is still here; retry before leaving.');}
@@ -486,10 +486,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&(data||dir
 installStateViewer({preview,loadCatalog:loadStateInfo,getPersonaName:selectedPersonaName,getEncounter:()=>data?encounter():null,getLeelaControls:id=>data?experience.tileControls(id):null});
 await loadAssets();
 if(previewPrefix){
-  try{const response=await fetch('./bookshop-reading.json?v=2b58cde4d825e8a4');if(!response.ok)throw Error('Reading summaries unavailable');bookSummaries=await response.json();}
+  try{const response=await fetch('./bookshop-reading.json?v=16f5bd08bc3c2770');if(!response.ok)throw Error('Reading summaries unavailable');bookSummaries=await response.json();}
   catch{status.textContent='Reading summaries could not be loaded. Reload to retry.';}
 }
-try{labels=await fetch('./hexagram-labels.json?v=2b58cde4d825e8a4').then(r=>r.json());}catch{}
+try{labels=await fetch('./hexagram-labels.json?v=16f5bd08bc3c2770').then(r=>r.json());}catch{}
 render();
 if(!preview&&api.authenticated){
   const resumeRoute=location.hash.slice(1);
