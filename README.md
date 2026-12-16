@@ -576,7 +576,12 @@ icon. Illustrated cards lead the flow: Leela → casting → primary hexagram �
 Leela. Swipe left for the reverse and right for artwork; use Left/Right Arrow,
 Enter, or double-click on desktop. Reverse content scrolls vertically. Browsing
 arrows explore all 72 tiles without changing position or unlocking a tile; the
-small home icon returns directly to the actual position. Monk and diary icons
+small home icon returns directly to the actual position. A tile stays unlocked
+after landing on it, including a snake/ladder origin visited before its immediate
+transition. Its footer lock becomes a yarrow-stalk casting icon; on an older
+visited tile that icon returns to the current position before casting. Unvisited
+tiles cannot start a casting. The same icon resumes pending castings or opens
+the saved hexagram. Monk and diary icons
 open independent spaces and restore the card and side on return.
 
 ### Bookshop and independent diaries
@@ -629,3 +634,9 @@ On **Your diaries**, **Remove diary** asks for confirmation before sending
 delete the persona, its journey, entries, readings and audit snapshots in one
 transaction. The response is the deleted ID. Account and usage totals remain.
 The existing `DELETE /personas/{personaId}` still archives the persona.
+
+The card fronts show vortexes only at the 20 outgoing snake/ladder origins in
+the existing Leela board map. Tiles 1–9 have no outgoing vortex. Incoming links
+(such as 63 → 2 and 55 → 3) remain available on the reverse as reference text.
+The original WebP files are unchanged; native footer paint and accessible controls
+replace their static locks and bidirectional printed marks.

@@ -24,6 +24,10 @@ try{
  for(let n=1;n<=72;n++){
    await page.getByRole('button',{name:'Next Leela tile',exact:true}).click();
    await page.locator(`[data-card="leela-${n}"]`).waitFor();
+   assert.equal(await page.locator('.leela-lock-control').count(),1,'unvisited tile remains locked');
+   assert.equal(await page.locator('.leela-cast-control').count(),0,'locked tile offers no casting');
+   if(n<=9)assert.equal(await page.locator('.leela-vortex').count(),0,'first-row arrivals are not outgoing vortexes');
+   if([2,10].includes(n)){await page.locator('[data-card-front] img').evaluate(img=>img.decode());await page.screenshot({path:`/tmp/leela-footer-${n}-locked.png`,fullPage:true});}
  }
  assert.equal((await api('/journey-session')).game.gameCurrentState.stateId,0);
  assert.equal(await page.getByRole('button',{name:'Next Leela tile'}).count(),0);
@@ -66,6 +70,14 @@ try{
  await page.locator('[data-action="board-move"]').click();
  await page.waitForURL('**/#tile');await page.locator('main[aria-busy="false"]').waitFor();
  data=await api('/journey-session');assert.equal(data.game.gameCurrentState.stateId,amount);
+ if(amount){
+   assert.equal(await page.locator('.leela-lock-control').count(),0,'landing removes the visible lock');
+   assert.equal(await page.locator('.leela-cast-control').count(),1,'casting icon replaces the lock');
+   assert.equal((await page.locator('.leela-cast-control').textContent()).trim(),'','casting control has an accessible name without a text button');
+   await page.locator('[data-card-front] img').evaluate(img=>img.decode());await page.screenshot({path:'/tmp/leela-footer-current-unlocked.png',fullPage:true});
+   await page.reload();await page.locator('.leela-cast-control').waitFor();
+   assert.equal(await page.locator('.leela-lock-control').count(),0,'visited tile stays unlocked after reload');
+ }
  const duplicate=await page.request.post(base+'/journey-session',{headers:{Authorization:`Bearer ${token}`},data:{expectedRevision:data.workflow.workflowRevision,commandPersonaId:p.personaId,commandAction:'acknowledge'}});assert.equal(duplicate.status(),409);
  await page.getByRole('button',{name:'Begin casting',exact:true}).click();await page.locator('#scene').waitFor();
  await page.goto(base+'/journey/#bookshelf');

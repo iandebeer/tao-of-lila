@@ -1,7 +1,8 @@
-import {setArtwork,responsiveArtwork} from './art-assets.js?v=ed545d7d7550ae18';
-import {appPath} from './paths.js?v=ed545d7d7550ae18';
-import {cardShell,installCardGestures} from './card-shell.js?v=ed545d7d7550ae18';
-import {esc,paragraphs,createParagraphRenderer} from './text.js?v=ed545d7d7550ae18';
+import {leelaFooterArt} from './leela-footer-art.js?v=add30b651a088dae';
+import {setArtwork,responsiveArtwork} from './art-assets.js?v=add30b651a088dae';
+import {appPath} from './paths.js?v=add30b651a088dae';
+import {cardShell,installCardGestures} from './card-shell.js?v=add30b651a088dae';
+import {esc,paragraphs,createParagraphRenderer} from './text.js?v=add30b651a088dae';
 
 export function safeAsset(path){return typeof path==='string' && /^\/assets\/[a-zA-Z0-9_./-]+$/.test(path) && !path.includes('..')?path:null;}
 export function imageMarkup(path,alt){const safe=safeAsset(path);return safe?`<img class="state-art" src="${esc(appPath(safe))}" alt="${esc(alt)}" loading="lazy">`:'';}
@@ -74,15 +75,32 @@ function encounterText(context,part){
   if(!context?.interpretation)return '';
   return `<section><p class="eyebrow">Saved interpretation</p>${interpretationMarkup(context.interpretation[part]||context.interpretation.context)}</section>`;
 }
-export function leelaCard(catalog,id,context=null){
+const stalkIcon='<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m7 27 7-23M12 28l5-24M17 28l3-24M22 27l1-22M5 12l22 5M5 17l21 5"/></svg>';
+const lockIcon='<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="14" width="18" height="15" rx="2"/><path d="M11 14V9a5 5 0 0 1 10 0v5M16 20v4"/></svg>';
+export function leelaFront(catalog,id,title,controls=null){
+  const view=stateById(catalog,id),image=cardImage(deckAssets.states?.[id]||view?.visualIdentity.imageAsset,title);
+  if(!image)return `<div class="card-front-reference"><h2>${esc(title)}</h2><p>Approved artwork unavailable</p></div>`;
+  const relations=referenceTransitions(catalog,id),paired=relations.length>0,transition=view?.traditionalReference?.transition;
+  // Footer glyphs in the supplied artwork are static (including incoming snake
+  // tails). Cover only those glyphs; live controls never come from image pixels.
+  const paperId=`leela-paper-${id}`,paint=leelaFooterArt[id]||{paper:'#fed8a2'};
+  const [cx,cy,r]=paint.printedPortal||[239,529,47];
+  const [lx,ly,lw,lh]=paint.printedLock||[paired?79:144,495,72,60];
+  const [dx,dy,dw,dh]=paint.printedDivider||[165,505,9,48];
+  const mask=`<svg class="leela-footer-mask" viewBox="0 0 360 594" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="${paperId}-feather"><feGaussianBlur stdDeviation="1.8"/></filter><filter id="${paperId}-grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch" result="noise"/><feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.6 0 0 0 0 0.45 0 0 0 0 0.25 0 0 0 .09 0" result="grain"/><feBlend in="SourceGraphic" in2="grain" mode="multiply"/></filter><mask id="${paperId}-mask"><g filter="url(#${paperId}-feather)"><rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="8" fill="white"/>${paired?`<circle cx="${cx}" cy="${cy}" r="${r+3}" fill="white"/><rect x="${dx}" y="${dy}" width="${dw}" height="${dh}" rx="2" fill="white"/>`:''}</g></mask></defs><rect x="0" y="465" width="360" height="129" fill="${paint.paper}" filter="url(#${paperId}-grain)" mask="url(#${paperId}-mask)"/></svg>`;
+  const control=controls?.unlocked?`<button type="button" class="leela-cast-control" data-action="${esc(controls.action)}" aria-label="${esc(controls.label)}" title="${esc(controls.label)}">${stalkIcon}</button>`:controls?`<span class="leela-lock-control" role="img" aria-label="Locked tile">${lockIcon}</span>`:'';
+  const vortex=transition?`<button type="button" class="leela-vortex ${transition.transitionType}" style="left:${cx/3.6}%;top:${(cy-r)/5.94}%;width:${2*r/3.6}%;height:${2*r/5.94}%" data-view-state="${transition.destination}" aria-label="${transition.transitionType==='snake'?'Snake':'Ladder'} vortex from ${id} to ${transition.destination}. Explore destination" title="${transition.transitionType==='snake'?'Snake':'Ladder'}: ${id} → ${transition.destination}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#4d285e" stroke="#bd9149" stroke-width="2"/><path d="M31 7c25 0 31 35 9 42C21 56 10 32 25 23c12-7 24 8 15 17-7 7-17-3-10-8" fill="none" stroke="#e8bd68" stroke-width="2" opacity=".8"/></svg><span>${transition.transitionType==='snake'?'↓':'↑'} ${transition.destination}</span></button>`:'';
+  return `<div class="leela-illustrated-front ${transition?'outgoing-footer':''}">${image}${mask}<div class="leela-live-footer">${control}${vortex}</div></div>`;
+}
+export function leelaCard(catalog,id,context=null,controls=null){
   const view=stateById(catalog,id);if(!view)return '<p role="status">Loading tile…</p>';
   const title=`${id} · ${view.identity.stateName}`;
-  return cardShell({id:`leela-${id}`,title,front:cardImage(deckAssets.states?.[id]||view.visualIdentity.imageAsset,title)||`<div class="card-front-reference"><h2>${esc(title)}</h2><p>Approved artwork unavailable</p></div>`,back:encounterText(context,'context')+leelaReferenceMarkup(catalog,id,{},context?.persona).replace('id="state-view-title"','')});
+  return cardShell({id:`leela-${id}`,title,front:leelaFront(catalog,id,title,controls),back:encounterText(context,'context')+leelaReferenceMarkup(catalog,id,{},context?.persona).replace('id="state-view-title"','')});
 }
-export function leelaMarkup(catalog,id,transition={},personaName=''){
+export function leelaMarkup(catalog,id,transition={},personaName='',controls=null){
   const view=stateById(catalog,id);if(!view)throw Error('This tile is not in the state catalogue.');
   const title=`${id} · ${view.identity.stateName}`;
-  return `<h2 class="sr-only" id="state-view-title">${esc(title)}</h2>`+cardShell({id:`leela-${id}`,title,front:cardImage(deckAssets.states?.[id]||view.visualIdentity.imageAsset,title)||`<div class="card-front-reference"><h2>${esc(title)}</h2><p>Approved artwork unavailable</p></div>`,back:'<p class="eyebrow">Reference text</p>'+leelaReferenceMarkup(catalog,id,transition,personaName).replace('id="state-view-title"','')});
+  return `<h2 class="sr-only" id="state-view-title">${esc(title)}</h2>`+cardShell({id:`leela-${id}`,title,front:leelaFront(catalog,id,title,controls),back:'<p class="eyebrow">Reference text</p>'+leelaReferenceMarkup(catalog,id,transition,personaName).replace('id="state-view-title"','')});
 }
 const trigramButton=(t,position,bounds=null,selection=null)=>`<button type="button" data-view-trigram="${t.trigramBinary}"${selection?` data-primary="${selection.primary}" data-resulting="${selection.resulting}" data-changing="${selection.changing.join(',')}" data-role="${selection.role}"`:''}${bounds?` class="card-trigram-target" style="left:${bounds[0]}%;top:${bounds[1]}%;width:${bounds[2]-bounds[0]}%;height:${bounds[3]-bounds[1]}%"`: ''} aria-label="${position} trigram: ${esc(t.naturalImage)} · ${esc(t.trigramPinyin)}"><span class="${bounds?'sr-only':''}"><strong>${esc(t.naturalImage)}</strong><br><span lang="zh">${esc(t.trigramChinese)}</span> · ${esc(t.trigramPinyin)}${lineFigure(t.trigramBinary,3)}</span></button>`;
 export function hexagramCard(catalog,selection,context=null){
@@ -107,10 +125,10 @@ export function changingLineMarkup(catalog,selection,context=null){
 
 // Native dialog keeps keyboard focus inside the information layer. Opening or
 // closing it never changes hashes, saves a draft, or advances the ceremony.
-export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=>'',getEncounter=()=>null}={}){
+export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=>'',getEncounter=()=>null,getLeelaControls=()=>null}={}){
   let catalogPromise,dialog,opener,request=0,currentSelection=null,activeEncounter=null;
   installCardGestures();
-  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=ed545d7d7550ae18':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
+  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=add30b651a088dae':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
   const close=()=>dialog?.close();
   document.addEventListener('click',async event=>{
     // Resolve the card's real button so text, artwork and padding all open
@@ -136,7 +154,7 @@ export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=
     try{
       const catalog=await load();if(token!==request||!dialog)return;
       const encounter=activeEncounter;
-      if(button.hasAttribute('data-view-state'))content.innerHTML=leelaMarkup(catalog,button.dataset.viewState,{type:button.dataset.transition,destination:Number(button.dataset.destination)},getPersonaName());
+      if(button.hasAttribute('data-view-state'))content.innerHTML=leelaMarkup(catalog,button.dataset.viewState,{type:button.dataset.transition,destination:Number(button.dataset.destination)},getPersonaName(),getLeelaControls(Number(button.dataset.viewState)));
       else if(button.hasAttribute('data-view-trigram')){
         // A trigram opened from the reading inherits that exact casting pair.
         currentSelection=button.hasAttribute('data-primary')?pairSelection(Number(button.dataset.primary),Number(button.dataset.resulting),(button.dataset.changing||'').split(',').filter(Boolean).map(Number),button.dataset.role):currentSelection||encounter?.selection||getEncounter()?.selection||null;

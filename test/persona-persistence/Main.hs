@@ -12,7 +12,8 @@ import Data.Time.Clock.POSIX (getPOSIXTime)
 import Database.PostgreSQL.Simple
 import Data.String (fromString)
 import qualified Database.PostgreSQL.Simple.Newtypes as PG
-import Data.Aeson (encode, Value (..), fromJSON, Result (..), object, (.=))
+import Data.Aeson.Types (parseMaybe)
+import Data.Aeson (withObject, (.:), encode, Value (..), fromJSON, Result (..), object, (.=))
 import qualified Data.Aeson.KeyMap as KM
 import Domain.Contemplation (ContemplationResponse (..), ContemplationView, ModelResult(..))
 import Domain.Game
@@ -207,6 +208,7 @@ acceptance store = do
       counts <- query c "SELECT count(*) FROM usage_events WHERE kind='move' AND event_id=?" (Only event) :: IO [Only Int]
       assert "acknowledgment records exactly one completed move" (counts==[Only 1])
     assert "transition acknowledgment survives reload" (acknowledged==reloaded)
+    assert "history retains the landed vortex origin for unlocking" (historyLanding reloaded==Just origin)
     final <- getGameView store domain player
     assert "Persona rests at the snake or ladder endpoint" (journeyCurrentStateId (gameJourney final)==target)
     assert "pending history agrees with acknowledged destination" (any (\entry -> gameEventId entry==event && gameEventToStateId entry==target) (gameHistory final))
@@ -328,3 +330,10 @@ revision (Object document) = case KM.lookup "workflow" document of
   Just value -> case fromJSON value of Success workflow -> workflowRevision workflow; _ -> error "Invalid workflow fixture"
   _ -> error "Missing workflow fixture"
 revision _ = error "Missing journey fixture"
+
+historyLanding :: Value -> Maybe Int
+historyLanding = parseMaybe (withObject "projection" (\obj -> do
+  entries <- obj .: "history"
+  case entries of
+    latest:_ -> withObject "event" (.: "landing") latest
+    _ -> fail "No history"))

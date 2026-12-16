@@ -116,6 +116,7 @@ main = do
       actual kind = [(n, SV.destination r) | n <- [1..72], Just r <- [relation n], SV.transitionType r == kind]
   assert "all ten reference ladders use the published endpoints" (actual SV.Ladder == expectedLadders)
   assert "all ten reference snakes use the published endpoints" (actual SV.Snake == expectedSnakes)
+  assert "no outgoing vortex on the first row" (all (\n -> relation n == Nothing) [1..9])
   mapM_ (\(origin, _, target) -> do
     let cast = baseline {Casting.lilaMoveSquares = 1}
     assert ("live transition matches catalogue at " <> show origin) (fmap SV.destination (relation origin) == Just target)

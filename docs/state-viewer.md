@@ -119,3 +119,43 @@ The engine now follows all ten snakes and ten ladders after a nonzero move lands
 on an origin. The movement screen distinguishes landing from final destination;
 acknowledgment saves the endpoint. Zero movement remains still. See
 [movement behavior](responsive-journey.md#live-snake-and-ladder-movement-2026-10-13).
+
+## Directed vortex controls — 16 December 2026
+
+The live engine and catalogue use the following Harish Johari 72-square board
+endpoints, cross-checked against the [published board map](https://en.quantumgame.love/guide/leela-board-72-squares.html).
+The first row (1–9) has snake arrivals but no outgoing snakes or ladders.
+
+| Ladder | Snake |
+| --- | --- |
+| 10 → 23 | 12 → 8 |
+| 17 → 69 | 16 → 4 |
+| 20 → 32 | 24 → 7 |
+| 22 → 60 | 29 → 6 |
+| 27 → 41 | 44 → 9 |
+| 28 → 50 | 52 → 35 |
+| 37 → 66 | 55 → 3 |
+| 45 → 67 | 61 → 13 |
+| 46 → 62 | 63 → 2 |
+| 54 → 68 | 72 → 51 |
+
+The old card fronts print the connection at both ends, creating an apparent
+upward vortex at a snake’s tail. Fronts now render directed native controls;
+incoming relationships remain on the reverse. A vortex control opens information
+about its destination. It never moves the persona. Landing-triggered transitions
+remain entirely engine-owned.
+
+Permanent locks are also part of the supplied raster art. Native SVG paint over
+those footer glyphs now makes locks reflect persona-specific history. Paper
+colours and printed-circle bounds in `journey/leela-footer-art.js` were sampled
+from the unchanged 360px approved cards; they have no rule semantics. No image
+is regenerated or rewritten. The yarrow icon replaces the lock on visited tiles,
+including the origin and destination of completed vortex moves. Pending moves
+and browsing do not unlock anything. On a previously visited tile, that icon
+returns to the current tile before casting. Current tiles use it to begin/resume
+a casting or reopen the saved result, with no separate Begin casting text button.
+
+Validation: `node scripts/leela-footer-test.mjs`, complete artwork hash checks,
+Cabal transition/landing-history tests, and the consolidated browser flow cover
+all 72 card footers, all 20 directed links, first-row absence, visited/pending
+states, persona isolation and icon-only casting.

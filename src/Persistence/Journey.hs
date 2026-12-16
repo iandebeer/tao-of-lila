@@ -209,7 +209,7 @@ projection connection domain user workflow = do
     , "interpretation" .= case advice of [Only (PG.Aeson value)] -> Just value; _ -> Nothing
     , "movement" .= movement
     , "questions" .= [value | Only (PG.Aeson value) <- questions]
-    , "history" .= [value | Only (PG.Aeson value) <- history]
+    , "history" .= [historyProjection value | Only (PG.Aeson value) <- history]
     , "terminal" .= False
     , "topologyAvailable" .= True
     ]
@@ -228,3 +228,11 @@ gameProjection game = case toJSON game of
       (Object fields, Just (kind, target)) -> Object
         (KM.insert "consequence" (toJSON (transitionName kind)) (KM.insert "finalStateId" (toJSON target) fields))
       (value, _) -> value
+
+-- Preserve the engine's landing as well as the final vortex destination, so
+-- visiting a transition origin unlocks it without deriving movement in JS.
+historyProjection :: Value -> Value
+historyProjection value@(Object fields) = case parseMaybe (withObject "history" (\obj -> (,) <$> obj .: "from" <*> obj .: "casting")) value of
+  Just (origin, casting) -> Object (KM.insert "landing" (toJSON (castingLanding origin casting)) fields)
+  Nothing -> value
+historyProjection value = value

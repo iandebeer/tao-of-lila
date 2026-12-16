@@ -439,3 +439,20 @@ the newest unassociated entry attaches to a completed casting. Diary content is
 excluded from the monk’s context by a server-side field whitelist. Consultation
 uses owned profile and casting facts plus explicit conversational input, behind
 persisted AI consent; it cannot invoke casting or movement.
+
+## Directed vortex footers and visited tiles
+
+The journey projection adds `history[].landing`, derived by `Engine.Game` from
+recorded casting facts. A completed encounter unlocks its recorded starting tile,
+engine landing and recorded final destination; pending encounters unlock neither
+future landing nor future destination. Current position is always unlocked.
+No schema or historical-data rewrite is needed. The renderer never calculates
+movement to discover visited tiles.
+
+`state-viewer.js` paints the live footer over static artwork glyphs, using the
+colour/bounds-only `leela-footer-art.js` metadata. Original artwork bytes remain
+unchanged. Only an outgoing transition produces a vortex on a card front; incoming
+links stay on its reference reverse. A visited card replaces its lock with the
+casting icon. Casting still belongs to the current persona position: clicking
+that icon on an earlier visited tile returns there first, without changing the
+saved position or creating a casting. Pending castings/results reuse the same slot.
