@@ -1,8 +1,8 @@
-import {castingPictogram,diaryPictogram,monkPictogram} from './pictograms.js?v=dfc7bf5dd67a78e5';
-import {esc} from './text.js?v=dfc7bf5dd67a78e5';
-import {appPath} from './paths.js?v=dfc7bf5dd67a78e5';
-import {bookPrompt,bookCover} from './bookshop.js?v=dfc7bf5dd67a78e5';
-import {personaAvatar} from './personas.js?v=dfc7bf5dd67a78e5';
+import {castingPictogram,diaryPictogram,monkPictogram} from './pictograms.js?v=cc22369743d76424';
+import {esc} from './text.js?v=cc22369743d76424';
+import {appPath} from './paths.js?v=cc22369743d76424';
+import {bookPrompt,bookCover} from './bookshop.js?v=cc22369743d76424';
+import {personaAvatar} from './personas.js?v=cc22369743d76424';
 
 const symbols={casting:'<path d="m7 27 7-23M12 28l5-24M17 28l3-24M22 27l1-22M5 12l22 5M5 17l21 5"/>',monk:'<path d="M4 4h24v17H15l-8 7v-7H4z"/>',diary:'<path d="M7 3h20v26H7zM11 3v26M17 3v12l3-2 3 2V3"/>',back:'<path d="m13 7-9 9 9 9M4 16h24"/>',home:'<path d="m5 16 11-11 11 11M9 13v14h14V13"/>',export:'<path d="M16 22V3m-7 7 7-7 7 7M5 19v10h22V19"/>',print:'<path d="M9 10V3h14v7M9 23H4V11h24v12h-5M9 19h14v10H9z"/>',edit:'<path d="m5 22 16-17 6 6-17 16-6 1z"/>',plus:'<path d="M16 5v22M5 16h22"/>',trash:'<path d="M5 8h22M12 8V3h8v5M8 8l2 21h12l2-21M14 13v10M19 13v10"/>'};
 export const icon=(action,label,symbol=action,extra='')=>`<button type="button" class="quiet-icon" data-action="${action}" aria-label="${esc(label)}" title="${esc(label)}" ${extra}>${symbol==='casting'?castingPictogram:`<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">${symbols[symbol]||symbols.diary}</svg>`}</button>`;
