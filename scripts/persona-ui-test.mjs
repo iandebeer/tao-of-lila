@@ -14,10 +14,15 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
   let selected=null, savedBody=null, generated=0;
   const events={};
   const node=selector=>{
-    if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',value:'',dataset:{},setAttribute(){},querySelector:child=>node(child),showModal(){this.open=true;},close(){this.open=false;},remove(){},handlers:{},classList:{add(){}},focus(){},replaceChildren(){},addEventListener(type,fn){this.handlers[type]=fn;}});
+    if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',value:'',dataset:{},setAttribute(){},querySelectorAll:()=>[],querySelector:child=>node(child),showModal(){this.open=true;},close(){this.open=false;},remove(){},handlers:{},classList:{add(){}},focus(){},replaceChildren(){},addEventListener(type,fn){this.handlers[type]=fn;}});
     return nodes.get(selector);
   };
   const document={createElement:()=>node('perspective-dialog'),body:{dataset:{},append(){}},querySelector:node,querySelectorAll(selector){
+    if(selector==='[data-remove-diary]')return people.map(p=>{
+      const button=node('remove-'+p.personaId);
+      button.dataset.removeDiary=String(p.personaId);
+      return button;
+    });
     if(selector==='[data-persona]')return people.filter(p=>node('main').innerHTML.includes(`data-persona="${p.personaId}"`)).map(p=>{const button=node(`select-${p.personaId}`);button.dataset={persona:String(p.personaId)};return button;});
     return [];
   },addEventListener(type,handler){events[type]=handler;}};
@@ -25,7 +30,12 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
   const projection={workflow:{workflowStage:'question',workflowQuestion:'',workflowJournal:''},history:[],game:{gameJourney:{journeyPersonaId:1}},previousState:null,fromState:null};
   const api={get authenticated(){return authenticated;},async authenticate(kind){requests.push(kind);authenticated=true;},async request(path,method,body){
     requests.push(`${method||'GET'} ${path}`);
-    if(path==='/personas'&&method==='POST'){assert.equal(body.draftAttributes.find(a=>a.attributeName==='age').attributeValue,45);assert.equal(body.draftAttributes.find(a=>a.attributeName==='historicalPeriod').attributeValue,'Renaissance (c. 1400–1600, Europe)');savedBody=body;const p={personaId:people.length+1,personaName:body.draftName,personaThemes:[]};people.push(p);return p;}
+    if(path==='/personas/1/diary'&&method==='DELETE'){
+      if(avatarMode==='unaccepted')throw Error('Delete failed');
+      people.splice(0,1);
+      return 1;
+    }
+    if(path==='/personas'&&method==='POST'){assert.equal(body.draftAttributes.find(a=>a.attributeName==='age').attributeValue,45);assert.equal(body.draftAttributes.find(a=>a.attributeName==='historicalPeriod').attributeValue,'Renaissance (c. 1400–1600, Europe)');savedBody=body;const p={personaId:count+1,personaName:body.draftName,personaThemes:[]};people.push(p);return p;}
     if(path==='/personas/avatar'){generated++;if(avatarMode==='fail')throw Error('Generation unavailable');return {avatarDescription:'Generated portrait',avatarAsset:'data:image/png;base64,'+(generated===1?'AAAA':'BBBB')};}
     if(path==='/account-preferences')return {readingAIConsent:false};
     if(path==='/personas')return people;
@@ -36,7 +46,7 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
   const journey={clear(){},async load(){assert.ok(selected,'persona selected before loading game');return {...projection,game:{gameJourney:{journeyPersonaId:selected}}};}};
   let hash=`#${mode}`;
   const location={get hash(){return hash;},set hash(value){hash=value.startsWith('#')?value:`#${value}`;},search:''};
-  const context=vm.createContext({diaryCover,installDiaryGestures:()=>()=>{},latestReading,horizontalFlip,aiDisclosure,appPath:p=>p,createPrivateCasting:()=>({active:false,clear(){}}),availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar,splashMarkup,bindSplashTerms,document,api,journey,createInterpretationFlow,queueMicrotask,personaFieldsMarkup,bindPersonaFields,readPersonaFields,personaAttributesSummary,installStateViewer:()=>{},localStateField:()=>'',stateControl:()=>'',hexControl:()=>'',preview:false,scenario:'',scenarios:[],location,window:{scrollTo(){}},addEventListener(){},loadAssets:async()=>{},fetch:async()=>({json:async()=>({})}),setTimeout,clearTimeout,esc:String,label:()=>'',action:()=>'',questionDisplay:()=>'',hexagram:()=>'',reading:()=>'',movement:()=>'',movementDerivation:()=>'',artwork:()=>''});
+  const context=vm.createContext({previewPrefix:'',installBookTurns:()=>()=>{},diaryCover,installDiaryGestures:()=>()=>{},latestReading,horizontalFlip,aiDisclosure,appPath:p=>p,createPrivateCasting:()=>({active:false,clear(){}}),availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar,splashMarkup,bindSplashTerms,document,api,journey,createInterpretationFlow,queueMicrotask,personaFieldsMarkup,bindPersonaFields,readPersonaFields,personaAttributesSummary,installStateViewer:()=>{},localStateField:()=>'',stateControl:()=>'',hexControl:()=>'',preview:false,scenario:'',scenarios:[],location,window:{scrollTo(){}},addEventListener(){},loadAssets:async()=>{},fetch:async()=>({json:async()=>({})}),setTimeout,clearTimeout,esc:String,label:()=>'',action:()=>'',questionDisplay:()=>'',hexagram:()=>'',reading:()=>'',movement:()=>'',movementDerivation:()=>'',artwork:()=>''});
   await vm.runInContext(`(async()=>{${source}\n})()`,context);
   node('#auth').handlers.submit({preventDefault(){},target:{username:{value:'test-player'},password:{value:'test-password'},email:{value:'test@example.invalid'},ai:{checked:false}}});
   await new Promise(resolve=>setImmediate(resolve));
@@ -49,6 +59,19 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
     assert.match(node('main').innerHTML,/New diary/);
     if(count===1){assert.equal(selected,1);assert.match(node('main').innerHTML,/selected/);}
     else {assert.equal(selected,null);assert.match(node('main').innerHTML,/Your diaries/);}
+    if(count===2){
+      const remove=node('remove-1').handlers.click;
+      context.window.confirm=message=>{assert.match(message,/Existing 1.*diary/);return false;};
+      remove();
+      assert(!requests.some(r=>r.startsWith('DELETE')));
+      assert.match(node('main').innerHTML,/data-remove-diary="1"/);
+      context.window.confirm=()=>true;
+      remove();
+      await new Promise(resolve=>setImmediate(resolve));
+      assert.equal(requests.at(-1),'DELETE /personas/1/diary');
+      assert.equal(node('main').innerHTML.includes('data-remove-diary="1"'),avatarMode==='unaccepted');
+      assert.match(node('main').innerHTML,/data-remove-diary="2"/);
+    }
     await node(`select-${count}`).handlers.click();
     assert.equal(selected,count,'Continue Journey selects the requested existing persona');
     assert.equal(context.location.hash,'#diary-cover');
@@ -81,7 +104,7 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
   node('#persona-form').handlers.submit({preventDefault(){}});
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(context.location.hash,'#diary-cover');
-  assert.equal(people.length,count+1);
+  assert.equal(people.length,count+1-(avatarMode==='regenerate'?1:0));
   assert.equal(selected,count+1);
   assert.equal(savedBody.draftAttributes.find(a=>a.attributeName==='place').attributeValue,'Florence');
   assert.equal(savedBody.draftDescription,'A patient observer');

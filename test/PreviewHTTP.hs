@@ -3,6 +3,7 @@ module PreviewHTTP (checkPreviewHTTP) where
 
 import API.Preview (previewRouter)
 import qualified API.Server as API
+import Data.IORef (newIORef, atomicModifyIORef')
 import Control.Monad (unless)
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as TE
@@ -49,4 +50,9 @@ checkPreviewHTTP = do
   mapM_ (\path -> check realApp defaultRequest {pathInfo="preview":path} status401)
     [["game"],["personas"],["journey-session"],["account-preferences"]]
   check realApp defaultRequest {pathInfo=["preview","game","casting","new"],requestMethod="POST"} status401
+  body <- newIORef "{\"scene\":\"The bell\",\"question\":\"Who is there?\"}"
+  let guarded = previewRouter (API.monkRouter (newStore "") Nothing downstream)
+  check guarded defaultRequest {pathInfo=["preview","monk"],requestMethod="POST",
+    requestHeaders=[("Content-Type","application/json")],
+    requestBody=atomicModifyIORef' body (\chunk -> ("",chunk))} status401
   putStrLn "ok - public preview entry and assets, normal account authentication, prefix isolation and no-index/no-store"

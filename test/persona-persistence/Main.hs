@@ -260,6 +260,20 @@ acceptance store = do
   assert "book entries cannot be edited across personas" (case forbidden of Left (Conflict _) -> True; _ -> False)
   retry <- try (send linesDone "result" Nothing Nothing) :: IO (Either StoreError Value)
   assert "retry cannot create a duplicate book entry" (case retry of Left (Conflict _) -> True; _ -> False)
+  let diaryId = personaId writer
+  _ <- P.selectPersona store owner (authToken loggedIn) diaryId
+  deniedDelete <- try (P.deleteDiary store (User 999 "unrelated" Nothing) diaryId) :: IO (Either StoreError Int)
+  assert "another player cannot remove the diary" (case deniedDelete of Left (NotFound _) -> True; _ -> False)
+  _ <- P.deleteDiary store owner diaryId
+  remaining <- P.listPersonas store owner
+  assert "deleted diary is absent even from archived personas" (all ((/= diaryId) . personaId) remaining)
+  session <- authenticate store (authToken loggedIn)
+  assert "deletion clears selection without signing out" (userPersonaId session == Nothing)
+  unchanged <- J.getJourney store domain ub
+  assert "deletion preserves sibling diary" (unchanged == sibling)
+  withStore store $ \c -> do
+    [Only gone] <- query c "SELECT NOT EXISTS (SELECT FROM game_events WHERE id=?) AND NOT EXISTS (SELECT FROM game_sessions WHERE persona_id=?) AND NOT EXISTS (SELECT FROM persona_audit WHERE persona_id=?) AND NOT EXISTS (SELECT FROM journey_workflows WHERE persona_id=?) AND NOT EXISTS (SELECT FROM persona_questions WHERE persona_id=?)" (eventId,diaryId,diaryId,diaryId,diaryId)
+    assert "diary content and history removed" gone
   -- Exercise the disposable development reset, not a legacy data migration.
   withStore store $ \c -> do
     _ <- execute_ c "ALTER TABLE journey_workflows ADD COLUMN user_id INTEGER"

@@ -586,9 +586,25 @@ and a single-leaf diary. New personas enter through the prologue. Existing
 personas can resume their journey or reopen a dated entry from the ribbon.
 The canonical prompt is “I am before I become what I was.”
 
+The preview-only `POST /preview/monk` accepts an authenticated JSON request
+with `scene` (up to 2,400 characters) and `question` (up to 600). It returns
+an `answer` using the existing OpenAI configuration and AI reading consent.
+The browser sends public scene details and, for a follow-up, the preceding
+exchange. It excludes diary notes, reflections and profile fields. Exchanges
+are temporary, with provider storage disabled. Scripted introductions work
+without AI and the browser remembers them per persona.
+
 The authenticated `POST /journey-session` command accepts `tile-note` for
 the current pre-cast draft and `entry-note` or `entry-reflection` with
 `commandVisual: {"eventId": ...}` for an owned entry. Commands use the
 existing persona and revision checks. The cast note snapshot remains fixed
 when an entry is edited. The engine currently permits first landings on
 tiles 1–7, including a stay on tile 1 for zero movement.
+
+### Removing a diary
+
+On **Your diaries**, **Remove diary** asks for confirmation before sending
+`DELETE /personas/{personaId}/diary`. The authenticated owner can permanently
+delete the persona, its journey, entries, readings and audit snapshots in one
+transaction. The response is the deleted ID. Account and usage totals remain.
+The existing `DELETE /personas/{personaId}` still archives the persona.

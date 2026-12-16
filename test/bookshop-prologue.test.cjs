@@ -45,3 +45,45 @@ test('speaker tails, selectable text and narrow-screen overflow are defined',asy
   assert.match(css,/\.bubble-art::before/);
   assert.match(css,/\.bubble-after::before/);
 });
+
+test('Bookshop arrows and horizontal swipes follow reading order',async()=>{
+  const {prologue,installBookTurns,panelCount}=await book;
+  assert.doesNotMatch(prologue(0,''),/Bookshop ·|data-book-page="-1"/);
+  assert.match(prologue(1,''),/aria-label="Previous page">←/);
+  assert.match(prologue(1,''),/aria-label="Next page">→/);
+  assert.match(prologue(8,''),/disabled>→/);
+  assert.doesNotMatch(prologue(panelCount-1,''),/data-book-page="1"/);
+  const surface=new EventTarget(), turns=[];
+  surface.matches=selector=>selector==='.bookshop-comic';
+  surface.closest=()=>null;
+  surface.querySelector=selector=>({click:()=>turns.push(selector)});
+  const dispose=installBookTurns({querySelector:()=>surface},()=>assert.fail('Diary turn'));
+  function swipe(clientX,clientY){
+    surface.dispatchEvent(Object.assign(new Event('touchstart'),{touches:[{clientX:150,clientY:100}]}));
+    surface.dispatchEvent(Object.assign(new Event('touchend'),{changedTouches:[{clientX,clientY}]}));
+  }
+  swipe(35,102);
+  swipe(250,105);
+  swipe(80,300);
+  dispose();
+  swipe(35,102);
+  assert.deepEqual(turns,['[data-book-page="1"]:enabled','[data-book-page="-1"]:enabled']);
+});
+
+test('each scene places the question bubble between the illustration and controls',async()=>{
+  const {panelCount,prologue}=await book;
+  for(let i=0;i<panelCount;i++){
+    const page=prologue(i,'',true);
+    assert.match(page,/comic-caption[\s\S]*<figure[\s\S]*<\/figure>[\s\S]*monk-form[\s\S]*pilgrim bubble-before[\s\S]*<textarea[\s\S]*Ask the monk[\s\S]*book-navigation/);
+  }
+  assert.match(prologue(10,'',false),/monk-guide[\s\S]*yarrow stalks/);
+  assert.match(prologue(5,'',true),/data-scene="[^"]*Ponder/);
+});
+
+test('the monk answers in plain text, with a follow-up and no shortcut past a required choice',async()=>{
+  const {answerPage}=await import('../app/public/journey/monk.js');
+  const html=answerPage('<question>','<script>','', 'A bell');
+  assert.match(html,/&lt;question&gt;[\s\S]*06-monk-replies.webp[\s\S]*monk bubble-after[\s\S]*&lt;script&gt;[\s\S]*monk-form/);
+  assert.doesNotMatch(html,/data-book-page="1"|<script>/);
+  assert.match(answerPage('Why?','Listen.',true,'A bell'),/data-book-page="1"/);
+});

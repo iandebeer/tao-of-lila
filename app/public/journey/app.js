@@ -13,11 +13,12 @@ import {journey,preview,scenario} from './service.js?v=5da650aeb10c73c6';
 import {scenarios} from './demo.js?v=5da650aeb10c73c6';
 import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=5da650aeb10c73c6';
 import {mountJourneyCeremony} from './ceremony.js?v=5da650aeb10c73c6';
+import {bindMonk,composer,guide,stalks} from './monk.js';
 import {bookPrompt,panelCount,prologue,bookCover,bookSpread,installBookTurns} from './bookshop.js';
 const main=document.querySelector('main'), nav=document.querySelector('#navigation'), status=document.querySelector('#status');
 const interpretationFlow=createInterpretationFlow(journey);
 const privateCasting=createPrivateCasting();
-let accountAIConsent=false;
+let accountAIConsent=false, monkReturn=null;
 let personas=[], editingPersona=null, selectedPersonaId=null, acceptedAvatar=null, pendingAvatar=null, disposeSplash=()=>{},disposeDiary=()=>{};
 let stateCatalog=null, stateCatalogPromise, personaLoading=api.authenticated;
 let data=null, catalog=[], labels={}, draft='', journal='', dirty=false, timer, ceremony, ceremonyComplete=false, busy=false, queue=Promise.resolve();
@@ -64,7 +65,15 @@ function bookView(){
     : stage()==='reflection'?action('book-finish','Continue to movement')
     : stage()==='movement'?movementDerivation(w().workflowCasting.result)+action('acknowledge','Acknowledge movement')
     : action('resume','Continue journey');
-  return bookSpread({leaf,tileId,note:field('note',event?.tileNote??data.tileNote),reflection:field('reflection',event?.journal),
+  const tile=stateCatalog?.stateViews.find(s=>s.identity.stateId===Number(tileId))?.identity;
+  const reading=leaf==='notes'&&result;
+  const scene=[`Leela tile ${tileId} ${tile?.stateName||''}. ${tile?.stateDescription||''}`,
+    leaf==='notes'?bookPrompt:'',
+    reading?`Hexagram ${result.primaryKingWenNumber} ${name(result.primaryKingWenNumber)}. Changing lines: ${result.changingLines?.join(', ')||'none'}. Resulting hexagram ${result.transformedKingWenNumber}. ${bookSummaries[result.primaryKingWenNumber-1]?.join(' ')||''}`:''
+  ].join(' ');
+  const intro=reading?introduction('reading',`Your six lines form hexagram ${result.primaryKingWenNumber}, ${name(result.primaryKingWenNumber)}. Read the Image slowly. What do you recognise in it? Each changing line gives you one step in Leela.`)
+    :leaf==='tile'?introduction('tile',`This is your Leela tile, ${tile?.stateName||tileId}. Look at the picture before you turn the page. What catches your eye? You can write it down on the facing page.`):'';
+  return bookSpread({scene,intro,enabled:accountAIConsent,leaf,tileId,note:field('note',event?.tileNote??data.tileNote),reflection:field('reflection',event?.journal),
     result,summaries:bookSummaries,name:result?name(result.primaryKingWenNumber):'',status:bookEdits.size?'Changes waiting to save':'',
     bookmark:events.length>0,entry:event,previous:events[index+1],next:events[index-1],
     historical,actions:leaf==='notes'?actions:`${stateControl(tileId)}${stage()==='casting'&&!historical?action('continue-casting','Resume casting'):''}`});
@@ -100,7 +109,22 @@ function readingActions(r){
 }
 function selectedPersonaName(){return personas.find(p=>p.personaId===(data?.game?.gameJourney?.journeyPersonaId??selectedPersonaId))?.personaName||'';}
 function question(){return `<section class="narrow">${heading('An intention for this encounter','What is asking<br>for your attention?')}${context()}<form id="question-form">${preview?'':buttons(action('suggest','Use a question from the last interpretation',true))}<label for="question">${esc(selectedPersonaName()?`${selectedPersonaName()}’s question`:'Your question')} · edit or replace freely</label><textarea id="question" required placeholder="What might I understand more clearly?">${esc(draft)}</textarea><small id="save-state" class="help">${dirty?'Unsaved changes':'Changes are saved as you write.'}</small>${fieldError}${buttons('<button type="submit">Begin Casting</button>'+action('view-tile','View tile',true))}</form></section>`;}
-function casting(){const lines=w().workflowCasting.completedLines;return `<section class="ceremony-panels">${previewPrefix?`<h2 class="casting-prompt">${esc(bookPrompt)}</h2>`:''}<div class="ceremony-stage"><button type="button" class="casting-display" data-action="next" aria-label="${w().workflowCasting.result?'View saved hexagram':`Tap the stalks to cast line ${lines.length+1}`}"><svg id="scene" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yarrow stalk arrangement"></svg><span class="casting-tap-hint">${w().workflowCasting.result?'View hexagram':'Tap the stalks'}</span></button><div class="ceremony-dock"><div id="casting-lines">${castingLines()}</div><p id="caption" aria-live="polite"></p><p id="casting-status"></p>${fieldError}${buttons(action('view-tile','View tile',true)+(preview?action('skip','Preview: complete casting',true):''))}</div></div></section>`;}
+let visibleGuide;
+function introduction(kind,words){
+  const key=`leela-preview-guide-${selectedPersonaId}-${kind}`;
+  if(visibleGuide!==key){
+    try{
+      if(localStorage.getItem(key))return '';
+      localStorage.setItem(key,'seen');
+    }catch{}
+    visibleGuide=key;
+  }
+  return words;
+}
+function castingScene(){
+  return `${stalks} ${w().workflowCasting.completedLines.length} of six lines cast. ${bookPrompt}`;
+}
+function casting(){const lines=w().workflowCasting.completedLines;return `<section class="ceremony-panels">${previewPrefix?`${introduction('stalks',stalks)?guide(stalks):''}<h2 class="casting-prompt">${esc(bookPrompt)}</h2>`:''}<div class="ceremony-stage"><button type="button" class="casting-display" data-action="next" aria-label="${w().workflowCasting.result?'View saved hexagram':`Tap the stalks to cast line ${lines.length+1}`}"><svg id="scene" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yarrow stalk arrangement"></svg><span class="casting-tap-hint">${w().workflowCasting.result?'View hexagram':'Tap the stalks'}</span></button><div class="ceremony-dock"><div id="casting-lines">${castingLines()}</div><p id="caption" aria-live="polite"></p><p id="casting-status"></p>${fieldError}${buttons(action('view-tile','View tile',true)+(preview?action('skip','Preview: complete casting',true):''))}</div></div>${previewPrefix?composer(castingScene(),accountAIConsent):''}</section>`;}
 
 function interpretation(){
   const r=w().workflowCasting.result;
@@ -145,6 +169,7 @@ function openPersonaPerspective(){
 }
 function render(){
   disposeSplash();disposeDiary();
+  if(location.hash!=='#settings'&&monkReturn)monkReturn=null;
   const menu=document.querySelector('.journey-menu');if(menu)menu.open=false;
   ceremony?.dispose();ceremony=null;ceremonyComplete=false;
   let route=(location.hash.slice(1)||'splash').split('/')[0];
@@ -154,7 +179,7 @@ function render(){
   if(!data && !['private-casting','splash','login','signup','personas','create-persona','settings','bookshop'].includes(route))route='login';
   const screens={settings,diary,'diary-cover':closedDiary,'saved-reading':savedReading,'private-casting':()=>privateCasting.markup(name),personas:personaSelection,'create-persona':createPersonaScreen,splash,login:()=>auth(false),signup:()=>auth(true),progress,tile,question,casting,result:interpretation,interpretation,reflection,movement:consequence,completion:history,history,paused};
   if(previewPrefix){
-    Object.assign(screens,{bookshop:()=>prologue(bookPage,perspective),'create-persona':()=>((!editingPersona&&perspective)?`<div id="new-cover">${bookCover({personaName:'',personaAvatar:acceptedAvatar})}</div>`:'')+createPersonaScreen(),'diary-cover':()=>activePersona()?bookCover(activePersona())+buttons(action('resume','Continue journey')):personaSelection(),
+    Object.assign(screens,{bookshop:()=>prologue(bookPage,perspective,accountAIConsent),'create-persona':()=>((!editingPersona&&perspective)?`<div id="new-cover">${bookCover({personaName:'',personaAvatar:acceptedAvatar})}</div>`:'')+createPersonaScreen(),'diary-cover':()=>activePersona()?bookCover(activePersona())+buttons(action('resume','Continue journey')):personaSelection(),
       progress:bookView,tile:bookView,question:bookView,result:bookView,interpretation:bookView,reflection:bookView,movement:bookView});
     if(route==='diary'&&location.hash.includes('/'))screens.diary=bookView;
   }
@@ -163,6 +188,8 @@ function render(){
   renderPersonaOrb(route);
   nav.innerHTML=route==='private-casting'?`${action('private-exit','My Personas',true)}${action('account-settings','Account',true)}${action('logout','Log out',true)}`:data?`${preview?'':action('personas','My Personas',true)}${action('pause','Pause',true)}${action('history','History',true)}${action('account-settings','Account',true)}${action('logout','Log out',true)}`:api.authenticated?`${action('personas','My Personas',true)}${action('account-settings','Account',true)}${action('logout','Log out',true)}`:'<a href="#login">Log In</a>';
   main.innerHTML=(preview?`<div class="demo-banner">Development preview · ${esc(scenario)} · browser-only example, no account or interpretation request <label for="scenario">Example</label><select id="scenario">${scenarios.map(s=>`<option ${s===scenario?'selected':''}>${s}</option>`).join('')}</select> ${action('reset','Reset example',true)}</div>`:'')+(screens[route]||splash)();
+  if(!main.querySelector('.monk-guide'))visibleGuide=null;
+  if(previewPrefix)bindMonk(main,accountAIConsent,api.request,installBookTurns);
   disposeBook();disposeBook=installBookTurns(main,leaf=>{if(bookLeaf!==leaf){bookLeaf=leaf;render();}});
   main.querySelectorAll('[data-book-leaf]').forEach(button=>button.addEventListener('click',()=>{bookLeaf=button.dataset.bookLeaf;render();}));
   main.querySelectorAll('[data-book-page]').forEach(button=>button.addEventListener('click',()=>{bookPage=Math.max(0,Math.min(panelCount-1,bookPage+Number(button.dataset.bookPage)));render();}));
@@ -184,7 +211,17 @@ function render(){
   document.querySelector('#password-visibility')?.addEventListener('click',e=>{const input=document.querySelector('#password');const show=input.type==='password';input.type=show?'text':'password';e.currentTarget.textContent=show?'Hide password':'Show password';e.currentTarget.setAttribute('aria-pressed',String(show));});
   document.querySelector('#auth')?.addEventListener('submit',e=>{e.preventDefault();const username=e.target.username.value,password=e.target.password.value,options=route==='signup'?{authEmail:e.target.email.value.trim(),authAIConsent:e.target.ai.checked}:{};run(async()=>{if(!preview)await api.authenticate(route==='signup'?'register':'login',username,password,options);if(preview){await load();go();}else await choosePersonas();});});
   document.querySelector('#diary-description')?.addEventListener('submit',e=>{e.preventDefault();const p=activePersona(),description=document.querySelector('#inside-cover').value;run(async()=>{const saved=await api.request(`/personas/${p.personaId}`,'PUT',{draftName:p.personaName,draftDescription:description,draftContext:p.personaContext,draftAttributes:p.personaEvolvingAttributes||p.personaInitialAttributes,draftAvatar:p.personaAvatar,draftRevision:p.personaRevision});personas=personas.map(value=>value.personaId===saved.personaId?saved:value);status.textContent='Description saved.';});});
-  document.querySelector('#account-settings')?.addEventListener('submit',e=>{e.preventDefault();const consent=document.querySelector('#reading-ai').checked;run(async()=>{await api.request('/account-preferences','PUT',{readingAIConsent:consent});accountAIConsent=consent;if(data)await load();status.textContent='Preferences saved.';render();});});
+  document.querySelector('#account-settings')?.addEventListener('submit',e=>{e.preventDefault();const consent=document.querySelector('#reading-ai').checked;run(async()=>{await api.request('/account-preferences','PUT',{readingAIConsent:consent});accountAIConsent=consent;if(data)await load();status.textContent='Preferences saved.';
+    if(monkReturn){
+      const {route,text}=monkReturn;
+      monkReturn=null;
+      location.hash=route;
+      render();
+      window.addEventListener('hashchange',()=>{
+        const input=main.querySelector('.monk-form textarea');
+        if(input&&location.hash==='#'+route){input.value=text;input.focus();}
+      },{once:true});
+    }else render();});});
   bindPersonaFields(document);
   document.querySelector('#persona-form')?.addEventListener('submit',e=>{e.preventDefault();run(async()=>{
       const body=personaDraft();
@@ -227,6 +264,23 @@ function render(){
   document.querySelectorAll('[data-persona-audit]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();run(async()=>{const history=await api.request(`/personas/${link.dataset.personaAudit}/history`);const details=document.createElement('pre');details.style.whiteSpace='pre-wrap';details.textContent=JSON.stringify(history,null,2);link.replaceWith(details);});}));
   document.querySelectorAll('[data-persona]').forEach(button=>button.addEventListener('click',()=>run(async()=>{await selectPersona(button.dataset.persona);})));
   document.querySelectorAll('[data-edit-persona]').forEach(button=>button.addEventListener('click',()=>{if(busy)return;editingPersona=personas.find(p=>p.personaId===Number(button.dataset.editPersona));acceptedAvatar=editingPersona.personaAvatar;pendingAvatar=null;go('create-persona');}));
+  document.querySelectorAll('[data-remove-diary]').forEach(button=>button.addEventListener('click',()=>{
+    const id=Number(button.dataset.removeDiary);
+    const persona=personas.find(p=>p.personaId===id);
+    if(busy||!persona||!window.confirm(`Are you sure you want to permanently delete ${persona.personaName}’s diary?\n\nThis will delete the persona, all entries, readings and saved history. This cannot be undone.`))return;
+    run(async()=>{
+      await api.request(`/personas/${id}/diary`,'DELETE');
+      personas=personas.filter(p=>p.personaId!==id);
+      for(const [key,edit] of bookEdits)if(edit.persona===id)bookEdits.delete(key);
+      if(selectedPersonaId===id||data?.game?.gameJourney?.journeyPersonaId===id){
+        clearTimeout(timer);clearTimeout(bookTimer);
+        selectedPersonaId=null;data=null;dirty=false;draft='';journal='';journey.clear();
+      }
+      if(editingPersona?.personaId===id){editingPersona=null;acceptedAvatar=null;pendingAvatar=null;}
+      render();
+      status.textContent='Diary removed.';
+    });
+  }));
   document.querySelectorAll('[data-archive-persona]').forEach(button=>button.addEventListener('click',()=>run(async()=>{await api.request(`/personas/${button.dataset.archivePersona}`,'DELETE');data=null;journey.clear();await choosePersonas();})));
   for(const [id,kind] of [['question','draft'],['journal','journal']]){
     document.querySelector(`#${id}`)?.addEventListener('input',e=>{if(kind==='draft')draft=e.target.value;else journal=e.target.value;dirty=true;saveLabel('Unsaved changes');clearTimeout(timer);timer=setTimeout(()=>{void saveDraft().catch(showError);},900);});
@@ -238,7 +292,7 @@ function render(){
   if(route==='casting'){
     ceremony=mountJourneyCeremony({svg:document.querySelector('#scene'),engine:w().workflowCasting,saved:w().workflowVisual,
       advance:async previous=>{const engine=await journey.advance(previous);sync(journey.state);return engine;},
-      describe:(caption,text,label,complete)=>{document.querySelector('#caption').textContent=caption;document.querySelector('#casting-status').textContent=text;const display=document.querySelector('[data-action="next"]');display.setAttribute('aria-label',complete?'View saved hexagram':`Tap the stalks to cast line ${w().workflowCasting.completedLines.length+1}`);display.querySelector('.casting-tap-hint').textContent=complete?'View hexagram':'Tap the stalks';document.querySelector('#casting-lines').innerHTML=castingLines();ceremonyComplete=complete;window.LeelaScreenInfo?.update('casting',complete?'The six lines are complete. Tap the stalk display to view the saved hexagram. View tile returns to your Leela card.':`Tap the stalks to cast line ${w().workflowCasting.completedLines.length+1}. View tile keeps your committed lines; Continue casting resumes here.`);}
+      describe:(caption,text,label,complete)=>{document.querySelector('#caption').textContent=caption;document.querySelector('#casting-status').textContent=text;const display=document.querySelector('[data-action="next"]');display.setAttribute('aria-label',complete?'View saved hexagram':`Tap the stalks to cast line ${w().workflowCasting.completedLines.length+1}`);display.querySelector('.casting-tap-hint').textContent=complete?'View hexagram':'Tap the stalks';document.querySelector('#casting-lines').innerHTML=castingLines();ceremonyComplete=complete;const form=main.querySelector('.monk-form');if(form)form.dataset.scene=castingScene();window.LeelaScreenInfo?.update('casting',complete?'The six lines are complete. Tap the stalk display to view the saved hexagram. View tile returns to your Leela card.':`Tap the stalks to cast line ${w().workflowCasting.completedLines.length+1}. View tile keeps your committed lines; Continue casting resumes here.`);}
     });
   }
 }
@@ -337,6 +391,11 @@ document.addEventListener('click',e=>{
     if(a==='create-persona'){editingPersona=null;acceptedAvatar=null;pendingAvatar=null;if(previewPrefix){bookPage=0;perspective='';go('bookshop');}else go('create-persona');return;}
     if(a==='diary-cover'){await saveDraft();go('diary-cover');return;}
     if(a==='diary-edit'){const p=activePersona();editingPersona=p;acceptedAvatar=p.personaAvatar;go('create-persona');return;}
+    if(a==='monk-settings'){
+      await saveDraft();
+      monkReturn={route:location.hash.slice(1),text:main.querySelector('.monk-form textarea').value};
+      go('settings');return;
+    }
     if(a==='account-settings'){await saveDraft();go('settings');return;}
     if(a==='personas'){await choosePersonas();return;}
     if(a==='view-tile'){await saveDraft();go('tile');return;}
@@ -348,7 +407,7 @@ document.addEventListener('click',e=>{
     if(a==='pause'){await confirmPause();return;}
     if(a==='resume'){go();return;}
     if(a==='history'){await saveDraft();go('history');return;}
-    if(a==='logout'){await saveDraft();if(data&&stage()==='casting'){await confirmPause();if(location.hash!=='#paused')return;}privateCasting.clear();api.logout();journey.clear();data=null;dirty=false;personas=[];selectedPersonaId=null;editingPersona=null;acceptedAvatar=null;pendingAvatar=null;go('splash');return;}
+    if(a==='logout'){monkReturn=null;await saveDraft();if(data&&stage()==='casting'){await confirmPause();if(location.hash!=='#paused')return;}privateCasting.clear();api.logout();journey.clear();data=null;dirty=false;personas=[];selectedPersonaId=null;editingPersona=null;acceptedAvatar=null;pendingAvatar=null;go('splash');return;}
     if(a==='reload'){if(dirty&&!confirm('Reload the saved journey and discard your unsaved edits?'))return;await load();go();return;}
     if(a==='reset'){journey.reset();return;}
     if(a==='skip'){sync(await journey.skip());go('interpretation');return;}
@@ -359,7 +418,8 @@ document.addEventListener('click',e=>{
   });
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.querySelector('.journey-menu');if(menu?.open){menu.open=false;document.querySelector('.brand')?.focus();}}});
-addEventListener('hashchange',()=>{if(location.hash.startsWith('#diary/'))bookLeaf='notes';if(!busy)render();});
+addEventListener('hashchange',()=>{
+  if(location.hash.startsWith('#diary/'))bookLeaf='notes';if(!busy)render();});
 document.querySelector('.brand').addEventListener('click',e=>{if(busy)e.preventDefault();});
 addEventListener('beforeunload',e=>{if(dirty||busy||bookEdits.size){e.preventDefault();e.returnValue='';}});
 // Safari can restore a running page without revalidating any HTTP resources.

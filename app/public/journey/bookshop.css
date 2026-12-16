@@ -43,6 +43,8 @@
 }
 .book-navigation,.book-actions{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
 .book-navigation button,.book-actions button{font:600 .9rem/1.3 system-ui,sans-serif;padding:.6rem 1rem}
+.bookshop-comic{touch-action:pan-y pinch-zoom}
+.book-navigation [data-book-page]{font-size:1.65rem;min-width:3.5rem;min-height:44px;padding:.3rem .9rem}
 .leela-book{position:relative;aspect-ratio: .69;isolation:isolate;border:2px solid #4c2c1e;background:linear-gradient(90deg,#4e3021,#795238 6%,#68432c 95%,#4d2e1d);border-radius:12px 17px 17px 12px;padding:9px 11px 13px;box-shadow:0 3px 0 #4d3020,0 8px 18px #4b301b40}
 .leela-book.right-leaf{border-radius:17px 12px 12px 17px}
 .book-paper{position:relative;height:100%;min-height:0;overflow:hidden;background:#f8edd7;border:1px solid #c6ac87;border-radius:5px 8px 8px 5px;box-shadow:0 2px 0 #d2b78f,0 4px 0 #b99b73,0 6px 0 #d4b994;touch-action:pan-y}
@@ -75,3 +77,22 @@
 .cover-title{position:absolute;left:27%;width:48%;top:56%;color:#f4d69a;font:400 clamp(1rem,4vw,1.8rem)/1.2 Georgia,serif;text-shadow:0 1px 2px #24180e}
 body[data-journey-screen=bookshop] main,body[data-journey-screen=question] main,body[data-journey-screen=tile] main,body[data-journey-screen=interpretation] main,body[data-journey-screen=result] main,body[data-journey-screen=reflection] main{padding-top:clamp(12px,3vw,30px)}
 @media(max-width:380px){.leela-book{padding:7px 9px 11px}.book-writing{padding:12px 10px 14px 20px}.book-ribbon{left:2px}}
+
+/* A reader speaks from just outside the frame. */
+.monk-form{display:block;margin:1rem auto .5rem;width:min(100%,440px)}
+.monk-form .comic-bubble{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;margin:.6rem .2rem .45rem .8rem;padding:.6rem .75rem}
+.monk-form textarea{display:block;min-height:3.6rem;max-height:35dvh;overflow-y:auto;padding:.3rem;background:transparent;color:#30241b;border:none;font:1.1rem/1.4 Georgia,serif;resize:vertical}
+.monk-form textarea::placeholder{color:#695847;font-style:italic}
+.monk-form textarea:focus-visible{outline:2px solid #805836}
+.monk-form button{border-radius:1.4rem;padding:.4rem 1rem;min-height:44px;background:#583f2c;color:#fff9eb;font-size:.95rem}
+.monk-form small,.monk-form [role=alert]{display:block;margin-left:.8rem;font:.85rem/1.4 system-ui,sans-serif;color:#5e5145}
+.monk-form [role=alert]{color:#8b271c;font-weight:600}
+.monk-guide{display:flex;align-items:center;gap:.5rem;margin:0 auto 1rem;max-width:440px}
+.monk-guide img{width:22%;aspect-ratio:1;object-fit:cover;object-position:70% 40%;border-radius:50%;border:2px solid #62442d}
+.monk-guide .comic-bubble{margin:.25rem 0 .25rem .55rem}
+.monk-guide .comic-bubble::before{bottom:45%}
+.monk-guide .comic-bubble::after{bottom:calc(45% + 2px)}
+.monk-page{width:100%;height:100dvh;max-height:none;max-width:none;margin:0;padding:1rem 1rem max(1rem,env(safe-area-inset-bottom));border:0;background:var(--paper);overflow:auto;overscroll-behavior:contain}
+.monk-page .bubble-before{margin-bottom:.55rem}
+.monk-page .bubble-after{white-space:pre-line;text-align:start}
+body:has(.monk-page[open]){overflow:hidden}

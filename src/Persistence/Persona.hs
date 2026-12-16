@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Persistence.Persona
   ( listPersonas, getPersona, createPersona, updatePersona, selectPersona
-  , archivePersona, personaHistory, rejectTheme, recordEvidence, questionContext, loadPersona, proposeQuestion
+  , archivePersona, deleteDiary, personaHistory, rejectTheme, recordEvidence, questionContext, loadPersona, proposeQuestion
   ) where
 import Control.Exception (throwIO)
 import Data.Aeson (Value, object, (.=))
@@ -75,6 +75,19 @@ archivePersona store user ident = withStore store $ \c -> withTransaction c $ do
   _ <- execute c "UPDATE personas SET archived=TRUE,document=? WHERE id=?" (PG.Aeson new,ident)
   _ <- execute c "UPDATE auth_sessions SET persona_id=NULL WHERE persona_id=?" (Only ident)
   pure new
+
+-- Delete dependent records first, including the audit snapshots produced
+-- by their deletion. The owner lock also prevents concurrent selection.
+deleteDiary :: Store -> User -> Int -> IO Int
+deleteDiary store user ident = withStore store $ \c -> withTransaction c $ do
+  lockPersona c user ident
+  _ <- execute c "UPDATE auth_sessions SET persona_id=NULL WHERE persona_id=?" (Only ident)
+  _ <- execute c "DELETE FROM persona_questions WHERE persona_id=?" (Only ident)
+  _ <- execute c "DELETE FROM journey_workflows WHERE persona_id=?" (Only ident)
+  _ <- execute c "DELETE FROM game_sessions WHERE persona_id=?" (Only ident)
+  _ <- execute c "DELETE FROM persona_audit WHERE persona_id=?" (Only ident)
+  _ <- execute c "DELETE FROM personas WHERE id=? AND player_id=?" (ident,userId user)
+  pure ident
 
 questionContext :: Store -> DomainData -> User -> Int -> IO Value
 questionContext store domain user ident = withStore store $ \c -> do

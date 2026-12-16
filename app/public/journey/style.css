@@ -156,3 +156,5 @@ body[data-journey-screen=casting] .masthead nav,body[data-journey-screen=casting
 .movement-details{width:min(100%,32rem);margin:1rem auto}
 body:is([data-journey-screen=tile],[data-journey-screen=result],[data-journey-screen=interpretation]) footer{display:none}
 body:is([data-journey-screen=tile],[data-journey-screen=result],[data-journey-screen=interpretation]) main{padding-top:.25rem}
+
+.shelf-diary .remove-diary{color:#852d20;border-color:#ac7568;min-height:44px}

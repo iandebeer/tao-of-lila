@@ -4,7 +4,7 @@ module Main
   )
 where
 
-import API.Server (app)
+import API.Server (app, monkRouter)
 import API.Preview (previewRouter)
 import Database.PostgreSQL.Simple (query_, Only(..))
 import API.Admin (AdminConfig(..), adminRouter, validOrigin)
@@ -15,8 +15,8 @@ import qualified Data.ByteString.Char8 as B8
 import qualified Data.Text as T
 import Domain.Loading (DataLoadError (..), loadDomainData)
 import Network.Wai.Handler.Warp (run)
-import Interpretation.ContemplationModel (ContemplationModel, disabledContemplationModel)
-import Interpretation.OpenAI (OpenAIConfig (..), openAIContemplationModel)
+import Interpretation.ContemplationModel (disabledContemplationModel)
+import Interpretation.OpenAI (OpenAIConfig (..), openAIContemplationModel, openAIMonk)
 import Persistence.Postgres (migrate, newStore, withStore)
 import System.Environment (lookupEnv)
 import Text.Read (readMaybe)
@@ -45,7 +45,9 @@ main = do
             else fail "Preview refuses to migrate or use any database except leela_preview"
       migrate store
       withStore store (\connection -> installReferenceLibrary connection library)
-      model <- resolveContemplationModel
+      config <- resolveOpenAIConfig
+      model <- maybe (pure disabledContemplationModel) openAIContemplationModel config
+      monk <- if previewEnabled then traverse openAIMonk config else pure Nothing
       putStrLn ("The Tao of Leela API listening on port " <> show port)
       origin <- lookupEnv "ADMIN_ORIGIN"
       setupToken <- lookupEnv "ADMIN_SETUP_TOKEN"
@@ -55,7 +57,7 @@ main = do
         _ -> fail "ADMIN_ORIGIN must be a lowercase HTTPS origin without a path or port"
       let publicApp = app "app/public" library domain stateCatalog store model
       run port (case previewEnabled of
-        True -> previewRouter publicApp
+        True -> previewRouter (monkRouter store monk publicApp)
         False -> adminRouter admin store "app/admin" publicApp)
 
 resolvePort :: IO Int
@@ -71,8 +73,8 @@ resolveDatabaseUrl = do
   configured <- lookupEnv "DATABASE_URL"
   pure (maybe "postgresql://tao:tao@localhost:5432/tao_of_lila" id configured)
 
-resolveContemplationModel :: IO ContemplationModel
-resolveContemplationModel = do
+resolveOpenAIConfig :: IO (Maybe OpenAIConfig)
+resolveOpenAIConfig = do
   apiKey <- lookupEnv "OPENAI_API_KEY"
   modelName <- lookupEnv "OPENAI_MODEL"
   outputLimit <- lookupEnv "OPENAI_MAX_OUTPUT_TOKENS"
@@ -85,8 +87,8 @@ resolveContemplationModel = do
   cachedInputRate <- resolveIntEnv "OPENAI_CACHED_INPUT_COST_MICROS_PER_MILLION"
   outputRate <- resolveIntEnv "OPENAI_OUTPUT_COST_MICROS_PER_MILLION"
   case apiKey of
-    Nothing -> pure disabledContemplationModel
-    Just key -> openAIContemplationModel OpenAIConfig
+    Nothing -> pure Nothing
+    Just key -> pure $ Just OpenAIConfig
       { openAIApiKey = T.pack key
       , openAIModelName = T.pack (maybe "gpt-6.1-terra" id modelName)
       , openAIMaxOutputTokens = maxOutput
