@@ -1,10 +1,10 @@
 /* Scoped so supporting pages keep their own typography and layout. */
 .leela-info-bar{box-sizing:border-box;max-width:1280px;margin:0 auto;padding:.75rem clamp(1rem,3vw,2rem);text-align:left}
 .leela-brand-tools{display:flex;align-items:center;gap:.75rem;min-width:0}
-button.leela-info-button{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:44px;height:44px;min-height:44px;margin:0;padding:8px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;cursor:pointer;vertical-align:middle}
+button.leela-info-button{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:var(--persona-pictogram-size,44px);height:var(--persona-pictogram-size,44px);min-height:var(--persona-pictogram-size,44px);margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;cursor:pointer;vertical-align:middle}
 button.leela-info-button:hover{background:#80808020}
 button.leela-info-button:focus-visible,.leela-info-dialog button:focus-visible{outline:3px solid #a35b3b;outline-offset:4px}
-.leela-info-button svg{display:block;pointer-events:none}
+.leela-info-button svg{width:44px;height:44px;display:block;pointer-events:none}
 .leela-info-dialog{box-sizing:border-box;width:min(32rem,calc(100% - 2rem));max-width:32rem;max-height:calc(100dvh - 2rem);margin:auto;padding:clamp(1.25rem,4vw,2rem);border:1px solid #c8cec1;border-radius:8px;background:#fbf9f3;color:#293d35;font:1rem/1.65 system-ui,sans-serif;text-align:left;overflow:auto;overflow-wrap:anywhere}
 .leela-info-dialog::backdrop{background:#18271fcc}
 .leela-info-dialog h2{margin:0 0 1rem;color:inherit;font:normal 1.8rem/1.2 Georgia,serif;letter-spacing:normal}

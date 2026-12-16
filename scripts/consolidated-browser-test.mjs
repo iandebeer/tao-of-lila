@@ -20,32 +20,20 @@ try{
  await page.getByRole('button',{name:'Open Dao of Leela and resume your journey'}).click();
  await page.getByRole('button',{name:'Begin casting',exact:true}).waitFor();
  await page.screenshot({path:'/tmp/leela-offboard-mobile.png',fullPage:true});
- // Browse through all tiles; none of these interactions mutate position.
- for(let n=1;n<=72;n++){
-   await page.getByRole('button',{name:'Next Leela tile',exact:true}).click();
-   await page.locator(`[data-card="leela-${n}"]`).waitFor();
-   assert.equal(await page.locator('.leela-lock-control').count(),1,'unvisited tile remains locked');
-   assert.equal(await page.locator('.leela-cast-control').count(),0,'locked tile offers no casting');
-   if(n<=9)assert.equal(await page.locator('.leela-vortex').count(),0,'first-row arrivals are not outgoing vortexes');
-   if([2,10].includes(n)){await page.locator('[data-card-front] img').evaluate(img=>img.decode());await page.screenshot({path:`/tmp/leela-footer-${n}-locked.png`,fullPage:true});}
- }
+ // The tile navigation uses pictograms and gestures, without browse arrows.
+ assert.equal(await page.locator('[data-browse]').count(),0);
  assert.equal((await api('/journey-session')).game.gameCurrentState.stateId,0);
- assert.equal(await page.getByRole('button',{name:'Next Leela tile'}).count(),0);
- const surface=page.locator('[data-card-surface]');await surface.focus();await page.keyboard.press('ArrowLeft');assert.ok(await page.locator('[data-card-back]').isVisible());
- await page.keyboard.press('ArrowRight');assert.ok(await page.locator('[data-card-front]').isVisible());
- // Auxiliary page restores viewed tile and side.
- await surface.focus();await page.keyboard.press('ArrowLeft');
+ // Auxiliary pages restore the off-board starting place.
  await page.getByRole('button',{name:'Ask the Monk',exact:true}).click();
  await page.getByRole('button',{name:'Return to your place'}).click();
- assert.ok(await page.locator('[data-card="leela-72"] [data-card-back]').isVisible());
+ await page.getByRole('button',{name:'Begin casting',exact:true}).waitFor();
  await page.getByRole('button',{name:'Persona diary',exact:true}).click();
  await page.getByRole('button',{name:'New entry',exact:true}).click();
  await page.locator('[data-diary-field="question"]').fill('A private question, not sent to the monk.');
  await page.locator('[data-diary-field="reflection"]').fill('Before the first cast.');
  await page.getByRole('button',{name:'Return to your place'}).click();
- await page.locator('[data-card="leela-72"] [data-card-back]').waitFor();
+ await page.getByRole('button',{name:'Begin casting',exact:true}).waitFor();
  data=await api('/journey-session');assert.equal(data.diaryEntries[0].question,'A private question, not sent to the monk.');
- await page.getByRole('button',{name:'Return before the board'}).click();
  await page.getByRole('button',{name:'Begin casting',exact:true}).click();
  await page.locator('#scene').waitFor();
  // Use real server-owned six-line transitions to avoid animation timing in this check.
@@ -120,5 +108,5 @@ try{
  const remaining=await api('/personas');assert.equal(remaining.length,1);assert.equal(remaining[0].personaId,sibling.personaId);
  assert.deepEqual(failures,[]);
 
- console.log('PASS: returning Bookshop, off-board creation, 72 read-only tiles, both flips, exact monk/diary return, autosave, casting entry, direct and duplicate-safe die, same-day recasting, persistence, text export, mocked native sharing/print, consultation follow-ups, deletion confirmation, sibling preservation, phone and desktop rendering.');
+ console.log('PASS: returning Bookshop, off-board creation, no visible browse arrows, exact monk/diary return, autosave, casting entry, direct and duplicate-safe die, same-day recasting, persistence, text export, mocked native sharing/print, consultation follow-ups, deletion confirmation, sibling preservation, phone and desktop rendering.');
 }catch(error){console.error('PAGE',page.url(),await page.locator('body').innerText(),'ERRORS',failures);await page.screenshot({path:'/tmp/leela-browser-failure.png',fullPage:true});throw error;}finally{await browser.close();}

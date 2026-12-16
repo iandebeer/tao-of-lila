@@ -1,21 +1,22 @@
-import {createExperience,companions,icon,returningBookshop} from './experience.js?v=cfad8ae932b5089f';
-import {diaryCover,installDiaryGestures,latestReading,diarySelection} from './diary.js?v=cfad8ae932b5089f';
-import {horizontalFlip} from './card-shell.js?v=cfad8ae932b5089f';
-import {appPath,previewPrefix} from './paths.js?v=cfad8ae932b5089f';
-import {createPrivateCasting} from './private-casting.js?v=cfad8ae932b5089f';
-import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=cfad8ae932b5089f';
-import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=cfad8ae932b5089f';
-import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=cfad8ae932b5089f';
-import {localStateField} from './local-field.js?v=cfad8ae932b5089f';
-import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail,lineFigure} from './state-viewer.js?v=cfad8ae932b5089f';
-import {api} from './api.js?v=cfad8ae932b5089f';
-import {createInterpretationFlow} from './interpretation-flow.js?v=cfad8ae932b5089f';
-import {journey,preview,scenario} from './service.js?v=cfad8ae932b5089f';
-import {scenarios} from './demo.js?v=cfad8ae932b5089f';
-import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=cfad8ae932b5089f';
-import {mountJourneyCeremony} from './ceremony.js?v=cfad8ae932b5089f';
-import {bindMonk,composer,guide,stalks} from './monk.js?v=cfad8ae932b5089f';
-import {bookPrompt,panelCount,prologue,bookCover,bookSpread,castPanel,installBookTurns} from './bookshop.js?v=cfad8ae932b5089f';
+import {tilePictogram} from './pictograms.js?v=dfc7bf5dd67a78e5';
+import {createExperience,companions,icon,returningBookshop} from './experience.js?v=dfc7bf5dd67a78e5';
+import {diaryCover,installDiaryGestures,latestReading,diarySelection} from './diary.js?v=dfc7bf5dd67a78e5';
+import {horizontalFlip} from './card-shell.js?v=dfc7bf5dd67a78e5';
+import {appPath,previewPrefix} from './paths.js?v=dfc7bf5dd67a78e5';
+import {createPrivateCasting} from './private-casting.js?v=dfc7bf5dd67a78e5';
+import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=dfc7bf5dd67a78e5';
+import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=dfc7bf5dd67a78e5';
+import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=dfc7bf5dd67a78e5';
+import {localStateField} from './local-field.js?v=dfc7bf5dd67a78e5';
+import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail,lineFigure} from './state-viewer.js?v=dfc7bf5dd67a78e5';
+import {api} from './api.js?v=dfc7bf5dd67a78e5';
+import {createInterpretationFlow} from './interpretation-flow.js?v=dfc7bf5dd67a78e5';
+import {journey,preview,scenario} from './service.js?v=dfc7bf5dd67a78e5';
+import {scenarios} from './demo.js?v=dfc7bf5dd67a78e5';
+import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=dfc7bf5dd67a78e5';
+import {mountJourneyCeremony} from './ceremony.js?v=dfc7bf5dd67a78e5';
+import {bindMonk,composer,guide,stalks} from './monk.js?v=dfc7bf5dd67a78e5';
+import {bookPrompt,panelCount,prologue,bookCover,bookSpread,castPanel,installBookTurns} from './bookshop.js?v=dfc7bf5dd67a78e5';
 const main=document.querySelector('main'), nav=document.querySelector('#navigation'), status=document.querySelector('#status');
 const interpretationFlow=createInterpretationFlow(journey);
 const privateCasting=createPrivateCasting();
@@ -116,7 +117,7 @@ function auth(signup){return splashMarkup(signup);}function encounter(){
 }
 function castingLines(){const lines=w().workflowCasting?.completedLines||[];return `<div class="casting-lines" aria-label="${lines.length} of six lines cast, bottom first">${Array.from({length:6},(_,i)=>{const line=lines.find(l=>l.lineNumber===i+1);return `<div class="${line?`${line.lineValue%2?'yang':'yin'} ${line.isChanging?'changing':''}`:'uncast'}" aria-label="${line?`Line ${i+1}: ${line.lineValue} · ${esc(line.lineInterpretation)}`:`Line ${i+1}`}" ><span></span><span></span></div>`;}).join('')}</div>`;}
 function tileActions(){return experience.position()===0?`<nav class="journey-actions entry-casting" aria-label="Casting actions">${icon(experience.tileControls(0).action,experience.tileControls(0).label,'casting')}</nav>`:'';}
-function tile(){const id=experience.position();return `<section class="tile-stage" data-current-encounter="${w().workflowEventId??''}">${id?leelaCard(stateCatalog,id,null,experience.tileControls(id)):experience.offboard()}${experience.browseBar()}${tileActions()}${companions()}${fieldError}</section>`;}
+function tile(){const id=experience.position();return `<section class="tile-stage" data-current-encounter="${w().workflowEventId??''}"><nav class="tile-top-pictograms" aria-label="Screen information and persona"></nav>${id?leelaCard(stateCatalog,id,null,experience.tileControls(id)):experience.offboard()}${experience.browseBar()}${tileActions()}${companions()}${fieldError}</section>`;}
 function progress(){return tile();}
 function diePips(amount){
   const positions={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
@@ -142,7 +143,7 @@ function introduction(kind,words){
 function castingScene(){
   return `${stalks} ${w().workflowCasting.completedLines.length} of six lines cast. ${bookPrompt}`;
 }
-function casting(){const lines=w().workflowCasting.completedLines;return `<section class="ceremony-panels"><h2 class="casting-prompt">${esc(bookPrompt)}</h2><div class="ceremony-stage"><button type="button" class="casting-display" data-action="next" aria-label="${w().workflowCasting.result?'View saved hexagram':`Tap the stalks to cast line ${lines.length+1}`}"><svg id="scene" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yarrow stalk arrangement"></svg><span class="casting-tap-hint">${w().workflowCasting.result?'View hexagram':'Tap the stalks'}</span></button><div class="ceremony-dock"><div id="casting-lines">${castingLines()}</div><p id="caption" aria-live="polite"></p><p id="casting-status"></p>${fieldError}${buttons(action('view-tile','View tile',true)+(preview?action('skip','Preview: complete casting',true):''))}</div></div>${companions()}</section>`;}
+function casting(){const lines=w().workflowCasting.completedLines;return `<section class="ceremony-panels"><h2 class="casting-prompt">${esc(bookPrompt)}</h2><div class="ceremony-stage"><button type="button" class="casting-display" data-action="next" aria-label="${w().workflowCasting.result?'View saved hexagram':`Tap the stalks to cast line ${lines.length+1}`}"><svg id="scene" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yarrow stalk arrangement"></svg><span class="casting-tap-hint">${w().workflowCasting.result?'View hexagram':'Tap the stalks'}</span></button><div class="ceremony-dock"><div id="casting-lines">${castingLines()}</div><p id="caption" aria-live="polite"></p><p id="casting-status"></p>${fieldError}${buttons(`<button type="button" class="companion-pictogram casting-tile-control" data-action="view-tile" aria-label="View tile" title="View tile after casting is complete" ${w().workflowCasting.result?'':'disabled'}>${tilePictogram}</button>`+(preview?action('skip','Preview: complete casting',true):''))}</div></div>${companions()}</section>`;}
 
 function interpretation(){
   const r=w().workflowCasting.result;
@@ -196,6 +197,7 @@ function render(){
   if(route==='private-casting'&&(!api.authenticated||!privateCasting.active)){if(!api.authenticated)privateCasting.clear();route=api.authenticated?'personas':'login';}
   if(data && !['private-casting','splash','login','signup','paused','history','personas','create-persona','tile','settings','diary','diary-cover','saved-reading','bookshop','bookshelf','monk'].includes(route))route=stage();
   if(!data && !['private-casting','splash','login','signup','personas','create-persona','settings','bookshop','bookshelf','monk'].includes(route))route='login';
+  if(data&&stage()==='casting'&&!w().workflowCasting?.result&&['tile','progress','question'].includes(route))route='casting';
   const screens={bookshelf:()=>personaLoading?'<p role="status">Opening the Bookshop…</p>':returningBookshop(personas,selectedPersonaId),monk:()=>experience.monk(),settings,diary:()=>experience.diary(),'diary-cover':closedDiary,'saved-reading':savedReading,'private-casting':()=>privateCasting.markup(name),personas:personaSelection,'create-persona':createPersonaScreen,splash,login:()=>auth(false),signup:()=>auth(true),progress,tile,question,casting,result:interpretation,interpretation,reflection,movement:consequence,completion:history,history,paused};
   screens.bookshop=()=>prologue(bookPage,perspective);
   screens.progress=tile;screens.tile=tile;screens.question=tile;screens.vortex=tile;
@@ -203,9 +205,13 @@ function render(){
   screens.reflection=interpretation;screens.movement=interpretation;
   document.querySelector('.masthead').hidden=!screens[route];
   document.body.dataset.journeyScreen=route;
+  const tools=document.querySelector('.leela-brand-tools');
+  for(const control of document.querySelectorAll('.tile-top-pictograms > button'))tools.append(control);
   renderPersonaOrb(route);
   nav.innerHTML=route==='private-casting'?`${action('private-exit','My Personas',true)}${action('account-settings','Account',true)}${action('logout','Log out',true)}`:data?`${preview?'':action('personas','My Personas',true)}${action('pause','Pause',true)}${action('history','History',true)}${action('account-settings','Account',true)}${action('logout','Log out',true)}`:api.authenticated?`${action('personas','My Personas',true)}${action('account-settings','Account',true)}${action('logout','Log out',true)}`:'<a href="#login">Log In</a>';
   main.innerHTML=(preview?`<div class="demo-banner">Development preview · ${esc(scenario)} · browser-only example, no account or interpretation request <label for="scenario">Example</label><select id="scenario">${scenarios.map(s=>`<option ${s===scenario?'selected':''}>${s}</option>`).join('')}</select> ${action('reset','Reset example',true)}</div>`:'')+(screens[route]||splash)();
+  const tileTools=main.querySelector('.tile-top-pictograms');
+  if(tileTools){tileTools.append(tools.querySelector('[data-screen-info-key]'),tools.querySelector('#persona-orb'));}
   if(!main.querySelector('.monk-guide'))visibleGuide=null;
   experience.bind(main);
   main.querySelectorAll('[data-open-persona-diary]').forEach(b=>b.onclick=()=>run(async()=>{await selectPersona(Number(b.dataset.openPersonaDiary),false);experience.remember();go('diary');}));
@@ -324,7 +330,7 @@ function render(){
   if(route==='casting'){
     ceremony=mountJourneyCeremony({svg:document.querySelector('#scene'),engine:w().workflowCasting,saved:w().workflowVisual,
       advance:async previous=>{const engine=await journey.advance(previous);sync(journey.state);return engine;},
-      describe:(caption,text,label,complete)=>{document.querySelector('#caption').textContent=caption;document.querySelector('#casting-status').textContent=text;const display=document.querySelector('[data-action="next"]');display.setAttribute('aria-label',complete?'View saved hexagram':`Tap the stalks to cast line ${w().workflowCasting.completedLines.length+1}`);display.querySelector('.casting-tap-hint').textContent=complete?'View hexagram':'Tap the stalks';document.querySelector('#casting-lines').innerHTML=castingLines();ceremonyComplete=complete;const form=main.querySelector('.monk-form');if(form)form.dataset.scene=castingScene();window.LeelaScreenInfo?.update('casting',complete?'The six lines are complete. Tap the stalk display to view the saved hexagram. View tile returns to your Leela card.':`Tap the stalks to cast line ${w().workflowCasting.completedLines.length+1}. View tile keeps your committed lines; Continue casting resumes here.`);}
+      describe:(caption,text,label,complete)=>{document.querySelector('#caption').textContent=caption;document.querySelector('#casting-status').textContent=text;const display=document.querySelector('[data-action="next"]');display.setAttribute('aria-label',complete?'View saved hexagram':`Tap the stalks to cast line ${w().workflowCasting.completedLines.length+1}`);display.querySelector('.casting-tap-hint').textContent=complete?'View hexagram':'Tap the stalks';document.querySelector('#casting-lines').innerHTML=castingLines();ceremonyComplete=complete;const tileControl=main.querySelector('.casting-tile-control');if(tileControl){if(disabledControls.has(tileControl))disabledControls.set(tileControl,!complete);tileControl.disabled=busy||!complete;}const form=main.querySelector('.monk-form');if(form)form.dataset.scene=castingScene();window.LeelaScreenInfo?.update('casting',complete?'The six lines are complete. Tap the stalk display to view the saved hexagram. The tile pictogram now returns to your Leela card.':`Tap the stalks to cast line ${w().workflowCasting.completedLines.length+1}. The tile pictogram becomes available when all six lines are complete.`);}
     });
   }
 }
@@ -336,12 +342,12 @@ function go(route=stage()){
   location.hash=route;render();
 }
 function loadStateInfo(){
-  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=cfad8ae932b5089f':appPath('/state-views'))
+  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=dfc7bf5dd67a78e5':appPath('/state-views'))
     .then(response=>{if(response.ok===false)throw Error('Tile references could not be loaded. Please reload to retry.');return response.json();})
     .then(catalog=>{stateCatalog=catalog;return catalog;})
     .catch(error=>{stateCatalogPromise=null;throw error;}));
 }
-async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=cfad8ae932b5089f').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
+async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=dfc7bf5dd67a78e5').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);}
 async function command(action,text=null,visual=null){sync(await journey.command(action,text,visual));}
 function saveLabel(text){const node=document.querySelector('#save-state');if(node)node.textContent=text;}
 function showError(error){if(error.staleSession)return;const node=document.querySelector('#form-error')||status;node.textContent=error.message;node.classList.add('error');saveLabel('Not saved yet. Your writing is still here; retry before leaving.');}
@@ -447,7 +453,7 @@ document.addEventListener('click',e=>{
     }
     if(a==='account-settings'){await saveDraft();go('settings');return;}
     if(a==='personas'){await choosePersonas();return;}
-    if(a==='view-tile'){await saveDraft();go('tile');return;}
+    if(a==='view-tile'){if(stage()==='casting'&&!w().workflowCasting?.result)return;await saveDraft();go('tile');return;}
     if(a==='continue-casting'){go();return;}
     if(a==='edit-question'){go();return;}
     if(a==='open-reading'){if(stage()==='casting')await finishCasting();else go();return;}
@@ -480,10 +486,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&(data||dir
 installStateViewer({preview,loadCatalog:loadStateInfo,getPersonaName:selectedPersonaName,getEncounter:()=>data?encounter():null,getLeelaControls:id=>data?experience.tileControls(id):null});
 await loadAssets();
 if(previewPrefix){
-  try{const response=await fetch('./bookshop-reading.json?v=cfad8ae932b5089f');if(!response.ok)throw Error('Reading summaries unavailable');bookSummaries=await response.json();}
+  try{const response=await fetch('./bookshop-reading.json?v=dfc7bf5dd67a78e5');if(!response.ok)throw Error('Reading summaries unavailable');bookSummaries=await response.json();}
   catch{status.textContent='Reading summaries could not be loaded. Reload to retry.';}
 }
-try{labels=await fetch('./hexagram-labels.json?v=cfad8ae932b5089f').then(r=>r.json());}catch{}
+try{labels=await fetch('./hexagram-labels.json?v=dfc7bf5dd67a78e5').then(r=>r.json());}catch{}
 render();
 if(!preview&&api.authenticated){
   const resumeRoute=location.hash.slice(1);

@@ -1,8 +1,8 @@
-import {castingPictogram,diaryPictogram,monkPictogram} from './pictograms.js?v=cfad8ae932b5089f';
-import {esc} from './text.js?v=cfad8ae932b5089f';
-import {appPath} from './paths.js?v=cfad8ae932b5089f';
-import {bookPrompt,bookCover} from './bookshop.js?v=cfad8ae932b5089f';
-import {personaAvatar} from './personas.js?v=cfad8ae932b5089f';
+import {castingPictogram,diaryPictogram,monkPictogram} from './pictograms.js?v=dfc7bf5dd67a78e5';
+import {esc} from './text.js?v=dfc7bf5dd67a78e5';
+import {appPath} from './paths.js?v=dfc7bf5dd67a78e5';
+import {bookPrompt,bookCover} from './bookshop.js?v=dfc7bf5dd67a78e5';
+import {personaAvatar} from './personas.js?v=dfc7bf5dd67a78e5';
 
 const symbols={casting:'<path d="m7 27 7-23M12 28l5-24M17 28l3-24M22 27l1-22M5 12l22 5M5 17l21 5"/>',monk:'<path d="M4 4h24v17H15l-8 7v-7H4z"/>',diary:'<path d="M7 3h20v26H7zM11 3v26M17 3v12l3-2 3 2V3"/>',back:'<path d="m13 7-9 9 9 9M4 16h24"/>',home:'<path d="m5 16 11-11 11 11M9 13v14h14V13"/>',export:'<path d="M16 22V3m-7 7 7-7 7 7M5 19v10h22V19"/>',print:'<path d="M9 10V3h14v7M9 23H4V11h24v12h-5M9 19h14v10H9z"/>',edit:'<path d="m5 22 16-17 6 6-17 16-6 1z"/>',plus:'<path d="M16 5v22M5 16h22"/>',trash:'<path d="M5 8h22M12 8V3h8v5M8 8l2 21h12l2-21M14 13v10M19 13v10"/>'};
 export const icon=(action,label,symbol=action,extra='')=>`<button type="button" class="quiet-icon" data-action="${action}" aria-label="${esc(label)}" title="${esc(label)}" ${extra}>${symbol==='casting'?castingPictogram:`<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">${symbols[symbol]||symbols.diary}</svg>`}</button>`;
@@ -35,7 +35,7 @@ export function createExperience({getData,getPersona,command,go,render,request,g
     if(data.vortex)return {unlocked:true,kind:'vortex',action:'travel-vortex',label:`Follow the vortex to tile ${data.vortex.destination.stateId}`};
     return {unlocked:true,kind:['casting','result','interpretation','reflection','movement'].includes(stage)?'encounter':'casting',action:stage==='casting'?'continue-casting':['result','interpretation','reflection','movement'].includes(stage)?'open-reading':'direct-cast',label:stage==='casting'?'Continue casting':['result','interpretation','reflection','movement'].includes(stage)?'Open saved hexagram':'Begin casting'};
   }
-  function browseBar(){const id=position();return `<nav class="tile-browse" aria-label="Browse Leela tiles">${id>1?`<button type="button" data-browse="${id-1}" aria-label="Previous Leela tile">←</button>`:'<span></span>'}${id!==current()?icon('current-tile',current()?`Return to current tile ${current()}`:'Return before the board','home'):'<span></span>'}${id<72?`<button type="button" data-browse="${Math.max(1,id+1)}" aria-label="Next Leela tile">→</button>`:'<span></span>'}</nav>`;}
+  function browseBar(){return position()!==current()?`<nav class="tile-browse" aria-label="Return to your journey">${icon('current-tile',current()?`Return to current tile ${current()}`:'Return before the board','home')}</nav>`:'';}
   function offboard(){return `<article class="offboard"><div class="offboard-book">${bookCover(getPersona())}</div><p class="koan">${esc(bookPrompt)}</p><p>${getData().history?.length?'Stay with the koan, and cast again when you wish.':'Your first casting opens the way onto the board.'}</p></article>`;}
   function queueEdit(entryId,reflection,text){const key=`${entryId}:${reflection}`;edits.set(key,{entryId,reflection,text});retainDrafts();clearTimeout(saveTimer);saveTimer=setTimeout(()=>void flush().catch(error=>{document.querySelector('#status').textContent=error.message;}),500);}
   function flush(){clearTimeout(saveTimer);saveQueue=saveQueue.catch(()=>{}).then(async()=>{for(const [key,edit] of [...edits]){if(edit.eventId)await command(edit.kind==='reflection'?'entry-reflection':'entry-note',edit.text,{eventId:edit.eventId});else await command('diary-save',edit.text,{entryId:edit.entryId,reflection:edit.reflection});if(edits.get(key)===edit)edits.delete(key);retainDrafts();}});return saveQueue;}

@@ -54,11 +54,9 @@ try{
  await api('/journey-session','POST',{expectedRevision:saved.workflow.workflowRevision,commandPersonaId:p.personaId,commandAction:'vortex'},409);
  await api('/journey-session','POST',{expectedRevision:followed.workflow.workflowRevision,commandPersonaId:p.personaId,commandAction:'vortex'},409);
  await page.locator('[data-card-front] img').evaluate(img=>img.decode());await page.screenshot({path:'/tmp/leela-yellow-casting-mobile.png',fullPage:true});
- for(let n=22;n>=10;n--)await page.getByRole('button',{name:'Previous Leela tile',exact:true}).click();
- const historical=page.locator('[data-card="leela-10"] .leela-vortex');await historical.waitFor();assert.equal(await historical.getAttribute('data-action'),'current-tile');await historical.click();await castButton.waitFor();
- assert.equal((await api('/journey-session')).workflow.workflowRevision,followed.workflow.workflowRevision,'browsing and returning never travel again');
+ assert.equal(await page.locator('[data-browse]').count(),0,'visible left/right browsing arrows are removed');
  await page.setViewportSize({width:1280,height:900});await page.screenshot({path:'/tmp/leela-pictograms-desktop.png',fullPage:true});
  await castButton.click();await page.locator('#scene').waitFor();assert.equal((await api('/journey-session')).workflow.workflowStage,'casting');
  assert.deepEqual(failures,[]);
- console.log('PASS: die lands at vortex origin; explore, diary, monk and reload preserve it; fresh casting blocked; one explicit travel reaches destination; yellow casting and equal-size monk/diary pictograms; historical browsing never moves.');
+ console.log('PASS: die lands at vortex origin; explore, diary, monk and reload preserve it; fresh casting blocked; one explicit travel reaches destination; yellow casting and equal-size monk/diary pictograms.');
 }catch(error){console.error(page.url(),await page.locator('body').innerText());await page.screenshot({path:'/tmp/leela-vortex-travel-failure.png',fullPage:true});throw error;}finally{await browser.close();}

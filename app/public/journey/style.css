@@ -184,3 +184,11 @@ body[data-journey-screen="tile"] main,body[data-journey-screen="progress"] main,
 .leela-vortex>span{font-size:clamp(.6rem,2.3vw,.9rem);margin-bottom:7%}
 .leela-cast-control>.casting-pictogram{width:34px;height:34px}
 body[data-journey-screen="vortex"] main{padding:12px 12px 24px}
+
+/* Four pictograms frame the displayed tile rather than the viewport. */
+button.leela-info-button{width:var(--persona-pictogram-size);height:var(--persona-pictogram-size);min-height:var(--persona-pictogram-size);border:0;background:transparent}
+.tile-top-pictograms,.tile-stage .tile-companions{width:min(100%,32rem);margin:0 auto;display:flex;justify-content:space-between;padding:0;gap:12px}
+.tile-top-pictograms>.leela-info-button,.tile-top-pictograms>.persona-orb{position:static;flex:none;background:transparent;color:var(--ink)}
+.tile-stage .card-shell{margin-top:8px}.tile-stage .tile-companions{margin-top:12px}.tile-browse{display:flex;justify-content:center}
+.casting-tile-control:disabled{opacity:.3;cursor:default}.casting-tile-control:hover{background:transparent!important}
+@media(max-width:460px){.tile-top-pictograms,.tile-stage .tile-companions{max-width:min(100%,calc((100dvh - 275px)*.667))}}

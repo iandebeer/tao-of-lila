@@ -51,7 +51,7 @@ const {default:vm}=await import('node:vm');
 const {personaCards,personaEntryRoute,availablePersonas}=await import('../app/public/journey/personas.js');
 const {action,esc}=await import('../app/public/journey/components.js');
 const nodes=new Map(), handlers={};
-const node=selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',dataset:{},setAttribute(){},querySelectorAll:()=>[],querySelector:selector=>node(selector),classList:{add(){}},focus(){},replaceChildren(){},addEventListener(){}});return nodes.get(selector);};
+const node=selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',dataset:{},setAttribute(){},querySelectorAll:()=>[],querySelector:selector=>node(selector),classList:{add(){}},focus(){},replaceChildren(){},append(){},addEventListener(){}});return nodes.get(selector);};
 let hash='#personas', interpretCalls=0, appConsent=true;
 const appTransport={authenticated:true,async request(path,method,body){
   if(path==='/account-preferences')return {readingAIConsent:appConsent};

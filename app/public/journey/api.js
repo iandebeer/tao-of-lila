@@ -1,4 +1,4 @@
-import {previewPrefix,appPath} from './paths.js?v=cfad8ae932b5089f';
+import {previewPrefix,appPath} from './paths.js?v=dfc7bf5dd67a78e5';
 // The adapter owns authentication and transport; views receive server projections.
 const key = previewPrefix?'leela-preview-token':'tao-journey-token';
 const legacyToken = previewPrefix?null:localStorage.getItem('tao-token');

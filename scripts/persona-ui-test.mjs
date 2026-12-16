@@ -14,7 +14,7 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
   let selected=null, savedBody=null, generated=0;
   const events={};
   const node=selector=>{
-    if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',value:'',dataset:{},setAttribute(){},querySelectorAll:()=>[],querySelector:child=>node(child),showModal(){this.open=true;},close(){this.open=false;},remove(){},handlers:{},classList:{add(){}},focus(){},replaceChildren(){},addEventListener(type,fn){this.handlers[type]=fn;}});
+    if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',value:'',dataset:{},setAttribute(){},querySelectorAll:()=>[],querySelector:child=>node(child),showModal(){this.open=true;},close(){this.open=false;},remove(){},handlers:{},classList:{add(){}},focus(){},replaceChildren(){},append(){},addEventListener(type,fn){this.handlers[type]=fn;}});
     return nodes.get(selector);
   };
   const document={createElement:()=>node('perspective-dialog'),body:{dataset:{},append(){}},querySelector:node,querySelectorAll(selector){

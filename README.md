@@ -571,18 +571,20 @@ login or invitation code. Testers use the app’s normal sign-in/create-account
 form. The preview service and database remain separate from production; see
 [direct preview entry](docs/restricted-preview.md#direct-public-preview-entry--12-december-2026).
 
-The journey header retains Info, the centered Dao of Leela title and the persona
-icon. Illustrated cards lead the flow: Leela → casting → primary hexagram → die →
+A borderless information “i” and the persona pictogram align above the tile’s
+left and right corners, matching the monk and diary pictograms below. Illustrated cards lead the flow: Leela → casting → primary hexagram → die →
 Leela. Swipe left for the reverse and right for artwork; use Left/Right Arrow,
-Enter, or double-click on desktop. Reverse content scrolls vertically. Browsing
-arrows explore all 72 tiles without changing position or unlocking a tile; the
-small home icon returns directly to the actual position. A tile stays unlocked
+Enter, or double-click on desktop. Reverse content scrolls vertically. The
+information icon explains these gestures; visible left/right arrows are omitted.
+The small home icon returns from an explored tile to the actual position. A tile stays unlocked
 after landing on it, including a snake/ladder origin. Its lock becomes a vortex
 control on an outgoing origin or yellow-stalk casting elsewhere. On an older
 visited tile, the pictogram first returns to the current position. Unvisited
 tiles cannot start a casting. The same icon resumes pending castings or opens
 the saved hexagram. Monk and diary icons
-open independent spaces and restore the card and side on return.
+open independent spaces and restore the card and side on return. During casting,
+the tile pictogram stays disabled until all six lines are saved; returning then
+preserves the completed casting.
 
 ### Bookshop and independent diaries
 
