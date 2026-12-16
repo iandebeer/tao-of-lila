@@ -42,7 +42,7 @@ allowedStage action stage = case action of
   "question" -> stage `elem` ["progress", "question"]
   "draft" -> stage == "question"
   "suggest" -> stage == "question"
-  "begin" -> stage == "question"
+  "begin" -> stage `elem` ["progress", "question"]
   "next" -> stage == "casting"
   "line" -> stage == "casting"
   "visual" -> stage == "casting"
@@ -51,8 +51,10 @@ allowedStage action stage = case action of
   "reflection" -> stage == "interpretation"
   "journal" -> stage == "reflection"
   "movement" -> stage == "reflection"
-  "acknowledge" -> stage == "movement"
+  "acknowledge" -> stage `elem` ["result", "interpretation", "reflection", "movement"]
   "tile-note" -> stage `elem` ["progress", "question", "casting"]
+  "diary-new" -> True
+  "diary-save" -> True
   "entry-note" -> True
   "entry-reflection" -> True
   _ -> False
@@ -60,9 +62,9 @@ allowedStage action stage = case action of
 -- A saved encounter must still be usable by the current workflow before resume.
 validWorkflow :: Int -> Workflow -> Bool
 validWorkflow current workflow =
-  current >= 1 && current <= 72 && workflowFrom workflow == current
+  current >= 0 && current <= 72 && workflowFrom workflow == current
   && workflowRevision workflow >= 0
-  && maybe True (\n -> n >= 1 && n <= 72) (workflowPrevious workflow)
+  && maybe True (\n -> n >= 0 && n <= 72) (workflowPrevious workflow)
   && case workflowStage workflow of
     "progress" -> True
     "question" -> True

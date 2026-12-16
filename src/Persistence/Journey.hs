@@ -16,7 +16,7 @@ import Domain.Journey
 import Domain.Types (DomainData, LeelaState (stateId))
 import Runtime.Casting (freshCastingState)
 import qualified Engine.Casting as Casting
-import Engine.Game (applyCastingMovement, castingLanding, castingTransition, transitionAt, BoardTransition (..))
+import Engine.Game (applyCastingMovement, movementAmount, castingLanding, castingTransition, transitionAt, BoardTransition (..))
 import qualified Persistence.Analytics as Analytics
 import Persistence.Postgres (Store, readingAIAllowed, guardPersona, selectedPersonaId, StoreError (..), withStore, loadGameView, resolveState)
 
@@ -58,11 +58,7 @@ loadLocked connection domain user = do
   let save workflow = do
         _ <- execute connection "INSERT INTO journey_workflows(persona_id,document) VALUES (?,?) ON CONFLICT(persona_id) DO UPDATE SET document=EXCLUDED.document,updated_at=now()" (selectedPersonaId user,PG.Aeson workflow)
         pure workflow
-      restart = do
-        _ <- execute connection "UPDATE game_sessions SET current_state_id=1,previous_state_id=NULL,casting=NULL,updated_at=now() WHERE persona_id=?" (Only (selectedPersonaId user))
-        _ <- execute connection "DELETE FROM questions WHERE game_session_id=(SELECT id FROM game_sessions WHERE persona_id=?)" (Only (selectedPersonaId user))
-        _ <- execute connection "UPDATE journey_workflows SET tile_note='',cast_note_snapshot='' WHERE persona_id=?" (Only (selectedPersonaId user))
-        save (initialWorkflow 1 Nothing)
+      restart = throwIO (CorruptData "Saved encounter needs repair; no journey data has been changed")
       castingValid = case rawCasting of
         Nothing -> True
         Just (PG.Aeson value) -> case fromJSON value :: Result Casting.CastingState of Success _ -> True; _ -> False
@@ -86,6 +82,16 @@ transition connection domain user workflow command = case commandAction command 
   "tile-note" -> do
     _ <- execute connection "UPDATE journey_workflows SET tile_note=? WHERE persona_id=?" (fromMaybe "" (commandText command), selectedPersonaId user)
     pure workflow
+  "diary-new" -> do
+    _ <- execute connection "INSERT INTO diary_entries(persona_id,position) VALUES (?,?)" (selectedPersonaId user,workflowFrom workflow)
+    pure workflow
+  "diary-save" -> do
+    ident <- maybe (throwIO (InvalidInput "A diary entry is required")) pure (commandVisual command >>= parseMaybe (withObject "diary" (.: "entryId")))
+    reflection <- maybe (pure False) pure (commandVisual command >>= parseMaybe (withObject "diary" (.: "reflection")))
+    changed <- if reflection
+      then execute connection "UPDATE diary_entries SET reflection=?,updated_at=now() WHERE id=? AND persona_id=?" (fromMaybe "" (commandText command),ident :: Int,selectedPersonaId user)
+      else execute connection "UPDATE diary_entries SET question=?,updated_at=now() WHERE id=? AND persona_id=?" (fromMaybe "" (commandText command),ident :: Int,selectedPersonaId user)
+    if changed /= 1 then throwIO (NotFound "Diary entry") else pure workflow
   "entry-note" -> editEntry False
   "entry-reflection" -> editEntry True
   "suggest" -> do
@@ -100,8 +106,7 @@ transition connection domain user workflow command = case commandAction command 
     let text = fromMaybe "" (commandText command)
     _ <- execute connection "UPDATE persona_questions SET player_final_text=? WHERE id=(SELECT id FROM persona_questions WHERE persona_id=? AND finalized_at IS NULL ORDER BY id DESC LIMIT 1)" (text,selectedPersonaId user)
     pure workflow {workflowQuestion=text}
-  "begin" -> if T.null (T.strip (workflowQuestion workflow)) then throwIO (InvalidInput "Enter a question before casting")
-    else do
+  "begin" -> do
       game <- loadGameView connection domain user
       finalized <- execute connection "UPDATE persona_questions SET player_final_text=?,finalized_at=now() WHERE id=(SELECT id FROM persona_questions WHERE persona_id=? AND finalized_at IS NULL ORDER BY id DESC LIMIT 1)" (workflowQuestion workflow,selectedPersonaId user)
       if finalized > 0 then pure () else do
@@ -135,6 +140,7 @@ transition connection domain user workflow command = case commandAction command 
     case rows of
       [Only eventId] -> do
         _ <- execute connection "UPDATE game_events SET tile_note=(SELECT tile_note FROM journey_workflows WHERE persona_id=?), cast_note_snapshot=(SELECT cast_note_snapshot FROM journey_workflows WHERE persona_id=?) WHERE id=?" (selectedPersonaId user, selectedPersonaId user, eventId)
+        _ <- execute connection "UPDATE diary_entries SET event_id=?,updated_at=now() WHERE id=(SELECT id FROM diary_entries WHERE persona_id=? AND event_id IS NULL ORDER BY id DESC LIMIT 1)" (eventId,selectedPersonaId user)
         Analytics.recordEvent connection (userId user) "cast" (Just eventId)
         _ <- execute connection "UPDATE persona_questions SET event_id=? WHERE id=(SELECT id FROM persona_questions WHERE persona_id=? AND finalized_at IS NOT NULL AND event_id IS NULL ORDER BY id DESC LIMIT 1)" (eventId,selectedPersonaId user)
         pure workflow {workflowStage = "result", workflowEventId = Just eventId}
@@ -189,11 +195,13 @@ projection connection domain user workflow = do
   history <- query connection "SELECT jsonb_build_object('eventId', e.id, 'from', e.from_state_id, 'to', e.to_state_id, 'question', e.question, 'tileNote', e.tile_note, 'journal', e.journal, 'casting', e.casting_result, 'rawCasting', e.raw_casting, 'createdAt', e.created_at, 'interpretation', c.response, 'completed', (e.acknowledged_at IS NOT NULL OR e.id IS DISTINCT FROM ?)) FROM game_events e LEFT JOIN contemplations c ON c.game_event_id = e.id WHERE e.game_session_id = ? ORDER BY e.id DESC" (workflowEventId workflow, journeySessionId (gameJourney game)) :: IO [Only (PG.Aeson Value)]
   notes <- query connection "SELECT tile_note FROM journey_workflows WHERE persona_id=?" (Only (selectedPersonaId user)) :: IO [Only T.Text]
   questions <- query connection "SELECT to_jsonb(q) FROM persona_questions q WHERE persona_id=? ORDER BY id DESC" (Only (selectedPersonaId user)) :: IO [Only (PG.Aeson Value)]
+  entries <- query connection "SELECT to_jsonb(d) FROM diary_entries d WHERE persona_id=? ORDER BY id DESC" (Only (selectedPersonaId user)) :: IO [Only (PG.Aeson Value)]
   let result = workflowCasting workflow >>= Casting.result
-      movement = fmap (\casting -> object ["amount" .= Casting.lilaMoveSquares casting, "from" .= resolveState domain (workflowFrom workflow), "landing" .= resolveState domain (castingLanding (workflowFrom workflow) casting), "final" .= resolveState domain (applyCastingMovement (workflowFrom workflow) casting), "consequence" .= fmap (transitionName . fst) (castingTransition (workflowFrom workflow) casting)]) result
+      movement = fmap (\casting -> object ["amount" .= movementAmount (workflowFrom workflow) casting, "from" .= resolveState domain (workflowFrom workflow), "landing" .= resolveState domain (castingLanding (workflowFrom workflow) casting), "final" .= resolveState domain (applyCastingMovement (workflowFrom workflow) casting), "consequence" .= fmap (transitionName . fst) (castingTransition (workflowFrom workflow) casting)]) result
   aiEnabled <- readingAIAllowed connection user
   pure $ object
     [ "aiConsent" .= aiEnabled
+    , "diaryEntries" .= [value | Only (PG.Aeson value) <- entries]
     , "tileNote" .= case notes of [Only note] -> note; _ -> ("" :: T.Text)
     , "workflow" .= workflow, "game" .= gameProjection game
     , "fromState" .= resolveState domain (workflowFrom workflow)

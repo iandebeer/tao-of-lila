@@ -1,7 +1,7 @@
-import {setArtwork,responsiveArtwork} from './art-assets.js?v=5da650aeb10c73c6';
-import {appPath} from './paths.js?v=5da650aeb10c73c6';
-import {cardShell,installCardGestures} from './card-shell.js?v=5da650aeb10c73c6';
-import {esc,paragraphs,createParagraphRenderer} from './text.js?v=5da650aeb10c73c6';
+import {setArtwork,responsiveArtwork} from './art-assets.js?v=776563fc24935049';
+import {appPath} from './paths.js?v=776563fc24935049';
+import {cardShell,installCardGestures} from './card-shell.js?v=776563fc24935049';
+import {esc,paragraphs,createParagraphRenderer} from './text.js?v=776563fc24935049';
 
 export function safeAsset(path){return typeof path==='string' && /^\/assets\/[a-zA-Z0-9_./-]+$/.test(path) && !path.includes('..')?path:null;}
 export function imageMarkup(path,alt){const safe=safeAsset(path);return safe?`<img class="state-art" src="${esc(appPath(safe))}" alt="${esc(alt)}" loading="lazy">`:'';}
@@ -71,9 +71,8 @@ export function hexagramThumbnail(catalog,binary){
 }
 function interpretationMarkup(value){return typeof value==='string'?paragraphs(value):Array.isArray(value)?value.map(paragraphs).join(''):'';}
 function encounterText(context,part){
-  if(!context)return '<p class="eyebrow">Reference text · outside a reading</p>';
-  if(context.aiConsent===false&&!context.interpretation)return '<p class="eyebrow">Source and reference text · AI readings off</p>';
-  return `<section><p class="eyebrow">Saved AI interpretation · ${esc(context.persona||'Persona')} · encounter ${esc(context.eventId)}</p><blockquote>${esc(context.question||'')}</blockquote>${context.interpretation?interpretationMarkup(context.interpretation[part]||context.interpretation.context):`<p role="status">${esc(context.pending?'Your interpretation is being prepared.':context.error||'Your saved interpretation is not available yet.')}</p>${!context.pending?'<button type="button" data-action="generate">Retry interpretation</button>':''}`}</section><hr><p class="eyebrow">Source and reference text</p>`;
+  if(!context?.interpretation)return '';
+  return `<section><p class="eyebrow">Saved interpretation</p>${interpretationMarkup(context.interpretation[part]||context.interpretation.context)}</section>`;
 }
 export function leelaCard(catalog,id,context=null){
   const view=stateById(catalog,id);if(!view)return '<p role="status">Loading tile…</p>';
@@ -111,7 +110,7 @@ export function changingLineMarkup(catalog,selection,context=null){
 export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=>'',getEncounter=()=>null}={}){
   let catalogPromise,dialog,opener,request=0,currentSelection=null,activeEncounter=null;
   installCardGestures();
-  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=5da650aeb10c73c6':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
+  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=776563fc24935049':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
   const close=()=>dialog?.close();
   document.addEventListener('click',async event=>{
     // Resolve the card's real button so text, artwork and padding all open
@@ -146,6 +145,10 @@ export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=
       else{
         currentSelection=pairSelection(Number(button.dataset.primary),Number(button.dataset.resulting),(button.dataset.changing||'').split(',').filter(Boolean).map(Number),button.dataset.role);
         content.innerHTML=button.hasAttribute('data-view-lines')?changingLineMarkup(catalog,currentSelection,encounter):hexagramMarkup(catalog,currentSelection,encounter);
+      }
+      if(button.hasAttribute('data-view-state')&&button.closest('.bookshop-spread')){
+        content.querySelector('[data-card-front]').hidden=true;
+        content.querySelector('[data-card-back]').hidden=false;
       }
       dialog.scrollTop=0;
       dialog.querySelector('[data-close-view]').focus({preventScroll:true});

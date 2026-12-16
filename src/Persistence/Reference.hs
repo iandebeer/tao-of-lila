@@ -47,6 +47,9 @@ installReferenceLibrary connection library = do
     pure ()
 
 loadCastingReferences :: Connection -> Int -> Int -> Int -> IO (Text, LeelaState, [(Int, HexagramText)], [SourceTranslation])
+loadCastingReferences connection 0 primary resulting = do
+  (version, _, hexes, _) <- loadCastingReferences connection 1 primary resulting
+  pure (version, LeelaState 0 "Before the board" "“I am,” before I become what I was." "Awaiting entry", hexes, [])
 loadCastingReferences connection tile primary resulting = do
   versions <- query_ connection "SELECT version FROM reference_active WHERE singleton=1" :: IO [Only Text]
   version <- case versions of

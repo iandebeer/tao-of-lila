@@ -3,6 +3,7 @@ module Engine.Game
   , BoardTransition (..)
   , boardTransitions
   , transitionAt
+  , movementAmount
   , castingLanding
   , castingTransition
   , applyCastingMovement
@@ -30,13 +31,19 @@ transitionAt tile = lookup tile [(origin,(kind,target)) | (origin,kind,target) <
 accessibleStateIds :: Int -> [Int]
 accessibleStateIds current = take 6 [current + 1 .. 72]
 
+-- Entry uses changing-line count; subsequent movement preserves the saved rule.
+movementAmount :: Int -> CastingResult -> Int
+movementAmount current castingResult
+  | current == 0 = numberChanging castingResult
+  | otherwise = lilaMoveSquares castingResult
+
 castingLanding :: Int -> CastingResult -> Int
-castingLanding current castingResult = min 72 (current + lilaMoveSquares castingResult)
+castingLanding current castingResult = min 72 (current + movementAmount current castingResult)
 
 -- Stillness does not land on a new square and must not retrigger a transition.
 castingTransition :: Int -> CastingResult -> Maybe (BoardTransition, Int)
 castingTransition current castingResult
-  | lilaMoveSquares castingResult <= 0 = Nothing
+  | current == 0 || movementAmount current castingResult <= 0 = Nothing
   | otherwise = transitionAt (castingLanding current castingResult)
 
 applyCastingMovement :: Int -> CastingResult -> Int

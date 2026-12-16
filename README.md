@@ -571,24 +571,61 @@ login or invitation code. Testers use the app’s normal sign-in/create-account
 form. The preview service and database remain separate from production; see
 [direct preview entry](docs/restricted-preview.md#direct-public-preview-entry--12-december-2026).
 
-The journey header opens its navigation from the centered **Dao of Leela** title.
-The avatar opens the current question with access to the diary. Casting results
-show the hexagram artwork and three compact actions: resulting hexagram,
-changing lines, and the movement die (or **Stay**). Swipe a card right for text
-and left for artwork; keyboard users can use Right/Left Arrow or Enter on the
-card. Reading recovery appears on the text side, without extra controls below
-the artwork. The movement derivation remains available below the action strip.
+The journey header retains Info, the centered Dao of Leela title and the persona
+icon. Illustrated cards lead the flow: Leela → casting → primary hexagram → die →
+Leela. Swipe left for the reverse and right for artwork; use Left/Right Arrow,
+Enter, or double-click on desktop. Reverse content scrolls vertically. Browsing
+arrows explore all 72 tiles without changing position or unlocking a tile; the
+small home icon returns directly to the actual position. Monk and diary icons
+open independent spaces and restore the card and side on return.
 
-### Bookshop in the restricted preview
+### Bookshop and independent diaries
 
-The preview at `https://leela.day/preview` includes the illustrated Bookshop
-and a single-leaf diary. New personas enter through the prologue. Existing
-personas can resume their journey or reopen a dated entry from the ribbon.
-The canonical prompt is “I am before I become what I was.”
+Returning players enter the familiar Bookshop after login. The monk greets them
+once, and the illustrated game book and named, ribbon-marked diaries provide
+navigation. New players retain the original discovery narrative and three
+perspectives. The canonical koan is exactly:
 
-The authenticated `POST /journey-session` command accepts `tile-note` for
-the current pre-cast draft and `entry-note` or `entry-reflection` with
-`commandVisual: {"eventId": ...}` for an owned entry. Commands use the
-existing persona and revision checks. The cast note snapshot remains fixed
-when an entry is edited. The engine currently permits first landings on
-tiles 1–7, including a stay on tile 1 for zero movement.
+“I am,” before I become what I was.
+
+New personas start off-board, represented internally by position `0`. Their
+first casting enters tile 1–6 according to its number of changing lines; zero
+leaves them off-board. Once on-board, recorded movement and vortex rules remain
+unchanged. Cast as often as desired. Die activation commits movement under the
+existing transaction/revision guard, without a compulsory question, reading or
+reflection. Existing personas and saved castings are not rewritten.
+
+The preview-only authenticated `POST /preview/monk` accepts `scene` (up to
+12,000 characters) and `question` (up to 600), using persisted AI consent.
+The server adds the owned persona profile, current position, pending casting and
+recent casting facts. The browser includes up to eight prior exchanges and the
+creation form context when relevant. Diary questions and reflections are excluded.
+Provider storage is disabled; dialogue is temporary. AI processing details live
+in the consultation’s disclosure, away from the card.
+
+Timestamped diary entries are independent of casting. `diary-new` and `diary-save`
+commands on authenticated `POST /journey-session` use the current persona and
+revision. Saves require `commandVisual: {"entryId": ..., "reflection": false}`
+(or `true`) and `commandText`. `diaryEntries` is returned in the journey projection.
+The newest unassociated entry is linked to the next completed casting. Earlier
+entries remain independent. Existing event-backed notes/reflections remain editable
+through `entry-note`/`entry-reflection`; original cast snapshots stay fixed.
+
+Writes autosave after a short pause and flush before navigation. Pending edits
+are retained in tab storage for reload recovery. The diary offers native file
+sharing when supported, plain-text download otherwise, and browser printing
+(including Save as PDF). Export occurs only on explicit action.
+
+Startup applies an additive diary table and widens the position constraint/default
+to admit off-board journeys. Existing rows and historical results stay intact.
+Obsolete account-owned schemas now fail for explicit preservation work rather
+than being erased. Corrupt encounter documents likewise remain untouched.
+See [implementation and acceptance](docs/consolidated-implementation.md).
+
+### Removing a diary
+
+On **Your diaries**, **Remove diary** asks for confirmation before sending
+`DELETE /personas/{personaId}/diary`. The authenticated owner can permanently
+delete the persona, its journey, entries, readings and audit snapshots in one
+transaction. The response is the deleted ID. Account and usage totals remain.
+The existing `DELETE /personas/{personaId}` still archives the persona.

@@ -6,12 +6,13 @@ import Data.IORef (newIORef, atomicModifyIORef', readIORef)
 import Interpretation.ContemplationModel (ContemplationModel(..))
 import Control.Monad (unless, foldM)
 import qualified Data.ByteString.Char8 as B
+import qualified Data.ByteString.Lazy.Char8 as LBS
 import qualified Data.Text as T
 import Data.Time.Clock.POSIX (getPOSIXTime)
 import Database.PostgreSQL.Simple
 import Data.String (fromString)
 import qualified Database.PostgreSQL.Simple.Newtypes as PG
-import Data.Aeson (Value (..), fromJSON, Result (..), object, (.=))
+import Data.Aeson (encode, Value (..), fromJSON, Result (..), object, (.=))
 import qualified Data.Aeson.KeyMap as KM
 import Domain.Contemplation (ContemplationResponse (..), ContemplationView, ModelResult(..))
 import Domain.Game
@@ -105,7 +106,7 @@ acceptance store = do
   after <- getGameView store domain ua
   _ <- saveJournal store domain ua (gameEventId (head (gameHistory after))) (JournalRequest "A private journal")
   untouched <- getGameView store domain ub
-  assert "independent board positions" (journeyCurrentStateId (gameJourney untouched)==1)
+  assert "independent board positions" (journeyCurrentStateId (gameJourney untouched)==0)
   assert "independent casting histories" (gameCasting untouched==Nothing && null (gameHistory untouched))
   assert "independent questions and journals" (gameQuestion untouched==Nothing && null (gameHistory untouched))
   edited <- P.updatePersona store owner (personaId a) draft {draftDescription="changed",draftRevision=Just 0}
@@ -218,19 +219,34 @@ acceptance store = do
     _ <- execute c "UPDATE journey_workflows SET document=? WHERE persona_id=?" (PG.Aeson (String "obsolete workflow"),personaId b)
     _ <- execute c "UPDATE game_sessions SET current_state_id=37 WHERE persona_id=?" (Only (personaId b))
     pure ()
-  recovered <- J.getJourney store domain ub
-  recoveredGame <- getGameView store domain ub
-  assert "incompatible board restarts at tile one" (journeyCurrentStateId (gameJourney recoveredGame)==1)
-  recoveredAgain <- J.getJourney store domain ub
-  assert "restart is durable and idempotent" (recovered==recoveredAgain)
-  authenticatedAfterRecovery <- authenticate store (authToken loggedIn)
-  assert "board recovery does not invalidate login" (userId authenticatedAfterRecovery==userId owner)
+  incompatible <- try (J.getJourney store domain ub) :: IO (Either StoreError Value)
+  assert "incompatible workflow reports repair without deleting data" (case incompatible of Left (CorruptData _) -> True; _ -> False)
+  preserved <- getGameView store domain ub
+  assert "incompatible workflow preserves position" (journeyCurrentStateId (gameJourney preserved)==37)
   withStore store $ \c -> do
-    _ <- execute c "UPDATE game_sessions SET casting=? WHERE persona_id=?" (PG.Aeson (String "obsolete casting"),personaId b)
+    _ <- execute c "UPDATE journey_workflows SET document=? WHERE persona_id=?" (PG.Aeson (initialWorkflow 37 Nothing),personaId b)
     pure ()
-  _ <- J.getJourney store domain ub
-  repairedCasting <- getGameView store domain ub
-  assert "incompatible casting is cleared on recovery" (gameCasting repairedCasting==Nothing)
+  -- Exercise real engine casts for every off-board entry, including stillness.
+  mapM_ (\count -> do
+    entrant <- P.createPersona store owner draft
+    let entrantUser=owner {userPersonaId=Just (personaId entrant)}
+        cast=head [c | seed <- [1..10000], let c=iterate Casting.nextCastingLine (Casting.initialCastingStateWithSeed seed) !! 6, Just r <- [Casting.result c], Casting.numberChanging r==count]
+        pending=(initialWorkflow 0 Nothing) {workflowStage="casting",workflowCasting=Just cast}
+    initialEntry <- getGameView store domain entrantUser
+    assert "new persona is off board" (journeyCurrentStateId (gameJourney initialEntry)==0)
+    withStore store $ \c -> do
+      _ <- execute c "INSERT INTO journey_workflows(persona_id,document) VALUES (?,?)" (personaId entrant,PG.Aeson pending)
+      pure ()
+    recorded <- J.commandJourney store domain entrantUser (JourneyCommand 0 (userPersonaId entrantUser) "result" Nothing Nothing)
+    _ <- J.commandJourney store domain entrantUser (JourneyCommand (revision recorded) (userPersonaId entrantUser) "acknowledge" Nothing Nothing)
+    entered <- getGameView store domain entrantUser
+    assert ("first cast enters by changing count " ++ show count) (journeyCurrentStateId (gameJourney entered)==count)
+    duplicateMove <- try (J.commandJourney store domain entrantUser (JourneyCommand (revision recorded) (userPersonaId entrantUser) "acknowledge" Nothing Nothing)) :: IO (Either StoreError Value)
+    assert "entry cannot be applied twice" (case duplicateMove of Left (Conflict _) -> True; _ -> False)
+    fresh <- J.getJourney store domain entrantUser
+    secondCast <- J.commandJourney store domain entrantUser (JourneyCommand (revision fresh) (userPersonaId entrantUser) "begin" Nothing Nothing)
+    assert "another casting on the same day is allowed without a question" (revision secondCast==revision fresh+1)
+    ) [0..6]
   -- A note belongs to this encounter even when the same square is visited again.
   writer <- P.createPersona store owner draft
   let player = owner {userPersonaId=Just (personaId writer)}
@@ -241,15 +257,35 @@ acceptance store = do
         _ -> error "Missing workflow"
       workflowOf _ = error "Missing journey"
   start <- J.getJourney store domain player
-  noted <- send start "tile-note" (Just "Before casting") Nothing
-  asked <- send noted "question" (Just "I am before I become what I was.") Nothing
+  firstDiary <- send start "diary-new" Nothing Nothing
+  entryId <- withStore store $ \c -> do
+    [Only ident] <- query c "SELECT id FROM diary_entries WHERE persona_id=? ORDER BY id DESC LIMIT 1" (Only (personaId writer)) :: IO [Only Int]
+    pure ident
+  diaryQuestion <- send firstDiary "diary-save" (Just "Private optional question") (Just (object ["entryId" .= entryId,"reflection" .= False]))
+  diaryReflection <- send diaryQuestion "diary-save" (Just "Private reflection") (Just (object ["entryId" .= entryId,"reflection" .= True]))
+  diaryReload <- J.getJourney store domain player
+  assert "independent diary entry survives navigation and reload" (diaryReload==diaryReflection)
+  siblingStart <- J.getJourney store domain ub
+  deniedEntry <- try (J.commandJourney store domain ub (JourneyCommand (revision siblingStart) (userPersonaId ub) "diary-save" (Just "forged") (Just (object ["entryId" .= entryId,"reflection" .= False])))) :: IO (Either StoreError Value)
+  assert "diary edits cannot cross persona boundaries" (case deniedEntry of Left (NotFound _) -> True; _ -> False)
+  noted <- send diaryReload "tile-note" (Just "Before casting") Nothing
+  asked <- send noted "question" (Just "“I am,” before I become what I was.") Nothing
   begunBook <- send asked "begin" Nothing Nothing
   linesDone <- foldM (\state _ -> send state "line" Nothing Nothing) begunBook ([1..6] :: [Int])
   castBook <- send linesDone "result" Nothing Nothing
   eventId <- maybe (fail "Missing book entry") pure (workflowEventId (workflowOf castBook))
+  withStore store $ \c -> do
+    [Only associated] <- query c "SELECT event_id FROM diary_entries WHERE id=?" (Only entryId) :: IO [Only Int]
+    assert "pre-casting diary entry associates with its casting" (associated==eventId)
   let target = Just (object ["eventId" .= eventId])
   changed <- send castBook "entry-note" (Just "Edited after casting") target
   reflected <- send changed "entry-reflection" (Just "A separate reflection") target
+  privateContext <- P.monkContext store player
+  let contextWire=LBS.unpack (encode privateContext)
+  assert "monk gets casting facts and persona context" (all (\value -> T.pack value `T.isInfixOf` T.pack contextWire) ["primaryBinaryValue","changingLines","Constructed scholar"])
+  assert "monk excludes independent diary and event prose" (all (\value -> not (T.pack value `T.isInfixOf` T.pack contextWire)) ["Private optional question","Private reflection","Edited after casting","A separate reflection","Before casting"])
+  deniedContext <- try (P.monkContext store (User 999 "unrelated" (Just (personaId writer)))) :: IO (Either StoreError Value)
+  assert "monk context rejects another account’s persona" (case deniedContext of Left (NotFound _) -> True; _ -> False)
   loaded <- J.getJourney store domain player
   assert "book edits survive reload" (loaded == reflected)
   withStore store $ \c -> do
@@ -260,16 +296,28 @@ acceptance store = do
   assert "book entries cannot be edited across personas" (case forbidden of Left (Conflict _) -> True; _ -> False)
   retry <- try (send linesDone "result" Nothing Nothing) :: IO (Either StoreError Value)
   assert "retry cannot create a duplicate book entry" (case retry of Left (Conflict _) -> True; _ -> False)
-  -- Exercise the disposable development reset, not a legacy data migration.
+  let diaryId = personaId writer
+  _ <- P.selectPersona store owner (authToken loggedIn) diaryId
+  deniedDelete <- try (P.deleteDiary store (User 999 "unrelated" Nothing) diaryId) :: IO (Either StoreError Int)
+  assert "another player cannot remove the diary" (case deniedDelete of Left (NotFound _) -> True; _ -> False)
+  _ <- P.deleteDiary store owner diaryId
+  remaining <- P.listPersonas store owner
+  assert "deleted diary is absent even from archived personas" (all ((/= diaryId) . personaId) remaining)
+  session <- authenticate store (authToken loggedIn)
+  assert "deletion clears selection without signing out" (userPersonaId session == Nothing)
+  unchanged <- J.getJourney store domain ub
+  assert "deletion preserves sibling diary" (unchanged == sibling)
+  withStore store $ \c -> do
+    [Only gone] <- query c "SELECT NOT EXISTS (SELECT FROM game_events WHERE id=?) AND NOT EXISTS (SELECT FROM game_sessions WHERE persona_id=?) AND NOT EXISTS (SELECT FROM persona_audit WHERE persona_id=?) AND NOT EXISTS (SELECT FROM journey_workflows WHERE persona_id=?) AND NOT EXISTS (SELECT FROM persona_questions WHERE persona_id=?)" (eventId,diaryId,diaryId,diaryId,diaryId)
+    assert "diary content and history removed" gone
+  beforeLegacy <- P.listPersonas store owner
   withStore store $ \c -> do
     _ <- execute_ c "ALTER TABLE journey_workflows ADD COLUMN user_id INTEGER"
     pure ()
-  migrate store
-  reset <- P.listPersonas store owner
-  assert "obsolete development tables reset without creating legacy personas" (null reset)
-  resetLogin <- login store credentials
-  resetUser <- authenticate store (authToken resetLogin)
-  assert "development reset retains account authentication and clears persona selection" (userId resetUser == userId owner && userPersonaId resetUser == Nothing)
+  refused <- try (migrate store) :: IO (Either SomeException ())
+  assert "obsolete schema refuses destructive automatic reset" (case refused of Left _ -> True; _ -> False)
+  afterLegacy <- P.listPersonas store owner
+  assert "obsolete schema refusal preserves personas" (beforeLegacy==afterLegacy)
   putStrLn "PostgreSQL persona acceptance passed"
 
 assert :: String -> Bool -> IO ()

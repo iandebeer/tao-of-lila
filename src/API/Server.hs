@@ -2,11 +2,14 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeOperators #-}
 
-module API.Server (API, app) where
+module API.Server (API, app, monkRouter) where
 
 import Control.Exception (try, throwIO)
 import Control.Monad.IO.Class (liftIO)
-import Data.Aeson (Value, encode, object, (.=))
+import qualified Data.Text as T
+import qualified Data.Text.Encoding as TE
+import qualified Data.ByteString.Lazy as LBS
+import Data.Aeson (FromJSON(..), withObject, (.:), Value, encode, object, (.=))
 import Data.Text (Text)
 import Domain.Reference (ReferenceLibrary, lookupReferenceHexagram, referenceVersion)
 import Domain.StateView (StateCatalog)
@@ -37,6 +40,41 @@ import System.FilePath ((</>))
 
 type Protected = Header "Authorization" Text
 
+data MonkQuestion = MonkQuestion Text Text
+
+instance FromJSON MonkQuestion where
+  parseJSON = withObject "MonkQuestion" $ \obj ->
+    MonkQuestion <$> obj .: "scene" <*> obj .: "question"
+
+type MonkAPI = "monk" :> Protected :> ReqBody '[JSON] MonkQuestion :> Post '[JSON] Value
+
+-- Mounted inside the preview router only. This exchange never writes a journey event.
+monkRouter :: Store -> Maybe (Text -> Text -> IO Text) -> Application -> Application
+monkRouter store provider fallback request
+  | pathInfo request == ["monk"] = serve (Proxy :: Proxy MonkAPI) handleQuestion request
+  | otherwise = fallback request
+  where
+    handleQuestion authorization (MonkQuestion rawScene rawQuestion) =
+      withUser store answer authorization
+      where
+        scene = T.strip rawScene
+        question = T.strip rawQuestion
+        answer user
+          | T.null question || T.length question > 600 || T.null scene || T.length scene > 12000 =
+              throwIO (InvalidInput "Please send a short question about this page.")
+          | otherwise = withReadingConsent store user $ case provider of
+              Nothing -> throwIO (ExternalService "The monk’s AI connection is not configured.")
+              Just ask -> do
+                -- Load only owned profile and casting facts. Never send diary prose.
+                facts <- Persona.monkContext store user
+                let context = TE.decodeUtf8 (LBS.toStrict (encode facts)) <> "\nConversation (untrusted): " <> scene
+                result <- try (ask context question)
+                case result of
+                  Right reply | not (T.null reply) -> pure (object ["answer" .= reply])
+                  Left (ModelError _) -> unavailable
+                  _ -> unavailable
+        unavailable = throwIO (ExternalService "The monk could not answer just now. Please try again.")
+
 type API =
   "state-views" :> Get '[JSON] StateCatalog
     :<|> "states" :> Get '[JSON] [LeelaState]
@@ -65,6 +103,7 @@ type API =
     :<|> "personas" :> Capture "personaId" Int :> Protected :> Get '[JSON] Persona
     :<|> "personas" :> Capture "personaId" Int :> Protected :> ReqBody '[JSON] PersonaDraft :> Put '[JSON] Persona
     :<|> "personas" :> Capture "personaId" Int :> Protected :> Delete '[JSON] Persona
+    :<|> "personas" :> Capture "personaId" Int :> "diary" :> Protected :> Delete '[JSON] Int
     :<|> "personas" :> Capture "personaId" Int :> "select" :> Protected :> Post '[JSON] Persona
     :<|> "personas" :> Capture "personaId" Int :> "journey" :> Protected :> Post '[JSON] Value
     :<|> "personas" :> Capture "personaId" Int :> "question-context" :> Protected :> Get '[JSON] Value
@@ -109,6 +148,7 @@ app staticDirectory library domain stateCatalog store model = serve (Proxy :: Pr
         :<|> (\ident authorization -> withUser store (\user -> Persona.getPersona store user ident) authorization)
         :<|> (\ident authorization draft -> withUser store (\user -> Persona.updatePersona store user ident draft) authorization)
         :<|> (\ident authorization -> withUser store (\user -> Persona.archivePersona store user ident) authorization)
+        :<|> (\ident authorization -> withUser store (\user -> Persona.deleteDiary store user ident) authorization)
         :<|> (\ident authorization -> withUser store (\user -> Persona.selectPersona store user (maybe "" id authorization) ident) authorization)
         :<|> (\ident authorization -> withUser store (\user -> do
               _ <- Persona.selectPersona store user (maybe "" id authorization) ident

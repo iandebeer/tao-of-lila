@@ -200,7 +200,8 @@ defines workflow stages; `Persistence.Journey` coordinates the existing casting,
 movement and interpretation services under a session row lock.
 
 The responsive workflow records a completed casting event before interpretation,
-then applies the engine-resolved movement only after reflection and acknowledgment.
+then applies engine-resolved movement directly when the player activates the die.
+Question, interpretation and reflection are optional independent activities.
 Questions cannot be edited during or after casting. The existing prototype retains
 its original orchestration, with conflicting mutations blocked while a responsive
 encounter is active. No casting or movement rule is implemented in JavaScript.
@@ -243,12 +244,12 @@ system. README, this document, docs/architecture.md, docs/category-theory.md,
 docs/responsive-journey.md, ROADMAP and the Category of Tao book are the relevant
 manifests/design material; historical book notes remain historical.
 
-Development state is disposable. The obsolete account-owned workflow schema is
-reset transactionally at startup, including persona/game data and auth sessions;
-account credentials remain. No synthetic Legacy personas or legacy-data migration
-are created. The current schema directly declares per-persona sessions and
-workflows, with ownership enforced by foreign keys. Current-schema restarts are
-idempotent. Production migration/versioning is deferred until the model stabilizes.
+The current schema directly declares per-persona sessions and workflows, with
+ownership enforced by foreign keys. Current-schema restarts are idempotent.
+Obsolete account-owned schemas fail before destructive changes; preserving them
+requires an explicit migration. Incompatible encounter documents are retained
+for repair rather than reset. New sessions default to off-board position 0;
+existing positions and casting records are never converted automatically.
 
 Auth sessions select a Persona. A sole active Persona is selected on login;
 multiple Personas require a choice. No active Personas opens creation. Existing
@@ -415,3 +416,26 @@ and event-keyed journal history. It has no casting/movement effects. Movement
 acknowledgment stamps an additive completion time used to distinguish completed
 saved readings from unfinished diary entries. See
 [restricted preview](docs/restricted-preview.md) for implementation and limitations.
+
+## Illustrated Bookshop and independent contemplation
+
+The Bookshop is the returning-player entry. Its books choose a journey or a
+persona’s diary; the first-time narrative remains separate. Browsed tile and
+physical card side are presentation state, separate from server-owned position.
+The client restores that view after diary or monk consultation without a game
+mutation. `experience.js` owns these views, autosave and explicit export/printing.
+
+`Engine.Game.movementAmount` chooses changing-line count only for off-board
+entry (0); on-board movement keeps the casting’s stored projection. Entry never
+triggers a vortex. Zero stays off-board and does not unlock a tile. A completed
+casting can be acknowledged directly from the result, interpretation, reflection
+or movement stage. Existing session locks and workflow revisions serialize die
+activation and reject duplicate/stale commands. No date-based limit is applied.
+
+`diary_entries` contains independently timestamped, persona-owned questions and
+reflections, an optional event association and the position when written. The
+projection and edit commands enforce the authenticated selected persona. Only
+the newest unassociated entry attaches to a completed casting. Diary content is
+excluded from the monk’s context by a server-side field whitelist. Consultation
+uses owned profile and casting facts plus explicit conversational input, behind
+persisted AI consent; it cannot invoke casting or movement.

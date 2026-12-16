@@ -23,7 +23,7 @@ assert.deepEqual([...localStateField({gameCurrentState:state(70),gameAccessibleS
 assert.match(localStateField({gameCurrentState:state(70),gameAccessibleStates:[state(72)]}),/Possible movement \+2/);
 const app=readFileSync('app/public/journey/app.js','utf8');
 assert.doesNotMatch(app,/length:\s*72|function board\(/,'the journey UI must not construct a complete board');
-assert.match(app,/localStateField\(data.game,stateCatalog\)/);
+assert.match(app,/experience.browseBar\(\)/);
 console.log('ok - local-only states, end-of-board counts, selectable cards, transition previews and unchanged position');
 
 const catalog=JSON.parse(readFileSync('data/state-views.json','utf8'));

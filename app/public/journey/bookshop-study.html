@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Bookshop spread study · Dao of Leela</title>
+  <link rel="stylesheet" href="./bookshop-study.css?v=776563fc24935049">
+  <script defer src="./bookshop-prompt.js?v=776563fc24935049"></script>
+  <script defer src="./bookshop-study.js?v=776563fc24935049"></script>
+</head>
+<body>
+  <main id="study">
+    <header class="study-header">
+      <p class="study-kicker">Dao of Leela · Preview</p>
+      <h1>Diary spread study</h1>
+      <p>3 · Anger</p>
+    </header>
+    <div class="study-controls" aria-label="Study state">
+      <button type="button" data-state="before" aria-pressed="true">Before casting</button>
+      <button type="button" data-state="after" aria-pressed="false">After casting</button>
+    </div>
+    <nav class="leaf-controls" aria-label="Book pages">
+      <button type="button" data-leaf="tile" aria-pressed="true">Tile</button>
+      <button type="button" data-leaf="notes" aria-pressed="false">Notes / Reading</button>
+    </nav>
+    <section class="book" data-leaf="tile" aria-label="Diary spread">
+      <div class="leaf tile-leaf">
+        <div class="tile-art" id="tile-art"><img src="../assets/deck/leela/03-640.webp" srcset="../assets/deck/leela/03-360.webp 360w, ../assets/deck/leela/03-640.webp 640w" sizes="(max-width: 700px) calc(100vw - 40px), 340px" alt="3 · Anger"></div>
+      </div>
+      <div class="leaf notes-leaf">
+        <span class="ribbon" aria-hidden="true"></span>
+        <p class="page-label">The encounter</p>
+        <h2 id="prompt"></h2>
+        <label for="annotation">My note for this tile <span>(optional)</span></label>
+        <textarea id="annotation" rows="3" placeholder="What was I trying to protect when I became angry?"></textarea>
+        <section id="reading" hidden aria-label="I Ching reading">
+          <p class="page-label">I Ching · Sample reading</p>
+          <h3>40 · Deliverance</h3>
+          <p><strong>Image</strong> · Thunder and rain release a gathering tension. Meet mistakes with mercy.</p>
+          <p><strong>Judgment</strong> · When the difficulty has passed, return to ordinary life. If action is still needed, take it promptly.</p>
+          <details>
+            <summary>Source text</summary>
+            <p lang="zh">象曰：雷雨作，解；君子以赦過宥罪。</p>
+            <p lang="zh">解：利西南，無所往，其來復吉。有攸往，夙吉。</p>
+            <p>The English summaries above paraphrase the Image and Judgment of hexagram 40.</p>
+          </details>
+          <label for="reflection">My reflection</label>
+          <textarea id="reflection" rows="3" placeholder="What stays with me?"></textarea>
+        </section>
+        <p class="study-status" role="status">Design study · sample data only</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

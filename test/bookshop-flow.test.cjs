@@ -15,8 +15,8 @@ test('all 64 source summaries are present and short',()=>{
 });
 test('the same prompt appears in the illustrated book and the writing leaf',async()=>{
   const b=await modulePromise;
-  assert.equal(b.bookPrompt,'I am before I become what I was.');
-  assert.ok(b.prologue(4,'').replaceAll('<br>',' ').replaceAll(',','').includes(b.bookPrompt));
+  assert.equal(b.bookPrompt,'“I am,” before I become what I was.');
+  assert.ok(b.prologue(4,'').replaceAll('<br>',' ').includes(b.bookPrompt));
   const html=b.bookSpread({leaf:'notes',tileId:3});
   assert.ok(html.includes(b.bookPrompt));
   assert.ok(html.includes('What was I trying to protect when I became angry?'));
@@ -48,4 +48,14 @@ test('older entries show dates and link to their own identifiers',async()=>{
   const html=b.bookSpread({leaf:'notes',tileId:3,historical:true,entry:{createdAt:'2026-12-15T12:00:00Z'},previous:{eventId:8,createdAt:'2026-12-10T12:00:00Z'}});
   assert.match(html,/Entry · 2026-12-15/);
   assert.match(html,/#diary\/8">Earlier · 2026-12-10/);
+});
+
+test('the book shows both engine hexagrams and changing lines above the monk question',async()=>{
+  const b=await modulePromise;
+  const result={primaryBinaryValue:0,transformedBinaryValue:4,primaryKingWenNumber:2,transformedKingWenNumber:15,changingLines:[3],lilaMoveSquares:3};
+  const illustration=b.castPanel(result,n=>`art-${n}`,'lines',true);
+  const page=b.bookSpread({leaf:'notes',tileId:2,scene:'Reading',illustration,result,enabled:true});
+  assert.match(page,/data-view-hex="0".*data-changing="3".*data-role="primary"/);
+  assert.match(page,/data-view-lines[\s\S]*data-view-hex="4".*data-role="resulting"[\s\S]*monk-form[\s\S]*book-navigation/);
+  assert.doesNotMatch(b.castPanel(result,String,'lines',false),/data-current-encounter/);
 });

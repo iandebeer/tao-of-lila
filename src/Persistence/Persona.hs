@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Persistence.Persona
   ( listPersonas, getPersona, createPersona, updatePersona, selectPersona
-  , archivePersona, personaHistory, rejectTheme, recordEvidence, questionContext, loadPersona, proposeQuestion
+  , archivePersona, deleteDiary, personaHistory, rejectTheme, recordEvidence, questionContext, loadPersona, proposeQuestion, monkContext
   ) where
 import Control.Exception (throwIO)
 import Data.Aeson (Value, object, (.=))
@@ -76,6 +76,19 @@ archivePersona store user ident = withStore store $ \c -> withTransaction c $ do
   _ <- execute c "UPDATE auth_sessions SET persona_id=NULL WHERE persona_id=?" (Only ident)
   pure new
 
+-- Delete dependent records first, including the audit snapshots produced
+-- by their deletion. The owner lock also prevents concurrent selection.
+deleteDiary :: Store -> User -> Int -> IO Int
+deleteDiary store user ident = withStore store $ \c -> withTransaction c $ do
+  lockPersona c user ident
+  _ <- execute c "UPDATE auth_sessions SET persona_id=NULL WHERE persona_id=?" (Only ident)
+  _ <- execute c "DELETE FROM persona_questions WHERE persona_id=?" (Only ident)
+  _ <- execute c "DELETE FROM journey_workflows WHERE persona_id=?" (Only ident)
+  _ <- execute c "DELETE FROM game_sessions WHERE persona_id=?" (Only ident)
+  _ <- execute c "DELETE FROM persona_audit WHERE persona_id=?" (Only ident)
+  _ <- execute c "DELETE FROM personas WHERE id=? AND player_id=?" (ident,userId user)
+  pure ident
+
 questionContext :: Store -> DomainData -> User -> Int -> IO Value
 questionContext store domain user ident = withStore store $ \c -> do
   persona <- loadPersona c user ident
@@ -119,3 +132,13 @@ rejectTheme store user ident theme = withStore store $ \c -> withTransaction c $
   let new = old {personaThemes=filter ((/=theme) . themeName) (personaThemes old),personaRevision=personaRevision old+1,personaUpdatedAt=timestamp}
   _ <- execute c "UPDATE personas SET document=? WHERE id=?" (PG.Aeson new,ident)
   pure new
+
+-- Context is a whitelist of owned profile and game facts. Never select diary
+-- prose, event questions/journals or the workflow’s private note fields here.
+monkContext :: Store -> User -> IO Value
+monkContext store user = case userPersonaId user of
+  Nothing -> pure (object ["koan" .= ("“I am,” before I become what I was." :: Text)])
+  Just ident -> withStore store $ \connection -> do
+    persona <- loadPersona connection user ident
+    rows <- query connection "SELECT jsonb_build_object('position',s.current_state_id,'workflow', jsonb_build_object('stage',w.document->'workflowStage','casting',w.document->'workflowCasting'),'history',(SELECT jsonb_agg(f) FROM (SELECT e.from_state_id,e.to_state_id,e.casting_result FROM game_events e WHERE e.game_session_id=s.id ORDER BY e.id DESC LIMIT 8) f)) FROM game_sessions s LEFT JOIN journey_workflows w ON w.persona_id=s.persona_id WHERE s.persona_id=? AND s.user_id=?" (ident,userId user) :: IO [Only (PG.Aeson Value)]
+    pure (object ["koan" .= ("“I am,” before I become what I was." :: Text),"persona" .= personaPrompt persona,"game" .= [v | Only (PG.Aeson v) <- rows]])

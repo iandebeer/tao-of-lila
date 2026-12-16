@@ -123,6 +123,8 @@ main = do
     assert ("movement reaches endpoint from " <> show origin) (applyCastingMovement (origin - 1) cast == target)
     assert ("zero movement does not trigger " <> show origin) (applyCastingMovement origin (cast {Casting.lilaMoveSquares = 0}) == origin && castingTransition origin (cast {Casting.lilaMoveSquares = 0}) == Nothing)
     ) boardTransitions
+  mapM_ (\n -> assert ("off-board entry " <> show n) (applyCastingMovement 0 (baseline {Casting.numberChanging=n,Casting.lilaMoveSquares=6-n}) == n)) [0..6]
+  assert "off-board workflow is resumable" (validWorkflow 0 (initialWorkflow 0 Nothing))
   assert "ordinary movement stays on its landing" (applyCastingMovement 1 (baseline {Casting.lilaMoveSquares = 2}) == 3)
   assert "overshoot lands on 72 then follows its snake" (castingLanding 71 (baseline {Casting.lilaMoveSquares = 6}) == 72 && applyCastingMovement 71 (baseline {Casting.lilaMoveSquares = 6}) == 51)
   assert "snake reference is 55 to 3" (fmap SV.destination (relation 55) == Just 3)
@@ -198,7 +200,7 @@ main = do
       fixture = case Casting.result (until ((/=Nothing) . Casting.result) Casting.nextCastingState Casting.initialCastingState) of
         Just result -> result
         Nothing -> error "Incomplete casting fixture"
-  assert "first entry retains all seven engine landings including a stay" (firstLandings == [1..7])
+  assert "on-board tile one retains all seven engine landings including a stay" (firstLandings == [1..7])
   assert "fresh castings use the balanced sampler" (all ((== Casting.LeelaBalanced) . Casting.samplingRule) fresh)
   let legacy = Casting.initialCastingState
       legacyWithoutVersion step = case toJSON step of
@@ -236,7 +238,7 @@ main = do
   assert "mismatched board position requires restart" (not (validWorkflow 2 (initialWorkflow 1 Nothing)))
   assert "missing completed casting requires restart" (not (validWorkflow 1 ((initialWorkflow 1 Nothing) {workflowStage="movement"})))
   assert "finalized questions cannot be edited" (all (not . allowedStage "draft") ["casting", "result", "interpretation", "reflection", "movement"])
-  assert "movement cannot be acknowledged before reflection" (all (not . allowedStage "acknowledge") ["progress", "question", "casting", "result", "interpretation", "reflection"])
+  assert "die activates a completed casting directly" (all (allowedStage "acknowledge") ["result", "interpretation", "reflection", "movement"] && all (not . allowedStage "acknowledge") ["progress", "question", "casting"])
   assert "a completed movement cannot be acknowledged twice" (allowedStage "acknowledge" "movement" && not (allowedStage "acknowledge" "progress"))
   assert "journal edits are restricted to reflection" (allowedStage "journal" "reflection" && not (allowedStage "journal" "casting"))
   assert "King Wen lookup round-trips all 64 values" (all (\n -> (kingWenToBinary n >>= binaryToKingWen) == Just n) [1..64])

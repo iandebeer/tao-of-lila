@@ -86,9 +86,8 @@ migrate store = withStore store $ \connection -> withTransaction connection $ do
   _ <- execute_ connection "ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT"
   _ <- execute_ connection "CREATE TABLE IF NOT EXISTS account_preferences (user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, reading_ai_consent BOOLEAN NOT NULL DEFAULT FALSE, updated_at TIMESTAMPTZ NOT NULL DEFAULT now())"
   _ <- execute_ connection "CREATE TABLE IF NOT EXISTS auth_attempts (username TEXT PRIMARY KEY, attempts INTEGER NOT NULL, started_at TIMESTAMPTZ NOT NULL DEFAULT now())"
-  -- Development data is disposable. Reset the obsolete account-owned layout
-  -- once, rather than manufacturing legacy Personas or migrating saved games.
-  _ <- execute_ connection "DO $$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='journey_workflows' AND column_name='user_id') THEN DROP TABLE IF EXISTS persona_questions, persona_audit, journey_workflows, contemplations, llm_requests, questions, game_events, game_sessions, auth_sessions, personas CASCADE; END IF; END $$"
+  -- Refuse obsolete account-owned schemas rather than deleting saved histories.
+  _ <- execute_ connection "DO $$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='journey_workflows' AND column_name='user_id') THEN RAISE EXCEPTION 'Legacy account-owned schema requires an explicit preservation migration'; END IF; END $$"
   _ <- execute_ connection "CREATE TABLE IF NOT EXISTS personas (id SERIAL PRIMARY KEY, player_id INTEGER NOT NULL REFERENCES users(id), document JSONB NOT NULL, archived BOOLEAN NOT NULL DEFAULT FALSE, UNIQUE(id, player_id))"
   _ <- execute_ connection "CREATE TABLE IF NOT EXISTS auth_sessions (token TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, persona_id INTEGER, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), FOREIGN KEY(persona_id,user_id) REFERENCES personas(id,player_id))"
   _ <- execute_ connection "CREATE TABLE IF NOT EXISTS game_sessions (id SERIAL PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, persona_id INTEGER NOT NULL UNIQUE, current_state_id INTEGER NOT NULL DEFAULT 1 CHECK (current_state_id BETWEEN 1 AND 72), previous_state_id INTEGER, casting JSONB, updated_at TIMESTAMPTZ NOT NULL DEFAULT now(), FOREIGN KEY(persona_id,user_id) REFERENCES personas(id,player_id))"
@@ -104,6 +103,10 @@ migrate store = withStore store $ \connection -> withTransaction connection $ do
   _ <- execute_ connection "ALTER TABLE journey_workflows ADD COLUMN IF NOT EXISTS cast_note_snapshot TEXT NOT NULL DEFAULT ''"
   _ <- execute_ connection "ALTER TABLE game_events ADD COLUMN IF NOT EXISTS tile_note TEXT NOT NULL DEFAULT ''"
   _ <- execute_ connection "ALTER TABLE game_events ADD COLUMN IF NOT EXISTS cast_note_snapshot TEXT NOT NULL DEFAULT ''"
+  _ <- execute_ connection "ALTER TABLE game_sessions DROP CONSTRAINT IF EXISTS game_sessions_current_state_id_check"
+  _ <- execute_ connection "ALTER TABLE game_sessions ADD CONSTRAINT game_sessions_current_state_id_check CHECK (current_state_id BETWEEN 0 AND 72)"
+  _ <- execute_ connection "ALTER TABLE game_sessions ALTER COLUMN current_state_id SET DEFAULT 0"
+  _ <- execute_ connection "CREATE TABLE IF NOT EXISTS diary_entries (id BIGSERIAL PRIMARY KEY, persona_id INTEGER NOT NULL REFERENCES personas(id) ON DELETE CASCADE, event_id INTEGER REFERENCES game_events(id) ON DELETE CASCADE, position INTEGER NOT NULL CHECK(position BETWEEN 0 AND 72), question TEXT NOT NULL DEFAULT '', reflection TEXT NOT NULL DEFAULT '', created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now())"
   PersonaSchema.migratePersonas connection
   Analytics.migrateAnalytics connection
   Reference.migrateReferences connection
@@ -344,6 +347,7 @@ loadCasting :: Connection -> JourneyState -> IO CastingState
 loadCasting connection journey = loadCastingMaybe connection journey >>= maybe freshCastingState pure
 
 resolveState :: DomainData -> Int -> LeelaState
+resolveState _ 0 = LeelaState 0 "Before the board" "“I am,” before I become what I was." "Awaiting the first casting"
 resolveState domain requestedId =
   case filter ((== requestedId) . stateId) (leelaStates domain) of
     state : _ -> state

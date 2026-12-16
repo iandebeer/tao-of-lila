@@ -1,8 +1,8 @@
-import {esc} from './text.js?v=5da650aeb10c73c6';
+import {esc} from './text.js?v=776563fc24935049';
 
 // This layer presents records; it has no API, storage, casting or movement effects.
 export function cardShell({id,title,front,back,footer=''}){
-  return `<section class="card-shell" data-card="${esc(id)}" aria-label="${esc(title)} card"><div class="card-frame" data-card-surface tabindex="0" aria-label="${esc(title)}. Swipe right or press Right Arrow for text; left for artwork."><div data-card-front>${front}</div><div data-card-back hidden><button type="button" data-card-scroll="-1" aria-label="Scroll text up">↑</button><div class="card-prose" tabindex="0" role="region" aria-label="${esc(title)} text">${back}</div><button type="button" data-card-scroll="1" aria-label="Scroll text down">↓</button></div></div>${footer}</section>`;
+  return `<section class="card-shell" data-card="${esc(id)}" aria-label="${esc(title)} card"><div class="card-frame" data-card-surface tabindex="0" aria-label="${esc(title)}. Swipe left or press Left Arrow for text; right for artwork."><div data-card-front>${front}</div><div data-card-back hidden><button type="button" data-card-scroll="-1" aria-label="Scroll text up">↑</button><div class="card-prose" tabindex="0" role="region" aria-label="${esc(title)} text">${back}</div><button type="button" data-card-scroll="1" aria-label="Scroll text down">↓</button></div></div>${footer}</section>`;
 }
 const interactive=target=>target.closest('button,a,input,textarea,select,[contenteditable],[data-no-flip]');
 export function horizontalFlip(dx,dy,threshold=55){return Math.abs(dx)>=threshold&&Math.abs(dx)>Math.abs(dy)*1.6?(dx<0?'text':'art'):null;}
@@ -11,9 +11,10 @@ export function installCardGestures(root=document){
     const front=card.querySelector('[data-card-front]'),back=card.querySelector('[data-card-back]');
     const focusWasInside=card.contains(root.activeElement||document.activeElement);
     front.hidden=text;back.hidden=!text;
+    if(!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches)card.querySelector('[data-card-surface]')?.animate?.([{transform:'perspective(1000px) rotateY(-65deg)',opacity:.5},{transform:'perspective(1000px) rotateY(0)',opacity:1}],{duration:340,easing:'ease-out'});
     if(focusWasInside)card.querySelector('[data-card-surface]')?.focus({preventScroll:true});
   };
-  const cardDirection=(dx,dy,threshold)=>horizontalFlip(-dx,dy,threshold);
+  const cardDirection=(dx,dy,threshold)=>horizontalFlip(dx,dy,threshold);
   const flip=(card,side)=>set(card,side==='text');
   root.addEventListener('click',event=>{
     const card=event.target.closest('[data-card]');if(!card)return;
@@ -24,7 +25,7 @@ export function installCardGestures(root=document){
   root.addEventListener('keydown',event=>{
     const surface=event.target.closest('[data-card-surface]');if(!surface||interactive(event.target))return;
     const card=surface.closest('[data-card]');
-    if(['ArrowRight','ArrowLeft','Enter',' '].includes(event.key)){event.preventDefault();set(card,event.key==='ArrowRight'?true:event.key==='ArrowLeft'?false:card.querySelector('[data-card-back]').hidden);}
+    if(['ArrowRight','ArrowLeft','Enter',' '].includes(event.key)){event.preventDefault();set(card,event.key==='ArrowLeft'?true:event.key==='ArrowRight'?false:card.querySelector('[data-card-back]').hidden);}
   });
   root.addEventListener('dblclick',event=>{const surface=event.target.closest('[data-card-surface]');if(surface&&!interactive(event.target)){event.preventDefault();const card=surface.closest('[data-card]');set(card,card.querySelector('[data-card-back]').hidden);}});
   let touch=null;
