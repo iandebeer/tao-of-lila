@@ -446,8 +446,9 @@ The journey projection adds `history[].landing`, derived by `Engine.Game` from
 recorded casting facts. A completed encounter unlocks its recorded starting tile,
 engine landing and recorded final destination; pending encounters unlock neither
 future landing nor future destination. Current position is always unlocked.
-No schema or historical-data rewrite is needed. The renderer never calculates
-movement to discover visited tiles.
+The renderer never calculates movement to discover visited tiles. Explicit vortex
+travel adds a separate owned history, described below; historical castings are
+never rewritten at migration.
 
 `state-viewer.js` paints the live footer over static artwork glyphs, using the
 colour/bounds-only `leela-footer-art.js` metadata. Original artwork bytes remain
@@ -456,3 +457,29 @@ links stay on its reference reverse. A visited card replaces its lock with the
 casting icon. Casting still belongs to the current persona position: clicking
 that icon on an earlier visited tile returns there first, without changing the
 saved position or creating a casting. Pending castings/results reuse the same slot.
+
+## Explicit vortex exploration and travel
+
+A cast still has an engine-resolved landing and canonical final destination, but
+execution now has two explicit commits. `acknowledge` saves the landing. If it is
+an outgoing vortex origin, the workflow becomes `vortex`, retaining the casting
+and event ID. Its `workflowFrom` matches the actual current origin, so reload is
+valid. A subsequent revision-checked `vortex` command resolves `transitionAt`,
+records the travel, updates the encounter’s final destination and resets progress.
+No second casting is generated. New castings are rejected at vortex origins;
+legacy prototype endpoints obey the same rule. In-progress old castings remain
+resumable, while completed old journeys retain their resting positions.
+
+`vortex_travels` records persona ownership, optional unique game-event association,
+origin, destination and timestamp. It is created additively and cascades with the
+owned diary. Pending landings do not unlock the future destination. Completed
+travel records preserve both endpoints, including legacy origins with no cast
+association. The projection exposes `vortex` and `vortexHistory`; consented monk
+context receives the pending canonical destination through a pure whitelist helper.
+All writes share the existing persona/session locks and workflow revision guard.
+Analytics still counts one casting move, rather than counting the vortex as a die.
+
+Native footer and companion illustrations share `pictograms.js`: yellow yarrow
+sticks for casting, the existing Bookshop portrait for the monk, and an SVG diary.
+The two independent consultation/diary controls match the persona’s 48px size;
+only the footer control depends on whether the current tile has a vortex.

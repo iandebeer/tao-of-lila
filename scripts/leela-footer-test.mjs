@@ -16,7 +16,7 @@ assert.equal(experience.tileControls(23).unlocked,true);
 assert.equal(experience.tileControls(29).unlocked,false,'pending move does not unlock landing');
 assert.equal(experience.tileControls(6).unlocked,false,'pending move does not unlock destination');
 assert.equal(experience.tileControls(1).unlocked,false,'browsing never unlocks a tile');
-assert.equal(experience.tileControls(10).action,'current-tile','historical casting control returns to actual position');
+assert.equal(experience.tileControls(10).action,'current-tile','historical control returns to actual position');
 assert.equal(experience.tileControls(23).action,'direct-cast');
 for(const [stage,action] of [['casting','continue-casting'],['result','open-reading'],['interpretation','open-reading']]){data.workflow.workflowStage=stage;assert.equal(experience.tileControls(23).action,action);}
 data.workflow.workflowStage='progress';
@@ -27,14 +27,23 @@ for(const paint of Object.values(leelaFooterArt)){
 }
 for(let id=1;id<=72;id++){
  const html=leelaCard(catalog,id,null,experience.tileControls(id));
- const actual=[...html.matchAll(/class="leela-vortex [^"]+"[^>]* data-view-state="(\d+)"/g)].map(m=>Number(m[1]));
- assert.deepEqual(actual,transitions.has(id)?[transitions.get(id)]:[],`tile ${id}: outgoing vortex only`);
+ const actual=[...html.matchAll(/data-vortex-destination="(\d+)"/g)].map(m=>Number(m[1]));
+ assert.deepEqual(actual,transitions.has(id)&&experience.tileControls(id).unlocked?[transitions.get(id)]:[],`tile ${id}: only unlocked origins show a vortex`);
  assert.match(html,/leela-footer-mask/,'baked footer is covered');
  assert.equal(html.includes('aria-label="Locked tile"'),!experience.tileControls(id).unlocked);
- assert.equal(html.includes('class="leela-cast-control"'),experience.tileControls(id).unlocked);
+ assert.equal(html.includes('class="leela-cast-control"'),experience.tileControls(id).unlocked&&!transitions.has(id));
+ assert.ok(!(html.includes('class="leela-cast-control"')&&html.includes('class="leela-vortex ')),'one footer action, never both');
 }
 for(let id=1;id<=9;id++)assert.ok(!transitions.has(id),'first row has no outgoing snake or ladder');
 const sibling=createExperience({getData:()=>({...data,game:{gameCurrentState:{stateId:1}},history:[]})});
 assert.equal(sibling.tileControls(10).unlocked,false,'visits are persona-specific');
 assert.equal(data.game.gameCurrentState.stateId,23);
+data={workflow:{workflowStage:'vortex'},vortex:{kind:'ladder',destination:{stateId:23}},game:{gameCurrentState:{stateId:10}},history:[{from:9,landing:10,to:10,completed:true}]};
+assert.equal(experience.tileControls(10).action,'travel-vortex');
+assert.equal(experience.tileControls(23).unlocked,false,'vortex destination stays locked until travelled');
+const waiting=leelaCard(catalog,10,null,experience.tileControls(10));
+assert.match(waiting,/data-action="travel-vortex"/);
+assert.doesNotMatch(waiting,/leela-cast-control|Locked tile/);
+data={workflow:{workflowStage:'progress'},game:{gameCurrentState:{stateId:23}},history:[],vortexHistory:[{from_state_id:10,to_state_id:23}]};
+assert.equal(experience.tileControls(10).unlocked,true,'explicit travel preserves a legacy origin visit');
 console.log('ok - all 20 directed vortices, no first-row departures, unlocked landing/resting tiles, pending isolation and contextual casting controls');

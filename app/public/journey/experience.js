@@ -1,11 +1,12 @@
-import {esc} from './text.js?v=add30b651a088dae';
-import {appPath} from './paths.js?v=add30b651a088dae';
-import {bookPrompt,bookCover} from './bookshop.js?v=add30b651a088dae';
-import {personaAvatar} from './personas.js?v=add30b651a088dae';
+import {castingPictogram,diaryPictogram,monkPictogram} from './pictograms.js?v=cfad8ae932b5089f';
+import {esc} from './text.js?v=cfad8ae932b5089f';
+import {appPath} from './paths.js?v=cfad8ae932b5089f';
+import {bookPrompt,bookCover} from './bookshop.js?v=cfad8ae932b5089f';
+import {personaAvatar} from './personas.js?v=cfad8ae932b5089f';
 
 const symbols={casting:'<path d="m7 27 7-23M12 28l5-24M17 28l3-24M22 27l1-22M5 12l22 5M5 17l21 5"/>',monk:'<path d="M4 4h24v17H15l-8 7v-7H4z"/>',diary:'<path d="M7 3h20v26H7zM11 3v26M17 3v12l3-2 3 2V3"/>',back:'<path d="m13 7-9 9 9 9M4 16h24"/>',home:'<path d="m5 16 11-11 11 11M9 13v14h14V13"/>',export:'<path d="M16 22V3m-7 7 7-7 7 7M5 19v10h22V19"/>',print:'<path d="M9 10V3h14v7M9 23H4V11h24v12h-5M9 19h14v10H9z"/>',edit:'<path d="m5 22 16-17 6 6-17 16-6 1z"/>',plus:'<path d="M16 5v22M5 16h22"/>',trash:'<path d="M5 8h22M12 8V3h8v5M8 8l2 21h12l2-21M14 13v10M19 13v10"/>'};
-export const icon=(action,label,symbol=action,extra='')=>`<button type="button" class="quiet-icon" data-action="${action}" aria-label="${esc(label)}" title="${esc(label)}" ${extra}><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">${symbols[symbol]||symbols.diary}</svg></button>`;
-export const companions=()=>`<nav class="tile-companions" aria-label="Contemplation">${icon('consult-monk','Ask the Monk','monk')}${icon('open-diary','Persona diary','diary')}</nav>`;
+export const icon=(action,label,symbol=action,extra='')=>`<button type="button" class="quiet-icon" data-action="${action}" aria-label="${esc(label)}" title="${esc(label)}" ${extra}>${symbol==='casting'?castingPictogram:`<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">${symbols[symbol]||symbols.diary}</svg>`}</button>`;
+export const companions=()=>`<nav class="tile-companions" aria-label="Contemplation"><button type="button" class="companion-pictogram" data-action="consult-monk" aria-label="Ask the Monk" title="Ask the Monk">${monkPictogram}</button><button type="button" class="companion-pictogram" data-action="open-diary" aria-label="Persona diary" title="Persona diary">${diaryPictogram}</button></nav>`;
 export function returningBookshop(personas,selected){
   return `<section class="returning-bookshop" aria-label="The Bookshop"><div class="bookshop-host"><p class="comic-bubble monk">Welcome back. May I hand you your book, or would you prefer your diary?</p><img src="${appPath('/assets/bookshop/06-monk-replies.webp')}" alt="The familiar Bookshop monk welcomes you" /></div><div class="bookshop-shelf" aria-label="Your books"><button type="button" class="original-book" data-action="resume-book" aria-label="Open Dao of Leela and resume your journey"><img src="${appPath('/assets/bookshop/08-empty-diary-cover.webp')}" alt=""><span>Dao of Leela</span></button>${personas.map(p=>`<button type="button" class="diary-cover shelf-book ${p.personaId===selected?'selected':''}" data-open-persona-diary="${p.personaId}" aria-label="Open ${esc(p.personaName)}’s diary">${personaAvatar(p.personaAvatar,p.personaName)}<span>${esc(p.personaName)}</span><i class="ribbon" aria-hidden="true"></i></button>`).join('')}<button type="button" class="diary-cover shelf-book new-diary" data-action="create-persona" aria-label="Create another persona and diary"><span aria-hidden="true">＋</span></button></div></section>`;
 }
@@ -27,11 +28,12 @@ export function createExperience({getData,getPersona,command,go,render,request,g
   function restore(){const saved=returnState;returnState=null;if(!saved){go();return;}viewed=saved.viewed;go(saved.route);for(const [id,value,checked] of saved.fields){const el=document.getElementById(id);if(el){el.value=value;if(el.type==='checkbox')el.checked=checked;}}if(saved.back){const card=document.querySelector('main [data-card]');if(card){card.querySelector('[data-card-front]').hidden=true;card.querySelector('[data-card-back]').hidden=false;}}scrollTo(0,saved.scroll);}
   function tileControls(id=position()){
     const data=getData(),currentId=current();
-    const visited=new Set([currentId,...(data?.history||[]).filter(event=>event.completed).flatMap(event=>[event.from,event.landing,event.to])]);
+    const visited=new Set([currentId,...(data?.vortexHistory||[]).flatMap(travel=>[travel.from_state_id,travel.to_state_id]),...(data?.history||[]).filter(event=>event.completed).flatMap(event=>[event.from,event.landing,event.to])]);
     if(!visited.has(Number(id)))return {unlocked:false};
-    if(Number(id)!==currentId)return {unlocked:true,action:'current-tile',label:`Return to current tile ${currentId} to cast`};
+    if(Number(id)!==currentId)return {unlocked:true,kind:'return',action:'current-tile',label:`Return to current tile ${currentId}`};
     const stage=data.workflow.workflowStage;
-    return {unlocked:true,action:stage==='casting'?'continue-casting':['result','interpretation','reflection','movement'].includes(stage)?'open-reading':'direct-cast',label:stage==='casting'?'Continue casting':['result','interpretation','reflection','movement'].includes(stage)?'Open saved hexagram':'Begin casting'};
+    if(data.vortex)return {unlocked:true,kind:'vortex',action:'travel-vortex',label:`Follow the vortex to tile ${data.vortex.destination.stateId}`};
+    return {unlocked:true,kind:['casting','result','interpretation','reflection','movement'].includes(stage)?'encounter':'casting',action:stage==='casting'?'continue-casting':['result','interpretation','reflection','movement'].includes(stage)?'open-reading':'direct-cast',label:stage==='casting'?'Continue casting':['result','interpretation','reflection','movement'].includes(stage)?'Open saved hexagram':'Begin casting'};
   }
   function browseBar(){const id=position();return `<nav class="tile-browse" aria-label="Browse Leela tiles">${id>1?`<button type="button" data-browse="${id-1}" aria-label="Previous Leela tile">←</button>`:'<span></span>'}${id!==current()?icon('current-tile',current()?`Return to current tile ${current()}`:'Return before the board','home'):'<span></span>'}${id<72?`<button type="button" data-browse="${Math.max(1,id+1)}" aria-label="Next Leela tile">→</button>`:'<span></span>'}</nav>`;}
   function offboard(){return `<article class="offboard"><div class="offboard-book">${bookCover(getPersona())}</div><p class="koan">${esc(bookPrompt)}</p><p>${getData().history?.length?'Stay with the koan, and cast again when you wish.':'Your first casting opens the way onto the board.'}</p></article>`;}

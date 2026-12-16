@@ -141,16 +141,17 @@ The first row (1–9) has snake arrivals but no outgoing snakes or ladders.
 
 The old card fronts print the connection at both ends, creating an apparent
 upward vortex at a snake’s tail. Fronts now render directed native controls;
-incoming relationships remain on the reverse. A vortex control opens information
-about its destination. It never moves the persona. Landing-triggered transitions
-remain entirely engine-owned.
+incoming relationships remain on the reverse. The current unlocked vortex control explicitly travels to its destination.
+The die stops on the origin first so the player can explore its meaning. Reference
+links on the reverse still open information without moving the persona. Both
+landing and travel remain entirely engine-owned.
 
 Permanent locks are also part of the supplied raster art. Native SVG paint over
 those footer glyphs now makes locks reflect persona-specific history. Paper
 colours and printed-circle bounds in `journey/leela-footer-art.js` were sampled
 from the unchanged 360px approved cards; they have no rule semantics. No image
-is regenerated or rewritten. The yarrow icon replaces the lock on visited tiles,
-including the origin and destination of completed vortex moves. Pending moves
+is regenerated or rewritten. A vortex replaces the lock on a visited outgoing origin; yellow yarrow sticks
+replace it on other visited tiles. Only one footer control is shown at a time. Pending moves
 and browsing do not unlock anything. On a previously visited tile, that icon
 returns to the current tile before casting. Current tiles use it to begin/resume
 a casting or reopen the saved result, with no separate Begin casting text button.
@@ -159,3 +160,20 @@ Validation: `node scripts/leela-footer-test.mjs`, complete artwork hash checks,
 Cabal transition/landing-history tests, and the consolidated browser flow cover
 all 72 card footers, all 20 directed links, first-row absence, visited/pending
 states, persona isolation and icon-only casting.
+
+### Pictogram and travel refinement
+
+The native footer now displays either the locked state, an explicit vortex action,
+or a yellow bundle of yarrow sticks. A casting landing on an origin is durable
+before travel. Flipping, consultation, diary visits and reload leave that origin
+occupied; tapping the vortex is the only action that commits the departure. The
+server rejects fresh casting there, including through prototype endpoints.
+The monk and diary pictograms are 48px, matching the persona control. Monk is
+left-aligned under the illustration; diary is right-aligned. Source artwork is
+reused unchanged, with no new generated raster assets.
+
+`vortex-travel-test.mjs` exercises the real server/UI at the deterministic
+9 → 10 → 23 fixture, including preserved exploration, duplicate protection,
+blocked casting, reload, historical browsing and measured pictogram sizes.
+The database suite separately exercises all 20 canonical transitions and legacy
+resting origins. The fixture installer only accepts a loopback preview database.

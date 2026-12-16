@@ -1,0 +1,64 @@
+// Opt-in browser acceptance. Uses a disposable loopback database only.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const {chromium}=await import(process.env.LEELA_PLAYWRIGHT_MODULE||'playwright');
+const base=process.env.LEELA_TEST_URL||'http://127.0.0.1:8096/preview';
+const database=process.env.LEELA_VORTEX_TEST_DB;
+assert.ok(database,'Set LEELA_VORTEX_TEST_DB to a disposable loopback leela_preview database');
+const db=new URL(database),url=new URL(base);
+assert.ok(['127.0.0.1','localhost','[::1]'].includes(db.hostname)&&db.pathname==='/leela_preview');
+assert.ok(['127.0.0.1','localhost','[::1]'].includes(url.hostname),'Never install fixtures in a remote preview or production');
+const browser=await chromium.launch({channel:process.env.LEELA_BROWSER_CHANNEL||'chrome',headless:true});
+const page=await browser.newPage({viewport:{width:375,height:667},deviceScaleFactor:2});
+const failures=[];page.on('pageerror',error=>failures.push(error.message));
+let token;
+async function api(path,method='GET',data,expected=200){const r=await page.request.fetch(base+path,{method,headers:token?{Authorization:`Bearer ${token}`}:{},data});assert.equal(r.status(),expected,await r.text());return r.json();}
+try{
+ await page.goto(base+'/journey/');
+ token=(await api('/auth/register','POST',{authUsername:'vortex_'+Date.now(),authPassword:'disposable-vortex-password'})).authToken;
+ const p=await api('/personas','POST',{draftName:'Vortex pilgrim',draftDescription:'Disposable browser acceptance',draftContext:'Fictional',draftAttributes:[],draftAvatar:null,draftRevision:null});
+ await api(`/personas/${p.personaId}/select`,'POST');
+ const projection=await api('/journey-session');
+ const cast=JSON.parse(readFileSync('app/public/journey/castings.json')).ordinary.at(-1);
+ assert.equal(cast.result.lilaMoveSquares,1);
+ const quoted=value=>"'"+JSON.stringify(value).replaceAll("'","''")+"'::jsonb";
+ assert.ok(Number.isInteger(p.personaId)&&Number.isInteger(projection.game.gameJourney.journeySessionId));
+ const workflow={...projection.workflow,workflowRevision:10,workflowStage:'result',workflowFrom:9,workflowPrevious:1,workflowCasting:cast};
+ const sql=`BEGIN;
+ UPDATE game_sessions SET current_state_id=9,previous_state_id=1 WHERE persona_id=${p.personaId};
+ WITH event AS (INSERT INTO game_events(game_session_id,from_state_id,to_state_id,question,journal,casting_result,raw_casting) VALUES (${projection.game.gameJourney.journeySessionId},9,10,'Explicit vortex fixture','',${quoted(cast.result)},${quoted(cast)}) RETURNING id)
+ UPDATE journey_workflows SET document=jsonb_set(${quoted(workflow)},'{workflowEventId}',to_jsonb(event.id)) FROM event WHERE persona_id=${p.personaId};
+ COMMIT;`;
+ execFileSync(process.env.LEELA_PSQL||'psql',[database,'-X','-v','ON_ERROR_STOP=1','-q','-c',sql]);
+ await page.evaluate(t=>sessionStorage.setItem('leela-preview-token',t),token);
+ await page.goto(base+'/journey/#interpretation');await page.reload();
+ await page.getByRole('button',{name:'Activate move 1',exact:true}).click();
+ const vortex=page.locator('[data-card="leela-10"] [data-action="travel-vortex"]');await vortex.waitFor();
+ assert.equal(await page.locator('.leela-cast-control').count(),0,'vortex tile offers no casting');
+ assert.equal(await page.locator('.leela-lock-control').count(),0,'landed tile is unlocked');
+ let saved=await api('/journey-session');assert.equal(saved.game.gameCurrentState.stateId,10);assert.equal(saved.workflow.workflowStage,'vortex');assert.equal(saved.history[0].to,10);assert.equal(saved.vortexHistory.length,0);
+ const sizes=await page.evaluate(()=>{const orb=document.querySelector('#persona-orb').getBoundingClientRect();const buttons=[...document.querySelectorAll('.companion-pictogram')].map(b=>{const r=b.getBoundingClientRect();return {x:r.x,width:r.width,height:r.height};});return {orb:{width:orb.width,height:orb.height},buttons};});
+ assert.equal(sizes.buttons.length,2);for(const b of sizes.buttons){assert.equal(b.width,sizes.orb.width);assert.equal(b.height,sizes.orb.height);}assert.ok(sizes.buttons[0].x<sizes.buttons[1].x);
+ assert.equal(await page.locator('.monk-pictogram').count(),1);assert.equal(await page.locator('.diary-pictogram').count(),1);
+ const surface=page.locator('[data-card-surface]');await surface.focus();await page.keyboard.press('ArrowLeft');assert.ok(await page.locator('[data-card-back]').isVisible());await page.keyboard.press('ArrowRight');
+ await page.getByRole('button',{name:'Persona diary',exact:true}).click();await page.getByRole('button',{name:'Return to your place'}).click();await vortex.waitFor();
+ await page.getByRole('button',{name:'Ask the Monk',exact:true}).click();await page.getByRole('button',{name:'Return to your place'}).click();await vortex.waitFor();
+ await page.reload();await vortex.waitFor();
+ saved=await api('/journey-session');
+ await api('/journey-session','POST',{expectedRevision:saved.workflow.workflowRevision,commandPersonaId:p.personaId,commandAction:'begin'},409);
+ await api('/game/casting/new','POST',{},409);
+ await page.locator('[data-card-front] img').evaluate(img=>img.decode());await page.screenshot({path:'/tmp/leela-pending-vortex-mobile.png',fullPage:true});
+ await vortex.click();const castButton=page.locator('[data-card="leela-23"] .leela-cast-control');await castButton.waitFor();
+ const followed=await api('/journey-session');assert.equal(followed.game.gameCurrentState.stateId,23);assert.equal(followed.workflow.workflowStage,'progress');assert.equal(followed.history[0].to,23);assert.equal(followed.vortexHistory.length,1);
+ await api('/journey-session','POST',{expectedRevision:saved.workflow.workflowRevision,commandPersonaId:p.personaId,commandAction:'vortex'},409);
+ await api('/journey-session','POST',{expectedRevision:followed.workflow.workflowRevision,commandPersonaId:p.personaId,commandAction:'vortex'},409);
+ await page.locator('[data-card-front] img').evaluate(img=>img.decode());await page.screenshot({path:'/tmp/leela-yellow-casting-mobile.png',fullPage:true});
+ for(let n=22;n>=10;n--)await page.getByRole('button',{name:'Previous Leela tile',exact:true}).click();
+ const historical=page.locator('[data-card="leela-10"] .leela-vortex');await historical.waitFor();assert.equal(await historical.getAttribute('data-action'),'current-tile');await historical.click();await castButton.waitFor();
+ assert.equal((await api('/journey-session')).workflow.workflowRevision,followed.workflow.workflowRevision,'browsing and returning never travel again');
+ await page.setViewportSize({width:1280,height:900});await page.screenshot({path:'/tmp/leela-pictograms-desktop.png',fullPage:true});
+ await castButton.click();await page.locator('#scene').waitFor();assert.equal((await api('/journey-session')).workflow.workflowStage,'casting');
+ assert.deepEqual(failures,[]);
+ console.log('PASS: die lands at vortex origin; explore, diary, monk and reload preserve it; fresh casting blocked; one explicit travel reaches destination; yellow casting and equal-size monk/diary pictograms; historical browsing never moves.');
+}catch(error){console.error(page.url(),await page.locator('body').innerText());await page.screenshot({path:'/tmp/leela-vortex-travel-failure.png',fullPage:true});throw error;}finally{await browser.close();}

@@ -24,6 +24,7 @@ import Domain.Persona
 import Domain.Types (LeelaState (..))
 import Domain.Loading (loadDomainData)
 import qualified Engine.Casting as Casting
+import Engine.Game (boardTransitions, transitionAt)
 import Persistence.Postgres
 import qualified Persistence.Persona as P
 import qualified Persistence.Journey as J
@@ -209,12 +210,47 @@ acceptance store = do
       assert "acknowledgment records exactly one completed move" (counts==[Only 1])
     assert "transition acknowledgment survives reload" (acknowledged==reloaded)
     assert "history retains the landed vortex origin for unlocking" (historyLanding reloaded==Just origin)
+    landed <- getGameView store domain player
+    assert "die stops at the vortex origin for exploration" (journeyCurrentStateId (gameJourney landed)==origin)
+    beginBlocked <- try (J.commandJourney store domain player (JourneyCommand (revision reloaded) (userPersonaId player) "begin" Nothing Nothing)) :: IO (Either StoreError Value)
+    assert "new casting is blocked while a vortex is pending" (case beginBlocked of Left (Conflict _) -> True; _ -> False)
+    prototypeBlocked <- try (newCasting store domain player) :: IO (Either StoreError GameView)
+    assert "prototype cannot bypass pending vortex" (case prototypeBlocked of Left (Conflict _) -> True; _ -> False)
+    assert "destination does not itself have an outgoing vortex" (transitionAt target==Nothing)
+    monkFacts <- P.monkContext store player
+    let monkDestination = case fromJSON (field "game" monkFacts) :: Result [Value] of Success (g:_) -> field "destination" (field "vortex" g); _ -> Null
+    assert "monk receives the pending vortex destination" (monkDestination==Number (fromIntegral target))
+    followed <- J.commandJourney store domain player (JourneyCommand (revision reloaded) (userPersonaId player) "vortex" Nothing Nothing)
+    resumed <- J.getJourney store domain player
+    assert "vortex travel survives reload" (followed==resumed)
+    duplicateTravel <- try (J.commandJourney store domain player (JourneyCommand (revision reloaded) (userPersonaId player) "vortex" Nothing Nothing)) :: IO (Either StoreError Value)
+    assert "duplicate vortex click cannot apply twice" (case duplicateTravel of Left (Conflict _) -> True; _ -> False)
+    withStore store $ \c -> do
+      rows <- query c "SELECT from_state_id,to_state_id FROM vortex_travels WHERE persona_id=?" (Only (personaId persona)) :: IO [(Int,Int)]
+      assert "one durable vortex travel records the actual endpoints" (rows==[(origin,target)])
     final <- getGameView store domain player
     assert "Persona rests at the snake or ladder endpoint" (journeyCurrentStateId (gameJourney final)==target)
     assert "pending history agrees with acknowledged destination" (any (\entry -> gameEventId entry==event && gameEventToStateId entry==target) (gameHistory final))
     repeated <- try (J.commandJourney store domain player (JourneyCommand (revision pending) (userPersonaId player) "acknowledge" Nothing Nothing)) :: IO (Either StoreError Value)
     assert "retry cannot apply the transition twice" (case repeated of Left (Conflict _) -> True; _ -> False)
-    ) [(37,66),(55,3)]
+    ) [(origin,target) | (origin,_,target) <- boardTransitions]
+  legacy <- P.createPersona store owner draft
+  let legacyUser=owner {userPersonaId=Just (personaId legacy)}
+  withStore store $ \c -> do
+    _ <- execute c "UPDATE game_sessions SET current_state_id=37 WHERE persona_id=?" (Only (personaId legacy))
+    pure ()
+  legacyWaiting <- J.getJourney store domain legacyUser
+  legacyBegin <- try (J.commandJourney store domain legacyUser (JourneyCommand (revision legacyWaiting) (userPersonaId legacyUser) "begin" Nothing Nothing)) :: IO (Either StoreError Value)
+  assert "old resting vortex origins cannot begin a new casting" (case legacyBegin of Left (Conflict _) -> True; _ -> False)
+  legacyPrototype <- try (newCasting store domain legacyUser) :: IO (Either StoreError GameView)
+  assert "prototype cannot cast from an old resting vortex origin" (case legacyPrototype of Left (Conflict _) -> True; _ -> False)
+  legacyTravel <- J.commandJourney store domain legacyUser (JourneyCommand (revision legacyWaiting) (userPersonaId legacyUser) "vortex" Nothing Nothing)
+  legacyPosition <- getGameView store domain legacyUser
+  assert "old resting origins can follow their original vortex" (journeyCurrentStateId (gameJourney legacyPosition)==66)
+  _ <- J.commandJourney store domain legacyUser (JourneyCommand (revision legacyTravel) (userPersonaId legacyUser) "begin" Nothing Nothing)
+  withStore store $ \c -> do
+    [Only visits] <- query c "SELECT count(*) FROM vortex_travels WHERE persona_id=? AND from_state_id=37 AND to_state_id=66" (Only (personaId legacy)) :: IO [Only Int]
+    assert "legacy-origin visit remains durably unlocked after another casting begins" (visits==1)
   _ <- J.getJourney store domain ub
   -- Invalid board data is repaired independently of the login session.
   withStore store $ \c -> do

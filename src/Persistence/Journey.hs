@@ -107,6 +107,7 @@ transition connection domain user workflow command = case commandAction command 
     _ <- execute connection "UPDATE persona_questions SET player_final_text=? WHERE id=(SELECT id FROM persona_questions WHERE persona_id=? AND finalized_at IS NULL ORDER BY id DESC LIMIT 1)" (text,selectedPersonaId user)
     pure workflow {workflowQuestion=text}
   "begin" -> do
+      if transitionAt (workflowFrom workflow) /= Nothing then throwIO (Conflict "Follow the vortex before beginning another casting") else pure ()
       game <- loadGameView connection domain user
       finalized <- execute connection "UPDATE persona_questions SET player_final_text=?,finalized_at=now() WHERE id=(SELECT id FROM persona_questions WHERE persona_id=? AND finalized_at IS NULL ORDER BY id DESC LIMIT 1)" (workflowQuestion workflow,selectedPersonaId user)
       if finalized > 0 then pure () else do
@@ -135,7 +136,7 @@ transition connection domain user workflow command = case commandAction command 
     casting <- requireCasting workflow
     result <- maybe (throwIO (Conflict "Complete all six lines first")) pure (Casting.result casting)
     game <- loadGameView connection domain user
-    let destination = applyCastingMovement (workflowFrom workflow) result
+    let destination = castingLanding (workflowFrom workflow) result
     rows <- query connection "INSERT INTO game_events (game_session_id, from_state_id, to_state_id, question, journal, casting_result, raw_casting, previous_state_id) VALUES (?, ?, ?, ?, '', ?, ?, ?) RETURNING id" (journeySessionId (gameJourney game), workflowFrom workflow, destination, workflowQuestion workflow, PG.Aeson result, PG.Aeson casting, workflowPrevious workflow) :: IO [Only Int]
     case rows of
       [Only eventId] -> do
@@ -160,11 +161,24 @@ transition connection domain user workflow command = case commandAction command 
     Analytics.recordEvent connection (userId user) "move" (workflowEventId workflow)
     casting <- requireCasting workflow
     result <- maybe (throwIO (Conflict "No completed casting")) pure (Casting.result casting)
-    let destination = applyCastingMovement (workflowFrom workflow) result
-    _ <- execute connection "UPDATE game_sessions SET previous_state_id = ?, current_state_id = ?, casting = ?, updated_at = now() WHERE persona_id = ?" (workflowFrom workflow, destination, PG.Aeson casting, selectedPersonaId user)
-    -- Pending encounters created before topology was enabled must record the
-    -- same destination that is now committed to the Persona's session.
-    _ <- execute connection "UPDATE game_events SET to_state_id = ?, acknowledged_at=now() WHERE id = ? AND game_session_id = (SELECT id FROM game_sessions WHERE persona_id = ?)" (destination, workflowEventId workflow, selectedPersonaId user)
+    let origin = workflowFrom workflow
+        landing = castingLanding origin result
+        waiting = castingTransition origin result /= Nothing
+    _ <- execute connection "UPDATE game_sessions SET previous_state_id = ?, current_state_id = ?, casting = ?, updated_at = now() WHERE persona_id = ?" (origin, landing, PG.Aeson casting, selectedPersonaId user)
+    _ <- execute connection "UPDATE game_events SET to_state_id = ?, acknowledged_at=now() WHERE id = ? AND game_session_id = (SELECT id FROM game_sessions WHERE persona_id = ?)" (landing, workflowEventId workflow, selectedPersonaId user)
+    pure $ if waiting
+      then (initialWorkflow landing (Just origin)) {workflowStage="vortex",workflowCasting=Just casting,workflowEventId=workflowEventId workflow,workflowJournal=workflowJournal workflow}
+      else initialWorkflow landing (Just origin)
+  "vortex" -> do
+    (_, destination) <- maybe (throwIO (Conflict "There is no outgoing vortex on the current tile")) pure (transitionAt (workflowFrom workflow))
+    _ <- execute connection "INSERT INTO vortex_travels(persona_id,game_event_id,from_state_id,to_state_id) VALUES (?,?,?,?)" (selectedPersonaId user,if workflowStage workflow == "vortex" then workflowEventId workflow else Nothing,workflowFrom workflow,destination)
+    _ <- execute connection "UPDATE game_sessions SET previous_state_id=?,current_state_id=?,updated_at=now() WHERE persona_id=?" (workflowFrom workflow,destination,selectedPersonaId user)
+    -- Only this pending encounter is completed. Legacy completed histories stay
+    -- untouched when an old saved position happens to be a vortex origin.
+    if workflowStage workflow == "vortex" then do
+      changed <- execute connection "UPDATE game_events SET to_state_id=? WHERE id=? AND game_session_id=(SELECT id FROM game_sessions WHERE persona_id=?) AND acknowledged_at IS NOT NULL" (destination,workflowEventId workflow,selectedPersonaId user)
+      if changed /= 1 then throwIO (CorruptData "The pending vortex has no acknowledged landing") else pure ()
+    else pure ()
     pure (initialWorkflow destination (Just (workflowFrom workflow)))
   _ -> throwIO (InvalidInput "Unknown journey command")
   where
@@ -196,17 +210,21 @@ projection connection domain user workflow = do
   notes <- query connection "SELECT tile_note FROM journey_workflows WHERE persona_id=?" (Only (selectedPersonaId user)) :: IO [Only T.Text]
   questions <- query connection "SELECT to_jsonb(q) FROM persona_questions q WHERE persona_id=? ORDER BY id DESC" (Only (selectedPersonaId user)) :: IO [Only (PG.Aeson Value)]
   entries <- query connection "SELECT to_jsonb(d) FROM diary_entries d WHERE persona_id=? ORDER BY id DESC" (Only (selectedPersonaId user)) :: IO [Only (PG.Aeson Value)]
-  let result = workflowCasting workflow >>= Casting.result
+  travels <- query connection "SELECT to_jsonb(v) FROM vortex_travels v WHERE persona_id=? ORDER BY id DESC" (Only (selectedPersonaId user)) :: IO [Only (PG.Aeson Value)]
+  let result = if workflowStage workflow == "vortex" then Nothing else workflowCasting workflow >>= Casting.result
       movement = fmap (\casting -> object ["amount" .= movementAmount (workflowFrom workflow) casting, "from" .= resolveState domain (workflowFrom workflow), "landing" .= resolveState domain (castingLanding (workflowFrom workflow) casting), "final" .= resolveState domain (applyCastingMovement (workflowFrom workflow) casting), "consequence" .= fmap (transitionName . fst) (castingTransition (workflowFrom workflow) casting)]) result
   aiEnabled <- readingAIAllowed connection user
   pure $ object
     [ "aiConsent" .= aiEnabled
+    , "vortexHistory" .= [value | Only (PG.Aeson value) <- travels]
     , "diaryEntries" .= [value | Only (PG.Aeson value) <- entries]
     , "tileNote" .= case notes of [Only note] -> note; _ -> ("" :: T.Text)
     , "workflow" .= workflow, "game" .= gameProjection game
     , "fromState" .= resolveState domain (workflowFrom workflow)
     , "previousState" .= fmap (resolveState domain) (if workflowStage workflow == "progress" then journeyPreviousStateId (gameJourney game) else workflowPrevious workflow)
     , "interpretation" .= case advice of [Only (PG.Aeson value)] -> Just value; _ -> Nothing
+    , "vortex" .= (if workflowStage workflow `elem` ["progress","question","vortex"] then
+        fmap (\(kind,target) -> object ["kind" .= transitionName kind,"from" .= resolveState domain (workflowFrom workflow),"destination" .= resolveState domain target]) (transitionAt (workflowFrom workflow)) else Nothing)
     , "movement" .= movement
     , "questions" .= [value | Only (PG.Aeson value) <- questions]
     , "history" .= [historyProjection value | Only (PG.Aeson value) <- history]

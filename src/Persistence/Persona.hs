@@ -4,7 +4,9 @@ module Persistence.Persona
   , archivePersona, deleteDiary, personaHistory, rejectTheme, recordEvidence, questionContext, loadPersona, proposeQuestion, monkContext
   ) where
 import Control.Exception (throwIO)
-import Data.Aeson (Value, object, (.=))
+import Data.Aeson (Value (..), Result (..), fromJSON, object, (.=))
+import qualified Data.Aeson.KeyMap as KM
+import Engine.Game (transitionAt, BoardTransition (..))
 import Data.Text (Text)
 import qualified Data.Text as T
 import Data.Time (getCurrentTime)
@@ -141,4 +143,17 @@ monkContext store user = case userPersonaId user of
   Just ident -> withStore store $ \connection -> do
     persona <- loadPersona connection user ident
     rows <- query connection "SELECT jsonb_build_object('position',s.current_state_id,'workflow', jsonb_build_object('stage',w.document->'workflowStage','casting',w.document->'workflowCasting'),'history',(SELECT jsonb_agg(f) FROM (SELECT e.from_state_id,e.to_state_id,e.casting_result FROM game_events e WHERE e.game_session_id=s.id ORDER BY e.id DESC LIMIT 8) f)) FROM game_sessions s LEFT JOIN journey_workflows w ON w.persona_id=s.persona_id WHERE s.persona_id=? AND s.user_id=?" (ident,userId user) :: IO [Only (PG.Aeson Value)]
-    pure (object ["koan" .= ("“I am,” before I become what I was." :: Text),"persona" .= personaPrompt persona,"game" .= [v | Only (PG.Aeson v) <- rows]])
+    pure (object ["koan" .= ("“I am,” before I become what I was." :: Text),"persona" .= personaPrompt persona,"game" .= [withVortexFact v | Only (PG.Aeson v) <- rows]])
+
+-- The pending departure is a recorded game fact, separate from diary prose.
+withVortexFact :: Value -> Value
+withVortexFact value@(Object fields) = case KM.lookup "position" fields of
+  Just position -> case fromJSON position :: Result Int of
+    Success origin ->
+      let stage = case KM.lookup "workflow" fields of Just (Object workflow) -> KM.lookup "stage" workflow; _ -> Nothing
+          resting = stage `elem` [Nothing,Just Null,Just (String "progress"),Just (String "question"),Just (String "vortex")]
+          vortex = if resting then fmap (\(kind,target) -> object ["from" .= origin,"destination" .= target,"kind" .= (case kind of Snake -> ("snake" :: Text); Ladder -> "ladder")]) (transitionAt origin) else Nothing
+      in Object (KM.insert "vortex" (maybe Null id vortex) fields)
+    _ -> value
+  _ -> value
+withVortexFact value = value

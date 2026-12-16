@@ -170,3 +170,17 @@ body[data-journey-screen="tile"] main,body[data-journey-screen="progress"] main,
 /* The supplied card images have permanent locks and bidirectional vortex marks.
    Native footer controls replace those printed glyphs without rewriting assets. */
 .leela-illustrated-front{position:relative;height:100%;min-height:0;width:100%}.leela-illustrated-front>.card-front-art{height:100%;width:100%}.leela-footer-mask{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.leela-live-footer{position:absolute;inset:0;pointer-events:none}.leela-live-footer>*{position:absolute;pointer-events:auto;top:84%;left:50%;transform:translateX(-50%)}.leela-cast-control,.leela-lock-control{width:clamp(44px,15%,66px);height:9%;min-height:44px;display:grid;place-items:center;padding:4px;border:0;background:transparent;color:#79501e}.leela-cast-control svg,.leela-lock-control svg{width:30px;height:30px}.outgoing-footer .leela-cast-control,.outgoing-footer .leela-lock-control{left:31.5%}.leela-vortex{left:66.5%;top:81%;width:24%;height:14%;min-height:44px;background:transparent;padding:0;border:0;display:grid;place-items:center}.leela-vortex>svg{width:100%;height:100%;position:absolute;inset:0}.leela-vortex>span{position:relative;align-self:end;margin-bottom:10%;font:600 clamp(.65rem,2.6vw,1rem)/1 Georgia,serif;color:#fff2cf;text-shadow:0 1px 2px #25112e}.leela-vortex:hover{background:transparent!important}.leela-cast-control:hover{background:#ad8a4e22!important;border-radius:50%}.tile-stage .entry-casting{display:flex;justify-content:center}.tile-stage .entry-casting .quiet-icon{width:44px;height:44px;padding:9px;border:0;background:transparent}.tile-browse>button:last-child{justify-self:end}.tile-browse>button:nth-child(2){justify-self:center}
+
+:root{--persona-pictogram-size:48px}
+.persona-orb{width:var(--persona-pictogram-size);height:var(--persona-pictogram-size);min-height:var(--persona-pictogram-size)}
+.persona-orb img{width:var(--persona-pictogram-size);height:var(--persona-pictogram-size)}
+.tile-companions{width:min(100%,32rem);justify-content:space-between;padding:0 3px;margin:12px auto}
+.companion-pictogram{display:grid;place-items:center;width:var(--persona-pictogram-size);height:var(--persona-pictogram-size);min-width:var(--persona-pictogram-size);min-height:var(--persona-pictogram-size);padding:0;border:0;background:transparent;border-radius:50%}
+.companion-pictogram>img,.companion-pictogram>svg{display:block;width:var(--persona-pictogram-size);height:var(--persona-pictogram-size)}
+.companion-pictogram>.monk-pictogram{border-radius:50%;object-fit:cover;object-position:50% 28%;border:1px solid #ae8b53}
+.companion-pictogram:hover{background:#ad8a4e18!important}
+.leela-live-footer>.leela-vortex{left:50%;top:83%;width:clamp(44px,17%,64px);height:11%;min-height:44px}
+.leela-live-footer>.leela-cast-control,.leela-live-footer>.leela-lock-control{left:50%}
+.leela-vortex>span{font-size:clamp(.6rem,2.3vw,.9rem);margin-bottom:7%}
+.leela-cast-control>.casting-pictogram{width:34px;height:34px}
+body[data-journey-screen="vortex"] main{padding:12px 12px 24px}

@@ -577,9 +577,9 @@ Leela. Swipe left for the reverse and right for artwork; use Left/Right Arrow,
 Enter, or double-click on desktop. Reverse content scrolls vertically. Browsing
 arrows explore all 72 tiles without changing position or unlocking a tile; the
 small home icon returns directly to the actual position. A tile stays unlocked
-after landing on it, including a snake/ladder origin visited before its immediate
-transition. Its footer lock becomes a yarrow-stalk casting icon; on an older
-visited tile that icon returns to the current position before casting. Unvisited
+after landing on it, including a snake/ladder origin. Its lock becomes a vortex
+control on an outgoing origin or yellow-stalk casting elsewhere. On an older
+visited tile, the pictogram first returns to the current position. Unvisited
 tiles cannot start a casting. The same icon resumes pending castings or opens
 the saved hexagram. Monk and diary icons
 open independent spaces and restore the card and side on return.
@@ -595,10 +595,12 @@ perspectives. The canonical koan is exactly:
 
 New personas start off-board, represented internally by position `0`. Their
 first casting enters tile 1–6 according to its number of changing lines; zero
-leaves them off-board. Once on-board, recorded movement and vortex rules remain
-unchanged. Cast as often as desired. Die activation commits movement under the
-existing transaction/revision guard, without a compulsory question, reading or
-reflection. Existing personas and saved castings are not rewritten.
+leaves them off-board. On-board movement amounts and vortex endpoints remain
+unchanged. Cast as often as desired. Die activation commits the landing under
+the existing transaction/revision guard, without a compulsory question, reading or reflection. If that tile has a
+vortex, the persona stays there to explore; only tapping its vortex travels to
+the canonical destination. Fresh castings are blocked until then. Existing
+personas and saved castings are not rewritten.
 
 The preview-only authenticated `POST /preview/monk` accepts `scene` (up to
 12,000 characters) and `question` (up to 600), using persisted AI consent.
@@ -635,8 +637,33 @@ delete the persona, its journey, entries, readings and audit snapshots in one
 transaction. The response is the deleted ID. Account and usage totals remain.
 The existing `DELETE /personas/{personaId}` still archives the persona.
 
-The card fronts show vortexes only at the 20 outgoing snake/ladder origins in
+Unlocked card fronts show vortexes only at the 20 outgoing snake/ladder origins in
 the existing Leela board map. Tiles 1–9 have no outgoing vortex. Incoming links
 (such as 63 → 2 and 55 → 3) remain available on the reverse as reference text.
 The original WebP files are unchanged; native footer paint and accessible controls
 replace their static locks and bidirectional printed marks.
+
+### Explore before vortex travel
+
+The tile footer has one state-dependent control: a lock before visiting, a vortex
+on an unlocked outgoing origin, or yellow yarrow sticks on a normal unlocked tile.
+The die first lands on the origin; the authenticated `vortex` journey command is
+an explicit second movement. Reload, diary and monk visits preserve this waiting
+position. Revisions and a unique casting association prevent duplicate travel.
+The server derives the destination; the browser never supplies a movement result.
+Existing completed journeys retain their saved positions and histories. Old
+resting origins can follow their vortex, and old unfinished castings remain saved.
+
+The additive `vortex_travels` table records owned departures and arrivals with
+an optional casting link and timestamp. `vortexHistory` and the pending `vortex`
+are returned in `/journey-session`; these visits preserve permanent unlocks.
+The monk’s consented context includes the pending destination, excluding diary
+prose. Prototype casting endpoints cannot bypass the pending-vortex restriction.
+
+The monk portrait sits on the left beneath the illustration and the diary
+pictogram on the right. Both share the persona control’s 48px square size. The
+existing monk artwork is reused; yellow sticks and the diary are native SVG.
+
+For deterministic local acceptance run `node scripts/vortex-travel-test.mjs` with
+`LEELA_VORTEX_TEST_DB` set to a disposable loopback `leela_preview` database and
+`LEELA_TEST_URL` set to its local preview API. The test refuses remote fixtures.

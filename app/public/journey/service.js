@@ -1,17 +1,17 @@
-import {api} from './api.js?v=add30b651a088dae';
-import {createDemo} from './demo.js?v=add30b651a088dae';
+import {api} from './api.js?v=cfad8ae932b5089f';
+import {createDemo} from './demo.js?v=cfad8ae932b5089f';
 const params=new URLSearchParams(location.search);
 export const preview=params.has('demo');
 export const scenario=params.get('scenario')||'ordinary';
 let fixture, state, initial;
-const cacheKey=`tao-journey-preview-mod7-v1-${scenario}`;
+const cacheKey=`tao-journey-preview-explicit-vortex-v2-${scenario}`;
 export const journey={
   get state(){return state;},
   get initial(){return initial;},
   async load(){
     if(preview){
       if(!fixture){
-        const [seed,traces]=await Promise.all([fetch('./preview.json?v=add30b651a088dae').then(r=>r.json()),fetch('./castings.json?v=add30b651a088dae').then(r=>r.json())]);
+        const [seed,traces]=await Promise.all([fetch('./preview.json?v=cfad8ae932b5089f').then(r=>r.json()),fetch('./castings.json?v=cfad8ae932b5089f').then(r=>r.json())]);
         fixture=createDemo(seed,traces,scenario);initial=fixture.initial;
         try{const saved=sessionStorage.getItem(cacheKey);if(saved)fixture.restore(JSON.parse(saved));}catch{}
       }

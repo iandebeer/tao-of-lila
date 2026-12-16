@@ -1,0 +1,6 @@
+import {appPath} from './paths.js?v=cfad8ae932b5089f';
+
+// Native UI artwork, shared by the tile footer and the off-board entry control.
+export const castingPictogram=`<svg class="casting-pictogram" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke-linecap="round"><g stroke="#8b6117" stroke-width="3.4"><path d="m12 4 8 36M18 3l3 38M25 3l-2 38M32 5l-7 35M7 8l15 31M36 9 25 38"/></g><g stroke="#edc74b" stroke-width="2.2"><path d="m12 4 8 36M18 3l3 38M25 3l-2 38M32 5l-7 35M7 8l15 31M36 9 25 38"/></g><path d="M15 24q7 4 14 0M16 27q6 4 12 0" stroke="#754827" stroke-width="3"/></svg>`;
+export const diaryPictogram=`<svg class="diary-pictogram" viewBox="0 0 44 44" aria-hidden="true"><path d="M9 4h25a3 3 0 0 1 3 3v32H11a4 4 0 0 1-4-4V8a4 4 0 0 1 2-4Z" fill="#344b38" stroke="#8e6c37" stroke-width="1.5"/><path d="M12 5v29M11 34h25v5H11a2.5 2.5 0 0 1 0-5Z" fill="#ebdab4" stroke="#927341" stroke-width="1.2"/><path d="M17 10h14v17H17Z" fill="none" stroke="#bda062"/><path d="M26 33h5v10l-2.5-2-2.5 2Z" fill="#963d34"/><circle cx="24" cy="18" r="4" fill="#bda062" opacity=".65"/></svg>`;
+export const monkPictogram=`<img class="monk-pictogram" src="${appPath('/assets/bookshop/06-monk-replies.webp')}" width="44" height="44" alt="" decoding="async">`;

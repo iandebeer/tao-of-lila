@@ -8,6 +8,7 @@ import Data.Aeson (FromJSON, ToJSON, Value)
 import Data.Text (Text)
 import Engine.Casting (CastingState)
 import qualified Engine.Casting as Casting
+import Engine.Game (transitionAt)
 import GHC.Generics (Generic)
 
 data Workflow = Workflow
@@ -52,6 +53,7 @@ allowedStage action stage = case action of
   "journal" -> stage == "reflection"
   "movement" -> stage == "reflection"
   "acknowledge" -> stage `elem` ["result", "interpretation", "reflection", "movement"]
+  "vortex" -> stage `elem` ["vortex", "progress", "question"]
   "tile-note" -> stage `elem` ["progress", "question", "casting"]
   "diary-new" -> True
   "diary-save" -> True
@@ -69,6 +71,8 @@ validWorkflow current workflow =
     "progress" -> True
     "question" -> True
     "casting" -> workflowCasting workflow /= Nothing
+    "vortex" -> transitionAt current /= Nothing && workflowEventId workflow /= Nothing
+      && (workflowCasting workflow >>= Casting.result) /= Nothing
     stage | stage `elem` ["result", "interpretation", "reflection", "movement"] ->
       (workflowCasting workflow >>= Casting.result) /= Nothing && workflowEventId workflow /= Nothing
     _ -> False

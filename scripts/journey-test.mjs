@@ -30,7 +30,9 @@ for(const scenario of scenarios){
   assert.throws(()=>service.command('movement','',null,revision-1),/Journey changed/);
   service.command('movement','My own words, distinct from AI.');
   const target=service.get().movement.final.stateId;
+  const landing=service.get().movement.landing.stateId;
   service.command('acknowledge');
+  if(['ladder','snake'].includes(scenario)){assert.equal(service.get().game.gameJourney.journeyCurrentStateId,landing);assert.equal(service.get().workflow.workflowStage,'vortex');assert.throws(()=>service.command('begin'),/Journey changed/);service.command('vortex');}
   assert.equal(service.get().game.gameJourney.journeyCurrentStateId,target);
   assert.equal(service.get().workflow.workflowStage,'progress');
   assert.throws(()=>service.command('acknowledge'),/Journey changed/);

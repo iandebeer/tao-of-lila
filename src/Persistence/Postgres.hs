@@ -52,7 +52,8 @@ import Domain.Contemplation
 import Domain.Types (DomainData (..), LeelaState (..))
 import Runtime.Casting (freshCastingState)
 import Engine.Casting (CastingResult (..), CastingState, nextCastingState, result)
-import Engine.Game (accessibleStateIds, applyCastingMovement)
+import Engine.Game (accessibleStateIds, castingLanding, castingTransition, transitionAt)
+import Domain.Journey (Workflow (..), initialWorkflow)
 import Interpretation.ContemplationModel (ContemplationModel (..), ModelError (..))
 import Numeric (showHex)
 import Data.Word (Word8)
@@ -107,6 +108,7 @@ migrate store = withStore store $ \connection -> withTransaction connection $ do
   _ <- execute_ connection "ALTER TABLE game_sessions ADD CONSTRAINT game_sessions_current_state_id_check CHECK (current_state_id BETWEEN 0 AND 72)"
   _ <- execute_ connection "ALTER TABLE game_sessions ALTER COLUMN current_state_id SET DEFAULT 0"
   _ <- execute_ connection "CREATE TABLE IF NOT EXISTS diary_entries (id BIGSERIAL PRIMARY KEY, persona_id INTEGER NOT NULL REFERENCES personas(id) ON DELETE CASCADE, event_id INTEGER REFERENCES game_events(id) ON DELETE CASCADE, position INTEGER NOT NULL CHECK(position BETWEEN 0 AND 72), question TEXT NOT NULL DEFAULT '', reflection TEXT NOT NULL DEFAULT '', created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now())"
+  _ <- execute_ connection "CREATE TABLE IF NOT EXISTS vortex_travels (id BIGSERIAL PRIMARY KEY, persona_id INTEGER NOT NULL REFERENCES personas(id) ON DELETE CASCADE, game_event_id INTEGER UNIQUE REFERENCES game_events(id) ON DELETE CASCADE, from_state_id INTEGER NOT NULL CHECK(from_state_id BETWEEN 1 AND 72), to_state_id INTEGER NOT NULL CHECK(to_state_id BETWEEN 1 AND 72), created_at TIMESTAMPTZ NOT NULL DEFAULT now())"
   PersonaSchema.migratePersonas connection
   Analytics.migrateAnalytics connection
   Reference.migrateReferences connection
@@ -208,6 +210,8 @@ deleteQuestion store domain user requestedId = withStore store $ \connection -> 
 newCasting :: Store -> DomainData -> User -> IO GameView
 newCasting store domain user = withStore store $ \connection -> withTransaction connection $ do
   guardWorkflow connection user
+  journey <- loadJourney connection user
+  if transitionAt (journeyCurrentStateId journey) /= Nothing then throwIO (Conflict "Follow the vortex in /journey/ before casting") else pure ()
   casting <- freshCastingState
   changed <- execute connection "UPDATE game_sessions SET casting = ?, updated_at = now() WHERE persona_id = ?" (PG.Aeson casting, selectedPersonaId user)
   if changed == 0 then throwIO (NotFound "Game session") else loadGameView connection domain user
@@ -216,6 +220,7 @@ nextCasting :: Store -> DomainData -> User -> IO GameView
 nextCasting store domain user = withStore store $ \connection -> withTransaction connection $ do
   guardWorkflow connection user
   journey <- loadJourney connection user
+  if transitionAt (journeyCurrentStateId journey) /= Nothing then throwIO (Conflict "Follow the vortex in /journey/ before casting") else pure ()
   activeQuestion <- loadQuestion connection journey
   case activeQuestion of
     Nothing -> throwIO (Conflict "Create a question before beginning the casting")
@@ -231,8 +236,8 @@ nextCasting store domain user = withStore store $ \connection -> withTransaction
 completeCasting :: Connection -> JourneyState -> Question -> CastingState -> CastingResult -> IO ()
 completeCasting connection journey question castingState castingResult = do
   _ <- execute connection "UPDATE questions SET finalized_at=now() WHERE id=?" (Only (questionId question))
-  let destination = applyCastingMovement (journeyCurrentStateId journey) castingResult
-  eventRows <- query connection "INSERT INTO game_events (game_session_id, from_state_id, to_state_id, question, casting_result) VALUES (?, ?, ?, ?, ?) RETURNING id" (journeySessionId journey, journeyCurrentStateId journey, destination, questionText question, PG.Aeson castingResult) :: IO [Only Int]
+  let destination = castingLanding (journeyCurrentStateId journey) castingResult
+  eventRows <- query connection "INSERT INTO game_events (game_session_id, from_state_id, to_state_id, question, casting_result, acknowledged_at) VALUES (?, ?, ?, ?, ?, now()) RETURNING id" (journeySessionId journey, journeyCurrentStateId journey, destination, questionText question, PG.Aeson castingResult) :: IO [Only Int]
   owners <- query connection "SELECT user_id FROM game_sessions WHERE id=?" (Only (journeySessionId journey)) :: IO [Only Int]
   case (eventRows,owners) of
     ([Only eventId],[Only uid]) -> do
@@ -240,7 +245,12 @@ completeCasting connection journey question castingState castingResult = do
       Analytics.recordEvent connection uid "move" (Just eventId)
     _ -> throwIO (CorruptData "Could not record casting activity")
   _ <- execute connection "UPDATE game_sessions SET previous_state_id = current_state_id, current_state_id = ?, casting = ?, updated_at = now() WHERE id = ?" (destination, PG.Aeson castingState, journeySessionId journey)
-  pure ()
+  case (castingTransition (journeyCurrentStateId journey) castingResult,eventRows) of
+    (Just _,[Only eventId]) -> do
+      let pending=(initialWorkflow destination (Just (journeyCurrentStateId journey))) {workflowStage="vortex",workflowCasting=Just castingState,workflowEventId=Just eventId}
+      _ <- execute connection "INSERT INTO journey_workflows(persona_id,document) VALUES (?,?) ON CONFLICT(persona_id) DO UPDATE SET document=jsonb_set(EXCLUDED.document,'{workflowRevision}',to_jsonb(COALESCE((journey_workflows.document->>'workflowRevision')::integer,0)+1)),updated_at=now()" (journeyPersonaId journey,PG.Aeson pending)
+      pure ()
+    _ -> pure ()
 
 saveJournal :: Store -> DomainData -> User -> Int -> JournalRequest -> IO GameView
 saveJournal store domain user eventId request = withStore store $ \connection -> withTransaction connection $ do

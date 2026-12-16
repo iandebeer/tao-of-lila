@@ -1,5 +1,5 @@
-import {esc} from './text.js?v=add30b651a088dae';
-import {personaAvatar} from './personas.js?v=add30b651a088dae';
+import {esc} from './text.js?v=cfad8ae932b5089f';
+import {personaAvatar} from './personas.js?v=cfad8ae932b5089f';
 export const possessive=name=>/[sS]$/.test(name)?`${name}’`:`${name}’s`;
 export const latestReading=history=>history.find(event=>event.completed&&event.interpretation)||null;
 export function diarySelection(history,stage,page){

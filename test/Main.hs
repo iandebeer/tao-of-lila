@@ -234,6 +234,8 @@ main = do
       assert "legacy casting keeps its recorded count-based movement" legacy
   mapM_ (\(positions, expected) -> assert ("position movement " <> show positions) (movementFromChangingLines positions == expected))
     [([],0),([1],1),([4],4),([6],6),([1,4],5),([2,5],0),([2,4,6],5),([1..6],0)]
+  assert "vortex action accepts waiting or legacy resting positions" (all (allowedStage "vortex") ["vortex","progress","question"] && not (allowedStage "vortex" "casting"))
+  assert "casting cannot begin in vortex stage" (not (allowedStage "begin" "vortex"))
   assert "valid progress can resume" (validWorkflow 1 (initialWorkflow 1 Nothing))
   assert "incompatible workflow stage requires restart" (not (validWorkflow 1 ((initialWorkflow 1 Nothing) {workflowStage="obsolete"})))
   assert "mismatched board position requires restart" (not (validWorkflow 2 (initialWorkflow 1 Nothing)))
