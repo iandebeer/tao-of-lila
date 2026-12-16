@@ -31,13 +31,21 @@ const buttons=content=>`<div class="actions">${content}</div>`;
 const fieldError='<p id="form-error" class="error" role="alert"></p>';
 const context=()=>`<div class="context"><small>FROM ${label(data.previousState)}</small><p>CURRENT · ${label(data.fromState)}</p></div>`;
 function personaSelection(){return personaCards(personas,selectedPersonaId);}
-function createPersonaScreen(){
-  const form=personaForm(editingPersona,acceptedAvatar);
-  return previewPrefix?form.replace('<p id="avatar-status"',`<label for="portrait-file">Choose a local portrait</label><input id="portrait-file" type="file" accept="image/png,image/jpeg,image/webp">
-    <label class="ai-choice"><input id="portrait-consent" type="checkbox"> I consent to sending these persona details to OpenAI to generate a portrait.</label><p id="avatar-status"`):form;
+function personaKind(){
+  return previewPrefix?(editingPersona?.personaContext??perspective):'';
 }
-function personaDraft(){return {draftName:document.querySelector('#persona-name').value,draftDescription:document.querySelector('#persona-description').value,draftContext:editingPersona?.personaContext||(previewPrefix?perspective:''),draftAttributes:readPersonaFields(document,editingPersona),draftAvatar:acceptedAvatar,draftRevision:editingPersona?.personaRevision??null};}
-async function selectPersona(id){await saveDraft();await api.request(`/personas/${id}/select`,'POST');selectedPersonaId=Number(id);journey.clear();data=null;await load();go('diary-cover');}
+function createPersonaScreen(){
+  const kind=personaKind();
+  const form=personaForm(editingPersona,acceptedAvatar,kind);
+  const scene=kind==='Fictional'?'Creating a fictional persona. Choose a character name. The book title and author are optional.':kind==='Historical'?'Creating a historical persona. Give the historical person’s name and any known circumstances.':'Creating a personal persona. A chosen name is required. Sex, age and location are optional.';
+  const help=previewPrefix?composer(scene,accountAIConsent):'';
+  const change=editingPersona?'':action('change-perspective','← Change perspective',true);
+
+  return previewPrefix?change+form.replace('<p id="avatar-status"',`<label for="portrait-file">Choose a local portrait</label><input id="portrait-file" type="file" accept="image/png,image/jpeg,image/webp">
+    <label class="ai-choice"><input id="portrait-consent" type="checkbox"> I consent to sending these persona details to OpenAI to generate a portrait.</label><p id="avatar-status"`)+help:form;
+}
+function personaDraft(){return {draftName:document.querySelector('#persona-name').value,draftDescription:document.querySelector('#persona-description').value,draftContext:editingPersona?.personaContext||(previewPrefix?perspective:''),draftAttributes:readPersonaFields(document,editingPersona,personaKind()),draftAvatar:acceptedAvatar,draftRevision:editingPersona?.personaRevision??null};}
+async function selectPersona(id,openCover=true){await saveDraft();await api.request(`/personas/${id}/select`,'POST');selectedPersonaId=Number(id);journey.clear();data=null;await load();if(openCover)go('diary-cover');}
 async function choosePersonas(){
   await saveDraft();accountAIConsent=(await api.request('/account-preferences')).readingAIConsent;personas=availablePersonas(await api.request('/personas'));editingPersona=null;acceptedAvatar=null;pendingAvatar=null;
   if(personas.length===1){selectedPersonaId=personas[0].personaId;await api.request(`/personas/${selectedPersonaId}/select`,'POST');}
@@ -49,6 +57,9 @@ function identity(){const r=w().workflowCasting?.result;return r?castingLinks(r)
 function name(number){return catalog.find(h=>h.hexagramNumber===number)?.hexagramName||Object.values(labels).find(h=>h.hexagramNumber===number)?.hexagramName||'Name not supplied';}
 
 function splash(){return splashMarkup();}
+function guideFirstPage(name){
+  return `${name?name+', welcome':'Welcome'}. Hold these words in mind. When you are ready, begin your first casting.`;
+}
 function bookView(){
   const route=location.hash.slice(1), historical=route.startsWith('diary/');
   const events=data.history||[], index=historical?events.findIndex(e=>e.eventId===Number(route.split('/')[1])):-1;
@@ -75,12 +86,13 @@ function bookView(){
     leaf==='notes'?bookPrompt:'',
     reading?`Hexagram ${result.primaryKingWenNumber} ${name(result.primaryKingWenNumber)}. Changing lines: ${result.changingLines?.join(', ')||'none'}. Resulting hexagram ${result.transformedKingWenNumber} ${name(result.transformedKingWenNumber)}. Recorded move: ${result.lilaMoveSquares}. ${moving?`Landing ${data.movement.landing.stateId}, final tile ${data.movement.final.stateId} ${data.movement.final.stateName}.`:''} ${bookSummaries[result.primaryKingWenNumber-1]?.join(' ')||''}`:''
   ].join(' ');
-  const intro=reading?introduction('reading',`Your six lines form hexagram ${result.primaryKingWenNumber}, ${name(result.primaryKingWenNumber)}. Read the Image slowly. What do you recognise in it? Your cast gives you ${result.lilaMoveSquares===0?'a moment to stay here':result.lilaMoveSquares===1?'one step':result.lilaMoveSquares+' steps'} in Leela.`)
+  const intro=leaf==='notes'&&!result&&!historical&&stage()==='question'&&!events.length?
+    guideFirstPage(activePersona()?.personaName):reading?introduction('reading',`Your six lines form hexagram ${result.primaryKingWenNumber}, ${name(result.primaryKingWenNumber)}. Read the Image slowly. What do you recognise in it? Your cast gives you ${result.lilaMoveSquares===0?'a moment to stay here':result.lilaMoveSquares===1?'one step':result.lilaMoveSquares+' steps'} in Leela.`)
     :leaf==='tile'?introduction('tile',`This is your Leela tile, ${tile?.stateName||tileId}. Look at the picture before you turn the page. What catches your eye? You can write it down on the facing page.`):'';
   return bookSpread({illustration,scene,intro,enabled:accountAIConsent,leaf,tileId,note:field('note',event?.tileNote??data.tileNote),reflection:field('reflection',event?.journal),
     result,summaries:bookSummaries,name:result?name(result.primaryKingWenNumber):'',status:bookEdits.size?'Changes waiting to save':'',
     bookmark:events.length>0,entry:event,previous:events[index+1],next:events[index-1],
-    historical,actions:leaf==='notes'?actions:`${stateControl(tileId)}${stage()==='casting'&&!historical?action('continue-casting','Resume casting'):''}`});
+    historical,actions:leaf==='notes'?actions:`${stateControl(tileId,'What does this tile mean?')}${stage()==='casting'&&!historical?action('continue-casting','Resume casting'):''}`});
 }
 function bookKey(kind,eventId){return `${selectedPersonaId}:${eventId??'draft'}:${kind}`;}
 function saveBookEdits(){
@@ -183,7 +195,7 @@ function render(){
   if(!data && !['private-casting','splash','login','signup','personas','create-persona','settings','bookshop'].includes(route))route='login';
   const screens={settings,diary,'diary-cover':closedDiary,'saved-reading':savedReading,'private-casting':()=>privateCasting.markup(name),personas:personaSelection,'create-persona':createPersonaScreen,splash,login:()=>auth(false),signup:()=>auth(true),progress,tile,question,casting,result:interpretation,interpretation,reflection,movement:consequence,completion:history,history,paused};
   if(previewPrefix){
-    Object.assign(screens,{bookshop:()=>prologue(bookPage,perspective,accountAIConsent),'create-persona':()=>((!editingPersona&&perspective)?`<div id="new-cover">${bookCover({personaName:'',personaAvatar:acceptedAvatar})}</div>`:'')+createPersonaScreen(),'diary-cover':()=>activePersona()?bookCover(activePersona())+buttons(action('resume','Continue journey')):personaSelection(),
+    Object.assign(screens,{bookshop:()=>prologue(bookPage,perspective),'diary-cover':()=>activePersona()?bookCover(activePersona())+buttons(action('resume','Continue journey')):personaSelection(),
       progress:bookView,tile:bookView,question:bookView,result:bookView,interpretation:bookView,reflection:bookView,movement:bookView});
     if(route==='diary'&&location.hash.includes('/'))screens.diary=bookView;
   }
@@ -197,7 +209,8 @@ function render(){
   disposeBook();disposeBook=installBookTurns(main,leaf=>{if(bookLeaf!==leaf){bookLeaf=leaf;render();}});
   main.querySelectorAll('[data-book-leaf]').forEach(button=>button.addEventListener('click',()=>{bookLeaf=button.dataset.bookLeaf;render();}));
   main.querySelectorAll('[data-book-page]').forEach(button=>button.addEventListener('click',()=>{bookPage=Math.max(0,Math.min(panelCount-1,bookPage+Number(button.dataset.bookPage)));render();}));
-  main.querySelectorAll('[data-book-perspective]').forEach(button=>button.addEventListener('click',()=>{perspective=button.dataset.bookPerspective;render();}));
+  main.querySelectorAll('[data-book-perspective]').forEach(button=>button.addEventListener('click',()=>{perspective=button.dataset.bookPerspective;
+    editingPersona=null;acceptedAvatar=null;pendingAvatar=null;go('create-persona');}));
   main.querySelectorAll('[data-book-field]').forEach(field=>field.addEventListener('input',()=>{
     const eventId=location.hash.startsWith('#diary/')?Number(location.hash.split('/')[1]):w().workflowEventId;
     const kind=field.dataset.bookField,key=bookKey(kind,eventId);
@@ -217,21 +230,35 @@ function render(){
   document.querySelector('#diary-description')?.addEventListener('submit',e=>{e.preventDefault();const p=activePersona(),description=document.querySelector('#inside-cover').value;run(async()=>{const saved=await api.request(`/personas/${p.personaId}`,'PUT',{draftName:p.personaName,draftDescription:description,draftContext:p.personaContext,draftAttributes:p.personaEvolvingAttributes||p.personaInitialAttributes,draftAvatar:p.personaAvatar,draftRevision:p.personaRevision});personas=personas.map(value=>value.personaId===saved.personaId?saved:value);status.textContent='Description saved.';});});
   document.querySelector('#account-settings')?.addEventListener('submit',e=>{e.preventDefault();const consent=document.querySelector('#reading-ai').checked;run(async()=>{await api.request('/account-preferences','PUT',{readingAIConsent:consent});accountAIConsent=consent;if(data)await load();status.textContent='Preferences saved.';
     if(monkReturn){
-      const {route,text}=monkReturn;
+      const {route,text,fields}=monkReturn;
       monkReturn=null;
       location.hash=route;
       render();
       window.addEventListener('hashchange',()=>{
         const input=main.querySelector('.monk-form textarea');
-        if(input&&location.hash==='#'+route){input.value=text;input.focus();}
+        if(input&&location.hash==='#'+route){
+          for(const [id,value] of fields){
+            const field=document.getElementById(id);
+            if(field){field.value=value;if(field.tagName==='SELECT')field.dispatchEvent(new Event('change'));}
+          }
+          input.value=text;input.focus();
+        }
       },{once:true});
     }else render();});});
   bindPersonaFields(document);
   document.querySelector('#persona-form')?.addEventListener('submit',e=>{e.preventDefault();run(async()=>{
       const body=personaDraft();
-      const saved=await api.request(editingPersona?`/personas/${editingPersona.personaId}`:'/personas',editingPersona?'PUT':'POST',body);if(editingPersona){personas=personas.map(p=>p.personaId===saved.personaId?saved:p);await load();go('diary-cover');}else{personas.push(saved);await selectPersona(saved.personaId);if(previewPrefix&&stage()==='progress'){await command('question',bookPrompt);perspective='';go('question');}}
+      const saved=await api.request(editingPersona?`/personas/${editingPersona.personaId}`:'/personas',editingPersona?'PUT':'POST',body);
+      if(editingPersona)personas=personas.map(p=>p.personaId===saved.personaId?saved:p);
+      else personas.push(saved);
+      const firstPage=previewPrefix&&!editingPersona;
+      await selectPersona(saved.personaId,!firstPage);
+      if(firstPage){
+        perspective='';
+        if(stage()==='progress')await command('question',bookPrompt);
+        go();
+      }
   });});
-  document.querySelector('#persona-name')?.addEventListener('input',e=>{const title=document.querySelector('#new-cover .cover-title');if(title)title.textContent=e.target.value?`${e.target.value}’s Diary`:'New diary';});
   document.querySelector('#generate-avatar')?.addEventListener('click',()=>run(async()=>{
     if(previewPrefix&&!document.querySelector('#portrait-consent').checked)throw Error('Please confirm portrait generation consent first.');
     const body=personaDraft();
@@ -256,14 +283,12 @@ function render(){
       canvas.getContext('2d').drawImage(image,(image.naturalWidth-size)/2,(image.naturalHeight-size)/2,size,size,0,0,512,512);
       acceptedAvatar={avatarDescription:'Player-selected portrait',avatarAsset:canvas.toDataURL('image/png')};
       document.querySelector('#avatar-preview').innerHTML=personaAvatar(acceptedAvatar,'your persona');
-      const inlay=document.querySelector('#new-cover .cover-inlay');if(inlay)inlay.innerHTML=personaAvatar(acceptedAvatar,document.querySelector('#persona-name').value);
       pendingAvatar=null;document.querySelector('#accept-avatar').hidden=true;message.textContent='Portrait selected locally. Save the diary to keep it.';
     }catch{message.textContent='This image could not be opened.';}finally{URL.revokeObjectURL(url);}
   });
   document.querySelector('#accept-avatar')?.addEventListener('click',()=>{
     if(busy||!pendingAvatar)return;acceptedAvatar=pendingAvatar;pendingAvatar=null;
     document.querySelector('#accept-avatar').hidden=true;document.querySelector('#avatar-status').textContent='Avatar accepted. Save the persona to keep it.';
-    const inlay=document.querySelector('#new-cover .cover-inlay');if(inlay)inlay.innerHTML=personaAvatar(acceptedAvatar,document.querySelector('#persona-name').value);
   });
   document.querySelectorAll('[data-persona-audit]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();run(async()=>{const history=await api.request(`/personas/${link.dataset.personaAudit}/history`);const details=document.createElement('pre');details.style.whiteSpace='pre-wrap';details.textContent=JSON.stringify(history,null,2);link.replaceWith(details);});}));
   document.querySelectorAll('[data-persona]').forEach(button=>button.addEventListener('click',()=>run(async()=>{await selectPersona(button.dataset.persona);})));
@@ -368,7 +393,9 @@ document.addEventListener('click',e=>{
   const button=e.target.closest('[data-action]');if(!button)return;
   const a=button.dataset.action;
   run(async()=>{
-    if(a==='book-create'){editingPersona=null;acceptedAvatar=null;pendingAvatar=null;go('create-persona');return;}
+    if(a==='change-perspective'){
+      bookPage=panelCount-1;acceptedAvatar=null;pendingAvatar=null;go('bookshop');return;
+    }
     if(a==='book-begin'){
       await saveDraft();
       if(stage()==='progress')await command('question',bookPrompt);
@@ -392,12 +419,13 @@ document.addEventListener('click',e=>{
     if(a==='private-next'){await ceremony.next();if(privateCasting.complete){if(accountAIConsent)await privateCasting.interpret(render);else render();}return;}
     if(a==='private-interpret'){await privateCasting.interpret(render);return;}
     if(a==='persona-perspective'){openPersonaPerspective();return;}
-    if(a==='create-persona'){editingPersona=null;acceptedAvatar=null;pendingAvatar=null;if(previewPrefix){bookPage=0;perspective='';go('bookshop');}else go('create-persona');return;}
+    if(a==='create-persona'){editingPersona=null;acceptedAvatar=null;pendingAvatar=null;if(previewPrefix){bookPage=personas.length?panelCount-1:0;perspective='';go('bookshop');}else go('create-persona');return;}
     if(a==='diary-cover'){await saveDraft();go('diary-cover');return;}
     if(a==='diary-edit'){const p=activePersona();editingPersona=p;acceptedAvatar=p.personaAvatar;go('create-persona');return;}
     if(a==='monk-settings'){
       await saveDraft();
-      monkReturn={route:location.hash.slice(1),text:main.querySelector('.monk-form textarea').value};
+      const fields=Array.from(main.querySelectorAll('#persona-form input:not([type=file]):not([type=checkbox]),#persona-form select,#persona-form textarea'),field=>[field.id,field.value]);
+      monkReturn={route:location.hash.slice(1),fields,text:main.querySelector('.monk-form textarea').value};
       go('settings');return;
     }
     if(a==='account-settings'){await saveDraft();go('settings');return;}

@@ -17,8 +17,6 @@ test('approved narration and dialogue retain their page order',async()=>{
     ['The old man looked at me and smiled.','This book holds the answer to the question everyone is searching for.','You can read it through your own eyes, through the eyes of someone from history, or through the eyes of a character you imagine.'],
     ['A red cloth ribbon hung from the bottom of the book.','Leave the ribbon where you stop. When you come back, start there.'],
     ['I turned the page. It asked whose eyes I would read through.','Private','My own perspective','Historical','Someone from history','Fictional','An imagined character'],
-    ['When the book closed, Lin’s portrait was set into the cover.','I turned to the first casting.'],
-    ['I am before I become what I was.','I held those words in mind as I prepared to cast the six lines of the I Ching, one at a time.']
   ];
   assert.equal(b.panelCount,expected.length);
   for(let i=0;i<expected.length;i++){
@@ -51,7 +49,6 @@ test('Bookshop arrows and horizontal swipes follow reading order',async()=>{
   assert.doesNotMatch(prologue(0,''),/Bookshop ·|data-book-page="-1"/);
   assert.match(prologue(1,''),/aria-label="Previous page">←/);
   assert.match(prologue(1,''),/aria-label="Next page">→/);
-  assert.match(prologue(8,''),/disabled>→/);
   assert.doesNotMatch(prologue(panelCount-1,''),/data-book-page="1"/);
   const surface=new EventTarget(), turns=[];
   surface.matches=selector=>selector==='.bookshop-comic';
@@ -70,14 +67,25 @@ test('Bookshop arrows and horizontal swipes follow reading order',async()=>{
   assert.deepEqual(turns,['[data-book-page="1"]:enabled','[data-book-page="-1"]:enabled']);
 });
 
-test('each scene places the question bubble between the illustration and controls',async()=>{
+test('the story ends at perspective selection without a sample player or AI form',async()=>{
   const {panelCount,prologue}=await book;
   for(let i=0;i<panelCount;i++){
-    const page=prologue(i,'',true);
-    assert.match(page,/comic-caption[\s\S]*<figure[\s\S]*<\/figure>[\s\S]*monk-form[\s\S]*pilgrim bubble-before[\s\S]*<textarea[\s\S]*Ask the monk[\s\S]*book-navigation/);
+    const page=prologue(i,'');
+    assert.doesNotMatch(page,/Lin’s|example-portrait|casting-stalks|monk-form|Ask the monk/);
   }
-  assert.match(prologue(10,'',false),/monk-guide[\s\S]*yarrow stalks/);
-  assert.match(prologue(5,'',true),/data-scene="[^"]*Ponder/);
+  assert.equal((prologue(panelCount-1,'').match(/data-book-perspective=/g)||[]).length,3);
+});
+
+test('persona forms ask the reader for the selected perspective and preserve fiction metadata',async()=>{
+  const {personaForm}=await import('../app/public/journey/personas.js');
+  const personal=personaForm(null,null,'Private');
+  assert.match(personal,/Your name or chosen name[\s\S]*persona-sex[\s\S]*persona-age[\s\S]*Geographical location/);
+  assert.doesNotMatch(personal,/persona-bookTitle|persona-historicalPeriod/);
+  const historical=personaForm(null,null,'Historical');
+  assert.match(historical,/Historical person’s name/);
+  assert.doesNotMatch(historical,/persona-bookTitle/);
+  const fiction=personaForm({personaName:'Alice',personaInitialAttributes:[{attributeName:'bookTitle',attributeValue:'Wonderland'}]},null,'Fictional');
+  assert.match(fiction,/Character name[\s\S]*Alice[\s\S]*persona-bookTitle[\s\S]*Wonderland[\s\S]*persona-bookAuthor/);
 });
 
 test('the monk answers in plain text, with a follow-up and no shortcut past a required choice',async()=>{

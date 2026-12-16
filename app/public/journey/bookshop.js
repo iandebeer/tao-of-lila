@@ -1,5 +1,5 @@
 import './bookshop-prompt.js';
-import {composer,guide,stalks} from './monk.js';
+import {composer,guide} from './monk.js';
 import {esc} from './text.js';
 import {appPath} from './paths.js';
 import {personaAvatar} from './personas.js';
@@ -16,41 +16,32 @@ const panels=[
   {art:'06-monk-replies',caption:'I read the words again, then looked up at the old man.',dialogue:[['pilgrim','before','Is that a question or a statement?'],['monk','after','That is for you to find out, my friend. Ponder it and hold it in your mind as you go through the book.']]},
   {art:'07-monk-explains',caption:'The old man looked at me and smiled.',dialogue:[['monk','art','This book holds the answer to the question everyone is searching for.'],['monk','after','You can read it through your own eyes, through the eyes of someone from history, or through the eyes of a character you imagine.']]},
   {art:'08-empty-diary-cover',caption:'A red cloth ribbon hung from the bottom of the book.',dialogue:[['monk','after','Leave the ribbon where you stop. When you come back, start there.']]},
-  {art:'09-blank-diary-spread',caption:'I turned the page. It asked whose eyes I would read through.'},
-  {art:'10-example-portrait-cover',caption:'When the book closed, Lin’s portrait was set into the cover. I turned to the first casting.',exampleCover:true},
-  {art:'11-casting-stalks',caption:'I held those words in mind as I prepared to cast the six lines of the I Ching, one at a time.',inscription:true}
+  {art:'09-blank-diary-spread',caption:'I turned the page. It asked whose eyes I would read through.'}
 ];
 export const panelCount=panels.length;
 const perspectiveOptions=[['Private','My own perspective'],['Historical','Someone from history'],['Fictional','An imagined character']];
 function bubble([speaker,position,words]){
   return `<p class="comic-bubble ${speaker} bubble-${position}"><span class="comic-speaker">${speaker==='monk'?'Monk':'Pilgrim'}: </span>${esc(words)}</p>`;
 }
-export function prologue(page,perspective,enabled=false){
+export function prologue(page,perspective){
   const panel=panels[page]||panels[0];
   const dialogue=panel.dialogue||[];
-  const scene=[panel.caption,...dialogue.map(([speaker,,text])=>speaker+' says '+text),
-    panel.inscription?bookPrompt:'',page===10?stalks:'',page===8?'Private, Historical or Fictional perspective':''].filter(Boolean).join(' ');
   const at=position=>dialogue.filter(d=>d[1]===position).map(bubble).join('');
   const src=appPath('/assets/bookshop/'+panel.art+'.webp');
   return `<section class="bookshop-comic" data-book-surface aria-label="Bookshop prologue">
-    ${panel.inscription&&page===10?`<p class="comic-koan">${esc(bookPrompt)}</p>`:''}
-    ${panel.exampleCover?'<p class="book-kicker">Illustrated example</p>':''}
     ${panel.caption?`<p class="comic-caption">${esc(panel.caption)}</p>`:''}
     <figure class="comic-panel" data-comic-page="${page+1}">
       ${at('before')}
       <div class="comic-art"><img src="${src}" alt="" ${page?'loading="lazy"':''}>
         ${at('art')}
         ${panel.inscription&&page===4?'<span class="illustrated-prompt">I am,<br>before I become,<br>what I was.</span>':''}
-        ${panel.exampleCover?'<span class="comic-example-title">Lin’s Diary</span>':''}
       </div>
       ${at('after')}
     </figure>
-    ${page===10?guide(stalks):''}
-    ${page===8?`<fieldset class="perspectives"><legend>Choose a perspective</legend>${perspectiveOptions.map(([p,description])=>`<button type="button" data-book-perspective="${p}" aria-pressed="${p===perspective}"><strong>${p}</strong><small>${description}</small></button>`).join('')}
-      <p>Supply the details yourself. Choosing a perspective sends nothing to an AI provider.</p></fieldset>`:''}
-    ${composer(scene,enabled)}
+    ${page===8?`<fieldset class="perspectives"><legend>Choose a perspective</legend>${perspectiveOptions.map(([p,description])=>`<button type="button" data-book-perspective="${p}" aria-pressed="${p===perspective}"><strong>${p==='Private'?'Personal':p}</strong><small>${description}</small></button>`).join('')}
+      <p>Choose whose eyes to read through. You can enter their details on the next page.</p></fieldset>`:''}
     <nav class="book-navigation" aria-label="Prologue pages">${page?`<button type="button" data-book-page="-1" aria-label="Previous page">←</button>`:''}
-    ${page===panelCount-1?'<button type="button" data-action="book-create">Create diary</button>':`<button type="button" data-book-page="1" aria-label="Next page"${page===8&&!perspective?' disabled':''}>→</button>`}</nav>
+    ${page===panelCount-1?'':'<button type="button" data-book-page="1" aria-label="Next page">→</button>'}</nav>
   </section>`;
 }
 export function bookCover(persona){
@@ -95,7 +86,7 @@ export function bookSpread({illustration='',scene='',intro='',enabled=false,leaf
           ${summary?`<p><strong>Image</strong> · ${esc(summary[0])}</p><p><strong>Judgment</strong> · ${esc(summary[1])}</p>`:''}
         </section><label for="book-reflection">My reflection</label><textarea id="book-reflection" data-book-field="reflection" placeholder="What stays with me?">${esc(reflection)}</textarea>`:''}
         <p class="book-save" role="status" aria-live="polite">${esc(status)}</p>
-      </div>`:`<div class="book-tile-mount">${tileArtwork(tileId)}</div>`}
+      </div>`:`<button type="button" class="book-tile-mount" data-view-state="${esc(tileId)}" aria-haspopup="dialog" aria-label="Explore the meaning of tile ${esc(tileId)}">${tileArtwork(tileId)}</button>`}
       </div>
       ${right&&bookmark?`<button type="button" class="book-ribbon" data-action="book-bookmark" aria-label="Open the last saved spread"><span aria-hidden="true"></span></button>`:''}
     </div>
@@ -115,7 +106,7 @@ const wheelGestures=new WeakMap();
 export function installBookTurns(root,turn){
   const surface=root.querySelector('[data-book-surface]');if(!surface)return ()=>{};
   const life=new AbortController(), opts={signal:life.signal};
-  const eligible=t=>!t.closest('button,a,input,textarea,select,summary,[contenteditable]');
+  const eligible=t=>(!t.closest('button,a,input,textarea,select,summary,[contenteditable]')||t.closest('.book-tile-mount'));
   let touch=null,wheel=wheelGestures.get(root);
   function navigate(forward){
     if(surface.matches('.bookshop-comic')){

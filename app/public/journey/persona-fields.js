@@ -16,14 +16,24 @@ export function currentPersonaAttributes(persona){
   for(const attribute of [...(persona?.personaInitialAttributes||[]),...(persona?.personaEvolvingAttributes||[])])values.set(attribute.attributeName,attribute);
   return [...values.values()];
 }
-export function personaFieldsMarkup(persona){
+const fictionFields=[
+  {name:'bookTitle',label:'Book title (optional)',type:'text',help:'Leave blank for a character of your own.'},
+  {name:'bookAuthor',label:'Author (optional)',type:'text',help:'Who wrote the book?'}
+];
+function fieldsFor(kind){
+  if(kind==='Fictional')return [...fictionFields,...personaFields];
+  if(kind==='Private')return personaFields.filter(f=>['sex','age','place'].includes(f.name));
+  return personaFields;
+}
+export function personaFieldsMarkup(persona,kind){
   const attributes=currentPersonaAttributes(persona);
-  return `<fieldset class="persona-fields"><legend>${esc(persona?.personaName?`${persona.personaName}’s circumstances`:'The Persona’s circumstances')}</legend><p class="help">Describe as much as you wish; unspecified details stay open. These details describe your constructed Persona, not you.</p><div class="persona-field-grid">${personaFields.map(field=>{
+  const help=kind==='Private'?'Sex, age and location are optional.':kind==='Historical'?'Add any details that place this person in history.':kind==='Fictional'?'Add a book and author if you know them. All details below are optional.':'Describe as much as you wish; unspecified details stay open.';
+  return `<fieldset class="persona-fields"><legend>${esc(persona?.personaName?`${persona.personaName}’s circumstances`:'The Persona’s circumstances')}</legend><p class="help">${help}</p><div class="persona-field-grid">${fieldsFor(kind).map(field=>{
     const value=attributes.find(a=>a.attributeName===field.name)?.attributeValue??'';
     const custom=field.options&&value!==''&&!field.options.includes(value);
     const id=`persona-${field.name}`;
     const input=field.options?`<select id="${id}" aria-describedby="${id}-help"><option value="">Unspecified</option>${field.options.map(option=>`<option value="${esc(option)}" ${value===option?'selected':''}>${esc(option)}</option>`).join('')}<option value="__custom__" ${custom?'selected':''}>Self-describe / specify</option></select><div id="${id}-custom-wrap" ${custom?'':'hidden'}><label for="${id}-custom">${field.name==='sex'?'Self-described sex / gender':'Specific period / year'}</label><input id="${id}-custom" maxlength="200" value="${esc(custom?value:'')}" ${custom?'required':''}></div>`:`<input id="${id}" type="${field.type}" ${field.type==='number'?'min="0" step="1"':'maxlength="200"'} value="${esc(value)}" aria-describedby="${id}-help">`;
-    return `<div><label for="${id}">${esc(field.label)}</label>${input}<small id="${id}-help" class="help">${esc(field.help)}</small></div>`;
+    return `<div><label for="${id}">${kind==='Private'&&field.name==='place'?'Geographical location':esc(field.label)}</label>${input}<small id="${id}-help" class="help">${esc(field.help)}</small></div>`;
   }).join('')}</div></fieldset>`;
 }
 export function bindPersonaFields(document){
@@ -37,10 +47,11 @@ export function bindPersonaFields(document){
     });
   }
 }
-export function readPersonaFields(document,persona){
-  const reserved=new Set(personaFields.map(f=>f.name));
+export function readPersonaFields(document,persona,kind){
+  const fields=fieldsFor(kind);
+  const reserved=new Set(fields.map(f=>f.name));
   const preserved=currentPersonaAttributes(persona).filter(a=>!reserved.has(a.attributeName));
-  return [...preserved,...personaFields.map(field=>{
+  return [...preserved,...fields.map(field=>{
     let value=document.querySelector(`#persona-${field.name}`).value.trim();
     if(value==='__custom__'){
       value=document.querySelector(`#persona-${field.name}-custom`).value.trim();

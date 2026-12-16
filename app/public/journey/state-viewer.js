@@ -147,6 +147,10 @@ export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=
         currentSelection=pairSelection(Number(button.dataset.primary),Number(button.dataset.resulting),(button.dataset.changing||'').split(',').filter(Boolean).map(Number),button.dataset.role);
         content.innerHTML=button.hasAttribute('data-view-lines')?changingLineMarkup(catalog,currentSelection,encounter):hexagramMarkup(catalog,currentSelection,encounter);
       }
+      if(button.hasAttribute('data-view-state')&&button.closest('.bookshop-spread')){
+        content.querySelector('[data-card-front]').hidden=true;
+        content.querySelector('[data-card-back]').hidden=false;
+      }
       dialog.scrollTop=0;
       dialog.querySelector('[data-close-view]').focus({preventScroll:true});
     }catch(error){if(token===request&&dialog)content.innerHTML=`<h2 id="state-view-title">State information unavailable</h2><p role="alert">${esc(error.message)}</p><p>Close this view and select the state again to retry. Your journey has not changed.</p>`;}
