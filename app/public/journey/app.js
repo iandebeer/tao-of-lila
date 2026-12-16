@@ -14,7 +14,7 @@ import {scenarios} from './demo.js?v=5da650aeb10c73c6';
 import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=5da650aeb10c73c6';
 import {mountJourneyCeremony} from './ceremony.js?v=5da650aeb10c73c6';
 import {bindMonk,composer,guide,stalks} from './monk.js';
-import {bookPrompt,panelCount,prologue,bookCover,bookSpread,installBookTurns} from './bookshop.js';
+import {bookPrompt,panelCount,prologue,bookCover,bookSpread,castPanel,installBookTurns} from './bookshop.js';
 const main=document.querySelector('main'), nav=document.querySelector('#navigation'), status=document.querySelector('#status');
 const interpretationFlow=createInterpretationFlow(journey);
 const privateCasting=createPrivateCasting();
@@ -61,19 +61,23 @@ function bookView(){
   const actions=historical? savedReadingLink+action('resume','Return to current journey',true)
     : ['progress','question'].includes(stage())?action('book-begin','Begin casting')
     : stage()==='casting'?action('continue-casting','Resume casting')
-    : ['result','interpretation'].includes(stage())?`<details><summary>Cast details and movement</summary>${readingActions(result||w().workflowCasting.result)}${savedReadingLink}</details>${data.aiConsent!==false&&!data.interpretation?`<p role="status">${interpretationFlow.pending?'Preparing the saved reading…':'Reading unavailable.'}</p>${interpretationFlow.pending?'':action('generate','Retry reading',true)}`:action('board-move','Continue to reflection')}`
+    : ['result','interpretation'].includes(stage())?`${savedReadingLink}${data.aiConsent!==false&&!data.interpretation?`<p role="status">${interpretationFlow.pending?'Preparing the saved reading…':'Reading unavailable.'}</p>${interpretationFlow.pending?'':action('generate','Retry reading',true)}`:action('board-move',`${diePips(result.lilaMoveSquares)}<span>${result.lilaMoveSquares?'Move '+result.lilaMoveSquares:'Stay'} · Continue to reflection</span>`)}`
     : stage()==='reflection'?action('book-finish','Continue to movement')
-    : stage()==='movement'?movementDerivation(w().workflowCasting.result)+action('acknowledge','Acknowledge movement')
+    : stage()==='movement'?action('acknowledge',`Turn to tile ${data.movement.final.stateId}`)
     : action('resume','Continue journey');
   const tile=stateCatalog?.stateViews.find(s=>s.identity.stateId===Number(tileId))?.identity;
   const reading=leaf==='notes'&&result;
+  const moving=reading&&!historical&&stage()==='movement';
+  const illustration=reading?castPanel(result,binary=>hexagramThumbnail(stateCatalog,binary),
+    lineFigure(result.primaryBinaryValue,6,result.changingLines),!historical)
+    +(moving?movementDerivation(result)+movement(data.movement):''):'';
   const scene=[`Leela tile ${tileId} ${tile?.stateName||''}. ${tile?.stateDescription||''}`,
     leaf==='notes'?bookPrompt:'',
-    reading?`Hexagram ${result.primaryKingWenNumber} ${name(result.primaryKingWenNumber)}. Changing lines: ${result.changingLines?.join(', ')||'none'}. Resulting hexagram ${result.transformedKingWenNumber}. ${bookSummaries[result.primaryKingWenNumber-1]?.join(' ')||''}`:''
+    reading?`Hexagram ${result.primaryKingWenNumber} ${name(result.primaryKingWenNumber)}. Changing lines: ${result.changingLines?.join(', ')||'none'}. Resulting hexagram ${result.transformedKingWenNumber} ${name(result.transformedKingWenNumber)}. Recorded move: ${result.lilaMoveSquares}. ${moving?`Landing ${data.movement.landing.stateId}, final tile ${data.movement.final.stateId} ${data.movement.final.stateName}.`:''} ${bookSummaries[result.primaryKingWenNumber-1]?.join(' ')||''}`:''
   ].join(' ');
-  const intro=reading?introduction('reading',`Your six lines form hexagram ${result.primaryKingWenNumber}, ${name(result.primaryKingWenNumber)}. Read the Image slowly. What do you recognise in it? Each changing line gives you one step in Leela.`)
+  const intro=reading?introduction('reading',`Your six lines form hexagram ${result.primaryKingWenNumber}, ${name(result.primaryKingWenNumber)}. Read the Image slowly. What do you recognise in it? Your cast gives you ${result.lilaMoveSquares===0?'a moment to stay here':result.lilaMoveSquares===1?'one step':result.lilaMoveSquares+' steps'} in Leela.`)
     :leaf==='tile'?introduction('tile',`This is your Leela tile, ${tile?.stateName||tileId}. Look at the picture before you turn the page. What catches your eye? You can write it down on the facing page.`):'';
-  return bookSpread({scene,intro,enabled:accountAIConsent,leaf,tileId,note:field('note',event?.tileNote??data.tileNote),reflection:field('reflection',event?.journal),
+  return bookSpread({illustration,scene,intro,enabled:accountAIConsent,leaf,tileId,note:field('note',event?.tileNote??data.tileNote),reflection:field('reflection',event?.journal),
     result,summaries:bookSummaries,name:result?name(result.primaryKingWenNumber):'',status:bookEdits.size?'Changes waiting to save':'',
     bookmark:events.length>0,entry:event,previous:events[index+1],next:events[index-1],
     historical,actions:leaf==='notes'?actions:`${stateControl(tileId)}${stage()==='casting'&&!historical?action('continue-casting','Resume casting'):''}`});
@@ -381,7 +385,7 @@ document.addEventListener('click',e=>{
       const saved=data.history?.[0];if(saved)go('diary/'+saved.eventId);return;
     }
     if(a==='book-open-diary'){
-      await saveDraft();const saved=data.history?.[0];if(saved)go('diary/'+saved.eventId);else go();return;
+      await saveDraft();go();return;
     }
     if(a==='private-casting'||a==='private-new'){await saveDraft();await privateCasting.begin(accountAIConsent);go('private-casting');return;}
     if(a==='private-exit'){privateCasting.clear();await choosePersonas();return;}

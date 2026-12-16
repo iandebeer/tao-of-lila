@@ -67,7 +67,18 @@ export function tileArtwork(id){
   const n=String(id).padStart(2,'0');
   return `<img class="book-tile-image" src="${appPath('/assets/deck/leela/'+n+'-640.webp')}" srcset="${appPath('/assets/deck/leela/'+n+'-360.webp')} 360w, ${appPath('/assets/deck/leela/'+n+'-640.webp')} 640w" sizes="(max-width: 460px) 78vw, 350px" alt="Leela tile ${esc(id)}">`;
 }
-export function bookSpread({scene='',intro='',enabled=false,leaf='tile',tileId,note='',reflection='',result=null,summaries=[],name='',status='',bookmark=false,entry=null,previous=null,next=null,actions='',historical=false}){
+export function castPanel(r,thumbnail,lines,current){
+  const selection=`data-primary="${esc(r.primaryBinaryValue)}" data-resulting="${esc(r.transformedBinaryValue)}" data-changing="${esc(r.changingLines.join(','))}"`;
+  function card(role,binary,number){
+    return `<button type="button" data-view-hex="${esc(binary)}" ${selection} data-role="${role}">${thumbnail(binary)}<span>${role==='primary'?'Primary':'Resulting'} · ${esc(number)}</span></button>`;
+  }
+  return `<section class="book-cast" ${current?'data-current-encounter':''} aria-label="Cast hexagrams">
+    ${card('primary',r.primaryBinaryValue,r.primaryKingWenNumber)}
+    <button type="button" data-view-lines ${selection}>${lines}<span>${r.changingLines.length?'Changing lines '+esc(r.changingLines.join(', ')):'No changes'}</span></button>
+    ${card('resulting',r.transformedBinaryValue,r.transformedKingWenNumber)}
+  </section>`;
+}
+export function bookSpread({illustration='',scene='',intro='',enabled=false,leaf='tile',tileId,note='',reflection='',result=null,summaries=[],name='',status='',bookmark=false,entry=null,previous=null,next=null,actions='',historical=false}){
   const right=leaf==='notes';
   const summary=result&&summaries[result.primaryKingWenNumber-1];
   const number=result?.primaryKingWenNumber;
@@ -88,6 +99,7 @@ export function bookSpread({scene='',intro='',enabled=false,leaf='tile',tileId,n
       </div>
       ${right&&bookmark?`<button type="button" class="book-ribbon" data-action="book-bookmark" aria-label="Open the last saved spread"><span aria-hidden="true"></span></button>`:''}
     </div>
+    ${illustration}
     ${scene?composer(scene,enabled):''}
     <nav class="book-navigation" aria-label="Diary pages">
       <button type="button" data-book-leaf="${right?'tile':'notes'}">${right?'Tile page':'Notes / Reading page'}</button>
