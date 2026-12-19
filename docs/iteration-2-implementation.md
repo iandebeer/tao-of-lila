@@ -121,4 +121,33 @@ stalks, vortex imagery, philosophy and game mechanics remain in place.
 
 ## Release
 
-Git commit and Railway deployment evidence are recorded after preview deployment.
+Implementation commits: `8dd3ed0347d958b23b13292b7c038d9232167857` and final
+`f8161d1c5c7a63ec7760d9450ff5ed10c2dce480`, pushed to
+`codex/restricted-leela-preview`.
+
+Railway preview deployment `1b8dc14b-0da6-4bf1-a422-cc9cf5310f4c` is **SUCCESS**,
+pinned to final implementation commit `f8161d1`. Project
+`leela-restricted-preview`, environment `preview`; production was not deployed.
+Release identity: `iteration-2-2026-12-19`; committed source fingerprint
+`e05167ea7ed3de90602bab7f0f8ae69fd674ec480bd838642afcbc9a023a73a4`.
+
+Five final-deployment Railway checks are **VERIFIED**:
+
+| Check | Evidence | Verifier |
+| --- | --- | --- |
+| Public preview route | Script exited 0: public manifest and application script match final source; no-store cache policy | `570b213f-c7d2-44f1-8d33-2f0760337b7a` |
+| Source identity | Manifest GET returned 200 in 207 ms and contained the exact committed fingerprint | `2a4ae01f-a59c-4ecf-9d03-f89b9ae0227e` |
+| Reversible cards and browse isolation | Browser turned tile 2, read its reference, browsed tile 3 and still saw current position 2 | `4e068823-0306-494c-82de-0d02c3be9c66` |
+| Bookshop wording | Browser saw each corrected koan line and the automatic-ribbon dialogue | `77b428f2-e248-4a76-8136-897003c816cf` |
+| Durable journey | Script exited 0: registered test account, custom title/question, six lines, reflection CRUD, login restoration, independent bookmarks and movement; test persona deleted afterwards | `8a1bc143-4736-405d-bfa0-5b90da451f00` |
+
+One earlier source-identity probe (`dcd92ea8-5a32-4e7a-a9b6-ac027d97e90d`)
+failed because its expected text was incorrectly entered as `ae361f`. This was a
+check-configuration error. The corrected probe above uses the full fingerprint
+read from the committed manifest and passes; no application rollback was needed.
+The prior implementation deployment also passed its four live checks before the
+final follow-up was deployed.
+
+The report-only follow-up commit records this evidence; Railway remains pinned to
+the tested implementation commit. Existing uncommitted pamphlet edits were
+excluded from both implementation commits and left unchanged.
