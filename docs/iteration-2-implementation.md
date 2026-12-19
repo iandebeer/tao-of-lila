@@ -6,7 +6,8 @@ Preview only: https://leela.day/preview. Production is unchanged.
 
 - Corrected the central koan, including server/model context, Bookshop, diary,
   casting and help. Standalone displays use three centred lines. Browser and
-  Haskell wording have a contract test. Updated automatic-ribbon dialogue.
+  Haskell wording have a contract test. Historical koan spellings are normalised
+  at display boundaries while saved player prose and reading snapshots stay intact. Updated automatic-ribbon dialogue.
 - Added live counters to limited persona fields and a separate persisted custom
   diary title. Covers, shelves, diary selection and exports use the custom title,
   falling back only when it is empty. Shelf ribbons protrude from the bottom.

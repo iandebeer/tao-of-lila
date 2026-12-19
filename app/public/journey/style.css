@@ -224,3 +224,5 @@ button,a,input,textarea,select{touch-action:manipulation}button{min-height:44px}
 /* The supplied fronts include rounded gold corners on a black rectangular
    canvas. Clip only that outer corner canvas, without stretching the artwork. */
 [data-card^="leela-"] [data-card-front]{clip-path:inset(0 round 11% / 7%)}
+
+.question-display p,.book-writing h2{white-space:pre-line;text-align:center;overflow-wrap:anywhere}

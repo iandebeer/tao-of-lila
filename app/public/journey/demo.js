@@ -6,7 +6,7 @@ export function createDemo(seed, traces, scenario = 'ordinary') {
   const trace = traces[name === 'still-changing' ? 'still-changing' : name === 'zero' ? 'zero' : name === 'six' ? 'six' : 'ordinary'];
   const state = id => seed.states.find(s=>s.stateId === id) || {stateId:id,stateName:id===72?'Nirvana (preview)':'Example state',stateDescription:'Deterministic presentation fixture.',stateSeed:''};
   let data = {
-    game:copy(seed.game), fromState:state(2), previousState:state(1), interpretation:null, movement:null,history:[],terminal:false,topologyAvailable:true,
+    diary:{personal_question:'How can I meet this moment?',bookmark:{}},diaryEntries:[],game:copy(seed.game), fromState:state(2), previousState:state(1), interpretation:null, movement:null,history:[],terminal:false,topologyAvailable:true,
     workflow:{workflowRevision:0,workflowStage:'progress',workflowQuestion:'',workflowCasting:null,workflowVisual:null,workflowEventId:null,workflowFrom:2,workflowPrevious:1,workflowJournal:''}
   };
   if(name==='resume') Object.assign(data.workflow,{workflowStage:'casting',workflowQuestion:'How can I meet this moment?',workflowCasting:copy(traces.resume.engine),workflowVisual:copy(traces.resume)});
