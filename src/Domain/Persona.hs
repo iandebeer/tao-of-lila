@@ -113,7 +113,7 @@ validateAttributes attributes
             Just age | age >= 0 && age <= 9007199254740991 -> Right ()
             _ -> Left "Age must be a non-negative whole number"
           _ -> Left "Age must be a non-negative whole number"
-      | attributeName attribute `elem` ["sex", "raceEthnicity", "historicalPeriod", "lifeStage", "place", "definingCharacteristic"] = case attributeValue attribute of
+      | attributeName attribute `elem` ["sex", "raceEthnicity", "historicalPeriod", "lifeStage", "place", "definingCharacteristic", "diaryTitle", "bookTitle", "bookAuthor"] = case attributeValue attribute of
           Null -> Right ()
           String value | T.length value <= 200 -> Right ()
           _ -> Left "Persona circumstance fields must be text of at most 200 characters"

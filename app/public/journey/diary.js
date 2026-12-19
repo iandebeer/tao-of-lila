@@ -1,5 +1,6 @@
-import {esc} from './text.js?v=16f5bd08bc3c2770';
-import {personaAvatar} from './personas.js?v=16f5bd08bc3c2770';
+import {diaryTitle} from './persona-fields.js?v=58133713928b7f4c';
+import {esc} from './text.js?v=58133713928b7f4c';
+import {personaAvatar} from './personas.js?v=58133713928b7f4c';
 export const possessive=name=>/[sS]$/.test(name)?`${name}’`:`${name}’s`;
 export const latestReading=history=>history.find(event=>event.completed&&event.interpretation)||null;
 export function diarySelection(history,stage,page){
@@ -9,7 +10,7 @@ export function diarySelection(history,stage,page){
 }
 export function diaryCover(persona,history=[]){
   const saved=latestReading(history);
-  return `<section class="diary-closed"><div class="diary-cover" data-diary-surface tabindex="0" role="button" aria-label="Open ${esc(possessive(persona.personaName))} diary. Swipe left or press Enter.">${personaAvatar(persona.personaAvatar,persona.personaName)}<h1>${esc(possessive(persona.personaName))}<span>Diary</span></h1></div>${saved?`<a class="diary-bookmark" href="#saved-reading/${saved.eventId}" aria-label="Latest completed saved reading">Saved reading</a>`:''}<div class="actions"><button type="button" data-action="resume">Continue journey</button><button type="button" class="secondary" data-action="personas">Diary shelf</button></div></section>`;
+  return `<section class="diary-closed"><div class="diary-cover" data-diary-surface tabindex="0" role="button" aria-label="Open ${esc(possessive(persona.personaName))} diary. Swipe left or press Enter.">${personaAvatar(persona.personaAvatar,persona.personaName)}<h1>${esc(diaryTitle(persona))}</h1></div>${saved?`<a class="diary-bookmark" href="#saved-reading/${saved.eventId}" aria-label="Latest completed saved reading">Saved reading</a>`:''}<div class="actions"><button type="button" data-action="resume">Continue journey</button><button type="button" class="secondary" data-action="personas">Diary shelf</button></div></section>`;
 }
 // Shared physical gesture direction with cards. This never casts, journals or moves.
 export function installDiaryGestures(root,open,close,horizontalFlip){

@@ -94,7 +94,7 @@ for (const hex of catalog.hexagramViews) {
   assert.equal(hex.sourceText.textHexagramNumber,hex.kingWenNumber);
   const markup=hexagramMarkup(catalog,pairSelection(hex.binaryValue,hex.binaryValue,[1,6]));
   assert.match(markup,/Judgment/);assert.match(markup,/Image/);assert.match(markup,/James Legge/);
-  assert.match(markup,/lang="zh"/);assert.match(markup,/Changing lines/);assert.match(markup,/Read the remaining lines/);
+  assert.match(markup,/lang="zh"/);assert.match(markup,/Changing lines/);assert.doesNotMatch(markup,/Read the remaining lines/);
   assert.ok(markup.includes(hex.sourceText.textJudgmentChinese));
 }
 console.log('ok - all 72 tile descriptions and all 64 bilingual source panels are complete');

@@ -11,3 +11,5 @@ button.leela-info-button:focus-visible,.leela-info-dialog button:focus-visible{o
 .leela-info-dialog h3{margin:1.4rem 0 .5rem;color:inherit;font:600 1rem/1.4 system-ui,sans-serif}
 .leela-info-dialog p{margin:.5rem 0 1rem;max-width:none;color:inherit;font:inherit}
 .leela-info-dialog button{display:inline-flex;width:auto;min-height:44px;align-items:center;justify-content:center;margin:.5rem 0 0;padding:.5rem 1.3rem;border:1px solid #617067;border-radius:3px;background:#e3e4d9;color:#293d35;font:600 1rem/1.5 system-ui,sans-serif;cursor:pointer}
+
+.help-icon-legend h3{display:flex;gap:.75rem;align-items:center}.help-icon-legend h3 svg,.help-icon-legend h3 img{width:44px;height:44px;object-fit:contain}.help-icon-legend p{line-height:1.6}.leela-info-dialog{max-height:85dvh;overflow-y:auto}

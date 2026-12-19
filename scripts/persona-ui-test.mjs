@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {createInterpretationFlow} from '../app/public/journey/interpretation-flow.js';
-import {personaFieldsMarkup,bindPersonaFields,readPersonaFields,personaAttributesSummary} from '../app/public/journey/persona-fields.js';
+import {diaryTitle,personaFieldsMarkup,bindPersonaFields,readPersonaFields,personaAttributesSummary} from '../app/public/journey/persona-fields.js';
 const source=readFileSync('app/public/journey/app.js','utf8').replace(/^import .*;\n/gm,'');
 for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['login',1,'accept'],['login',2,'unaccepted'],['login',2,'regenerate']]){
   const nodes=new Map(),requests=[],people=Array.from({length:count},(_,i)=>({personaId:i+1,personaName:`Existing ${i+1}`,personaThemes:[]}));
@@ -46,7 +46,7 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
   const journey={clear(){},async load(){assert.ok(selected,'persona selected before loading game');return {...projection,game:{gameJourney:{journeyPersonaId:selected}}};}};
   let hash=`#${mode}`;
   const location={get hash(){return hash;},set hash(value){hash=value.startsWith('#')?value:`#${value}`;},search:''};
-  const context=vm.createContext({returningBookshop:personaCards,leelaCard:()=>'',bookCover:()=>'',createExperience:()=>({reset(){},bind(){},async flush(){},async handle(){return false;},hasEdits:()=>false,position:()=>1,tileControls:()=>({unlocked:true,action:'direct-cast',label:'Begin casting'}),browseBar:()=>'',offboard:()=>'',diary:()=>'',monk:()=>''}),companions:()=>'',icon:()=>'',previewPrefix:'',installBookTurns:()=>()=>{},diaryCover,installDiaryGestures:()=>()=>{},latestReading,horizontalFlip,aiDisclosure,appPath:p=>p,createPrivateCasting:()=>({active:false,clear(){}}),availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar,splashMarkup,bindSplashTerms,document,api,journey,createInterpretationFlow,queueMicrotask,personaFieldsMarkup,bindPersonaFields,readPersonaFields,personaAttributesSummary,installStateViewer:()=>{},localStateField:()=>'',stateControl:()=>'',hexControl:()=>'',preview:false,scenario:'',scenarios:[],location,window:{scrollTo(){}},addEventListener(){},loadAssets:async()=>{},fetch:async()=>({json:async()=>({})}),setTimeout,clearTimeout,esc:String,label:()=>'',action:()=>'',questionDisplay:()=>'',hexagram:()=>'',reading:()=>'',movement:()=>'',movementDerivation:()=>'',artwork:()=>''});
+  const context=vm.createContext({returningBookshop:personaCards,leelaCard:()=>'',bookCover:()=>'',createExperience:()=>({reset(){},bind(){},async flush(){},async handle(){return false;},hasEdits:()=>false,position:()=>1,tileControls:()=>({unlocked:true,action:'direct-cast',label:'Begin casting'}),browseBar:()=>'',offboard:()=>'',diary:()=>'',monk:()=>''}),companions:()=>'',icon:()=>'',previewPrefix:'',installBookTurns:()=>()=>{},diaryCover,installDiaryGestures:()=>()=>{},latestReading,horizontalFlip,aiDisclosure,appPath:p=>p,createPrivateCasting:()=>({active:false,clear(){}}),availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar,splashMarkup,bindSplashTerms,document,api,journey,createInterpretationFlow,queueMicrotask,diaryTitle,personaFieldsMarkup,bindPersonaFields,readPersonaFields,personaAttributesSummary,installStateViewer:()=>{},localStateField:()=>'',stateControl:()=>'',hexControl:()=>'',preview:false,scenario:'',scenarios:[],location,window:{scrollTo(){}},addEventListener(){},loadAssets:async()=>{},fetch:async()=>({json:async()=>({})}),setTimeout,clearTimeout,esc:String,label:()=>'',action:()=>'',questionDisplay:()=>'',hexagram:()=>'',reading:()=>'',movement:()=>'',movementDerivation:()=>'',artwork:()=>''});
   await vm.runInContext(`(async()=>{${source}\n})()`,context);
   node('#auth').handlers.submit({preventDefault(){},target:{username:{value:'test-player'},password:{value:'test-password'},email:{value:'test@example.invalid'},ai:{checked:false}}});
   await new Promise(resolve=>setImmediate(resolve));
@@ -61,7 +61,7 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
     else {assert.equal(selected,null);assert.match(node('main').innerHTML,/Your diaries/);}
     if(count===2){
       const remove=node('remove-1').handlers.click;
-      context.window.confirm=message=>{assert.match(message,/Existing 1.*diary/);return false;};
+      context.window.confirm=message=>{assert.match(message,/Existing 1.*diary/i);return false;};
       remove();
       assert(!requests.some(r=>r.startsWith('DELETE')));
       assert.match(node('main').innerHTML,/data-remove-diary="1"/);
@@ -94,7 +94,7 @@ for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['l
   if(avatarMode!=='skip'){
     await node('#generate-avatar').handlers.click();
     assert.equal(node('#persona-description').value,'A patient observer','generation preserves the form');
-    if(avatarMode==='fail')assert.match(node('#avatar-status').textContent,/details are still here/);
+    if(avatarMode==='fail')assert.match(node('#avatar-status').textContent,/details are preserved/);
     else {
       assert.match(node('#avatar-preview').innerHTML,/data:image/);
       if(avatarMode==='regenerate'){await node('#generate-avatar').handlers.click();assert.equal(generated,2);}

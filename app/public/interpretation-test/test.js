@@ -1,4 +1,4 @@
-import {reading as readingMarkup} from "../journey/components.js?v=16f5bd08bc3c2770";
+import {reading as readingMarkup} from "../journey/components.js?v=58133713928b7f4c";
 "use strict";
 const form = document.querySelector("#casting-form");
 const status = document.querySelector("#status");

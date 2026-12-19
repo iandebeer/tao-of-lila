@@ -168,6 +168,22 @@ acceptance store = do
   assert "revoked consent still permits reopening a saved reading without IO" (cachedCalls==0)
   _ <- setAccountPreferences store ua (AccountPreferences True)
   initial <- J.getJourney store domain ua
+  _ <- J.getJourney store domain ua
+  _ <- J.getJourney store domain ua
+  withStore store $ \c -> do
+    [Only count] <- query c "SELECT count(*) FROM diary_entries WHERE persona_id=?" (Only (personaId a)) :: IO [Only Int]
+    assert "opening a diary never creates an entry" (count == 0)
+  enduring <- J.commandJourney store domain ua (JourneyCommand (revision initial) (userPersonaId ua) "personal-question" (Just "What endures?") Nothing)
+  bookmarked <- J.commandJourney store domain ua (JourneyCommand (revision enduring) (userPersonaId ua) "diary-bookmark" Nothing (Just (object ["entryId" .= (7::Int), "scroll" .= (240::Int)])))
+  assert "question and bookmark survive reload independently of game state" . (== bookmarked) =<< J.getJourney store domain ua
+  reflected <- J.commandJourney store domain ua (JourneyCommand (revision bookmarked) (userPersonaId ua) "reflection-add" (Just "A deliberate reflection") Nothing)
+  withStore store $ \c -> do
+    [(ident,text)] <- query c "SELECT id,reflection FROM diary_entries WHERE persona_id=?" (Only (personaId a)) :: IO [(Int,T.Text)]
+    assert "intentional reflection is persisted once" (text == "A deliberate reflection")
+    _ <- J.commandJourney store domain ua (JourneyCommand (revision reflected) (userPersonaId ua) "diary-delete" Nothing (Just (object ["entryId" .= ident])))
+    [Only count] <- query c "SELECT count(*) FROM diary_entries WHERE persona_id=?" (Only (personaId a)) :: IO [Only Int]
+    assert "individual deletion preserves persona and question" (count == 0)
+  initial <- J.getJourney store domain ua
   questioning <- J.commandJourney store domain ua (JourneyCommand (revision initial) (userPersonaId ua) "question" Nothing Nothing)
   suggested <- J.commandJourney store domain ua (JourneyCommand (revision questioning) (userPersonaId ua) "suggest" Nothing Nothing)
   drafted <- J.commandJourney store domain ua (JourneyCommand (revision suggested) (userPersonaId ua) "draft" (Just "Player replacement") Nothing)
@@ -313,8 +329,8 @@ acceptance store = do
   castBook <- send linesDone "result" Nothing Nothing
   eventId <- maybe (fail "Missing book entry") pure (workflowEventId (workflowOf castBook))
   withStore store $ \c -> do
-    [Only associated] <- query c "SELECT event_id FROM diary_entries WHERE id=?" (Only entryId) :: IO [Only Int]
-    assert "pre-casting diary entry associates with its casting" (associated==eventId)
+    [Only associated] <- query c "SELECT event_id FROM diary_entries WHERE id=?" (Only entryId) :: IO [Only (Maybe Int)]
+    assert "broad diary reflection is not attached to an unrelated future casting" (associated==Nothing)
   let target = Just (object ["eventId" .= eventId])
   changed <- send castBook "entry-note" (Just "Edited after casting") target
   reflected <- send changed "entry-reflection" (Just "A separate reflection") target

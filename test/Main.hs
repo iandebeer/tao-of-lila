@@ -176,6 +176,9 @@ main = do
   assert "reading model 404 is a service configuration issue with unchanged casting" (readingCategory == "model_access" && "Your casting is unchanged" `T.isInfixOf` readingMessage && not ("PRIVATE QUESTION" `T.isInfixOf` readingMessage))
   assert "reading provider outage and rate limits are distinct" (fst (readingProviderFailure 503 "{}") == "provider_unavailable" && fst (readingProviderFailure 429 "{}") == "rate_limit")
   let providerFailure status message = avatarProviderFailure status (encode (object ["error" .= object ["message" .= (message :: T.Text)]]))
+  assert "copyright restriction is reported only when provider identifies it" (avatarFailureCode (providerFailure 403 "copyright restriction") == "character_restriction")
+  assert "content policy rejection is distinct from model access" (avatarFailureCode (providerFailure 403 "content_policy_violation") == "content_rejected")
+
   assert "avatar organization verification is distinguished from timeouts" (avatarFailureCode (providerFailure 403 "Your organization must be verified") == "organization_verification")
   assert "retired image model is identified" (avatarFailureCode (providerFailure 400 "This model was retired") == "retired_model")
   assert "avatar model access errors are actionable" (avatarFailureCode (providerFailure 403 "You do not have access to this model") == "model_access")

@@ -34,7 +34,7 @@ function study(search = '') {
 
 test('the study switches pages without changing the optional note', () => {
   const {states, leaves, nodes} = study();
-  assert.equal(nodes['#prompt'].textContent, '“I am,” before I become what I was.');
+  assert.equal(nodes['#prompt'].textContent, '“I am”,\nbefore I become,\nwhat I was.');
   assert.equal(nodes['#reading'].hidden, true);
   nodes['#annotation'].value = 'A private note';
   states[1].click();

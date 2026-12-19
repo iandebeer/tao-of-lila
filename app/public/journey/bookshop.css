@@ -104,3 +104,5 @@ body:has(.monk-page[open]){overflow:hidden}
 .book-cast .state-line small{display:none}
 .book-cast .is-changing{outline:2px solid #a35b3b;outline-offset:2px}
 .bookshop-spread .movement-path{grid-template-columns:1fr}
+
+.illustrated-prompt{white-space:normal;overflow-wrap:anywhere;top:32%;font-size:clamp(.55rem,2.6vw,1rem);line-height:1.35;max-height:42%;overflow:auto}.comic-art{min-width:0}.casting-prompt{white-space:pre-line;text-align:center}

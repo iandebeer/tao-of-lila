@@ -82,6 +82,31 @@ transition connection domain user workflow command = case commandAction command 
   "tile-note" -> do
     _ <- execute connection "UPDATE journey_workflows SET tile_note=? WHERE persona_id=?" (fromMaybe "" (commandText command), selectedPersonaId user)
     pure workflow
+  "personal-question" -> do
+    let text = T.strip (fromMaybe "" (commandText command))
+    if T.null text then throwIO (InvalidInput "Enter your enduring personal question before saving") else pure ()
+    _ <- execute connection "INSERT INTO persona_diaries(persona_id,personal_question) VALUES (?,?) ON CONFLICT(persona_id) DO UPDATE SET personal_question=EXCLUDED.personal_question" (selectedPersonaId user,text)
+    pure workflow
+  "diary-bookmark" -> do
+    _ <- execute connection "INSERT INTO persona_diaries(persona_id,bookmark) VALUES (?,?) ON CONFLICT(persona_id) DO UPDATE SET bookmark=EXCLUDED.bookmark" (selectedPersonaId user, PG.Aeson (fromMaybe Null (commandVisual command)))
+    pure workflow
+  "diary-delete" -> do
+    ident <- maybe (throwIO (InvalidInput "A diary entry is required")) pure (commandVisual command >>= parseMaybe (withObject "diary" (.: "entryId")))
+    changed <- execute connection "DELETE FROM diary_entries WHERE id=? AND persona_id=?" (ident :: Int,selectedPersonaId user)
+    if changed /= 1 then throwIO (NotFound "Diary entry") else pure workflow
+  "reflection-add" -> do
+    let text = T.strip (fromMaybe "" (commandText command))
+    if T.null text then throwIO (InvalidInput "Write a reflection before saving") else pure ()
+    event <- maybe (pure Nothing) pure (commandVisual command >>= parseMaybe (withObject "reflection" (.: "eventId")))
+    case event of
+      Just ident -> do
+        owned <- query connection "SELECT e.id FROM game_events e JOIN game_sessions s ON s.id=e.game_session_id WHERE e.id=? AND s.persona_id=?" (ident :: Int,selectedPersonaId user) :: IO [Only Int]
+        if null owned then throwIO (NotFound "Reading") else pure ()
+      Nothing -> pure ()
+    let position = fromMaybe (workflowFrom workflow) (commandVisual command >>= parseMaybe (withObject "reflection" (.: "position")))
+    if position < 0 || position > 72 then throwIO (InvalidInput "Unknown Leela tile") else pure ()
+    _ <- execute connection "INSERT INTO diary_entries(persona_id,position,reflection,event_id) VALUES (?,?,?,?)" (selectedPersonaId user,position :: Int,text,event :: Maybe Int)
+    pure workflow
   "diary-new" -> do
     _ <- execute connection "INSERT INTO diary_entries(persona_id,position) VALUES (?,?)" (selectedPersonaId user,workflowFrom workflow)
     pure workflow
@@ -141,7 +166,7 @@ transition connection domain user workflow command = case commandAction command 
     case rows of
       [Only eventId] -> do
         _ <- execute connection "UPDATE game_events SET tile_note=(SELECT tile_note FROM journey_workflows WHERE persona_id=?), cast_note_snapshot=(SELECT cast_note_snapshot FROM journey_workflows WHERE persona_id=?) WHERE id=?" (selectedPersonaId user, selectedPersonaId user, eventId)
-        _ <- execute connection "UPDATE diary_entries SET event_id=?,updated_at=now() WHERE id=(SELECT id FROM diary_entries WHERE persona_id=? AND event_id IS NULL ORDER BY id DESC LIMIT 1)" (eventId,selectedPersonaId user)
+        -- Reflections carry an explicit event association at creation.
         Analytics.recordEvent connection (userId user) "cast" (Just eventId)
         _ <- execute connection "UPDATE persona_questions SET event_id=? WHERE id=(SELECT id FROM persona_questions WHERE persona_id=? AND finalized_at IS NOT NULL AND event_id IS NULL ORDER BY id DESC LIMIT 1)" (eventId,selectedPersonaId user)
         pure workflow {workflowStage = "result", workflowEventId = Just eventId}
@@ -209,6 +234,7 @@ projection connection domain user workflow = do
   history <- query connection "SELECT jsonb_build_object('eventId', e.id, 'from', e.from_state_id, 'to', e.to_state_id, 'question', e.question, 'tileNote', e.tile_note, 'journal', e.journal, 'casting', e.casting_result, 'rawCasting', e.raw_casting, 'createdAt', e.created_at, 'interpretation', c.response, 'completed', (e.acknowledged_at IS NOT NULL OR e.id IS DISTINCT FROM ?)) FROM game_events e LEFT JOIN contemplations c ON c.game_event_id = e.id WHERE e.game_session_id = ? ORDER BY e.id DESC" (workflowEventId workflow, journeySessionId (gameJourney game)) :: IO [Only (PG.Aeson Value)]
   notes <- query connection "SELECT tile_note FROM journey_workflows WHERE persona_id=?" (Only (selectedPersonaId user)) :: IO [Only T.Text]
   questions <- query connection "SELECT to_jsonb(q) FROM persona_questions q WHERE persona_id=? ORDER BY id DESC" (Only (selectedPersonaId user)) :: IO [Only (PG.Aeson Value)]
+  diary <- query connection "SELECT to_jsonb(d) FROM persona_diaries d WHERE persona_id=?" (Only (selectedPersonaId user)) :: IO [Only (PG.Aeson Value)]
   entries <- query connection "SELECT to_jsonb(d) FROM diary_entries d WHERE persona_id=? ORDER BY id DESC" (Only (selectedPersonaId user)) :: IO [Only (PG.Aeson Value)]
   travels <- query connection "SELECT to_jsonb(v) FROM vortex_travels v WHERE persona_id=? ORDER BY id DESC" (Only (selectedPersonaId user)) :: IO [Only (PG.Aeson Value)]
   let result = if workflowStage workflow == "vortex" then Nothing else workflowCasting workflow >>= Casting.result
@@ -217,6 +243,7 @@ projection connection domain user workflow = do
   pure $ object
     [ "aiConsent" .= aiEnabled
     , "vortexHistory" .= [value | Only (PG.Aeson value) <- travels]
+    , "diary" .= (case diary of [Only (PG.Aeson value)] -> value; _ -> object [])
     , "diaryEntries" .= [value | Only (PG.Aeson value) <- entries]
     , "tileNote" .= case notes of [Only note] -> note; _ -> ("" :: T.Text)
     , "workflow" .= workflow, "game" .= gameProjection game

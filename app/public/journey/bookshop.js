@@ -1,8 +1,9 @@
-import './bookshop-prompt.js?v=16f5bd08bc3c2770';
-import {composer,guide} from './monk.js?v=16f5bd08bc3c2770';
-import {esc} from './text.js?v=16f5bd08bc3c2770';
-import {appPath} from './paths.js?v=16f5bd08bc3c2770';
-import {personaAvatar} from './personas.js?v=16f5bd08bc3c2770';
+import {diaryTitle} from './persona-fields.js?v=58133713928b7f4c';
+import './bookshop-prompt.js?v=58133713928b7f4c';
+import {composer,guide} from './monk.js?v=58133713928b7f4c';
+import {esc} from './text.js?v=58133713928b7f4c';
+import {appPath} from './paths.js?v=58133713928b7f4c';
+import {personaAvatar} from './personas.js?v=58133713928b7f4c';
 
 export const bookPrompt=globalThis.LeelaBookshopPrompt;
 // The illustrated pages follow the approved Bookshop PDF. Dialogue is kept
@@ -15,7 +16,7 @@ const panels=[
   {art:'05-book-within-the-book',caption:'I opened the book and read the first page.',inscription:true},
   {art:'06-monk-replies',caption:'I read the words again, then looked up at the old man.',dialogue:[['pilgrim','before','Is that a question or a statement?'],['monk','after','That is for you to find out, my friend. Ponder it and hold it in your mind as you go through the book.']]},
   {art:'07-monk-explains',caption:'The old man looked at me and smiled.',dialogue:[['monk','art','This book holds the answer to the question everyone is searching for.'],['monk','after','You can read it through your own eyes, through the eyes of someone from history, or through the eyes of a character you imagine.']]},
-  {art:'08-empty-diary-cover',caption:'A red cloth ribbon hung from the bottom of the book.',dialogue:[['monk','after','Leave the ribbon where you stop. When you come back, start there.']]},
+  {art:'08-empty-diary-cover',caption:'A red cloth ribbon hung from the bottom of the book.',dialogue:[['monk','after','The ribbon is left where you stopped. When you come back, you will start from there.']]},
   {art:'09-blank-diary-spread',caption:'I turned the page. It asked whose eyes I would read through.'}
 ];
 export const panelCount=panels.length;
@@ -34,7 +35,7 @@ export function prologue(page,perspective){
       ${at('before')}
       <div class="comic-art"><img src="${src}" alt="" ${page?'loading="lazy"':''}>
         ${at('art')}
-        ${panel.inscription&&page===4?'<span class="illustrated-prompt">“I am,”<br>before I become what I was.</span>':''}
+        ${panel.inscription&&page===4?`<span class="illustrated-prompt">${esc(bookPrompt).replace(/\n/g,'<br>')}</span>`:''}
       </div>
       ${at('after')}
     </figure>
@@ -50,7 +51,7 @@ export function bookCover(persona){
   return `<${tag} ${name?`type="button" data-action="book-open-diary" aria-label="Open ${esc(name)}’s diary"`:''} class="book-cover-art">
     <img src="${appPath('/assets/bookshop/08-empty-diary-cover.webp')}" alt="">
     <span class="cover-inlay">${persona?.personaAvatar?personaAvatar(persona.personaAvatar,name):''}</span>
-    <span class="cover-title">${name?`${esc(name)}’s Diary`:'New diary'}</span></${tag}>`;
+    <span class="cover-title">${name?esc(diaryTitle(persona)):'New diary'}</span></${tag}>`;
 }
 const hints={1:'What has been given to me at this beginning?',2:'What might I be taking for the whole truth?',3:'What was I trying to protect when I became angry?',4:'What do I expect the next possession to give me?',5:'What does my body need today?',6:'What am I reluctant to see clearly?'};
 export const noteHint=id=>hints[id]||'What does this tile bring to mind?';

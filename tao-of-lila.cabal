@@ -23,6 +23,7 @@ library
                   , Persistence.Reference
                   , Domain.StateView
                   , Domain.Contemplation
+                  , Domain.Koan
                   , Domain.Persona
                   , Domain.Journey
                   , Domain.Game

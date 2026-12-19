@@ -15,8 +15,8 @@ test('all 64 source summaries are present and short',()=>{
 });
 test('the same prompt appears in the illustrated book and the writing leaf',async()=>{
   const b=await modulePromise;
-  assert.equal(b.bookPrompt,'“I am,” before I become what I was.');
-  assert.ok(b.prologue(4,'').replaceAll('<br>',' ').includes(b.bookPrompt));
+  assert.equal(b.bookPrompt,'“I am”,\nbefore I become,\nwhat I was.');
+  assert.ok(b.prologue(4,'').replaceAll('<br>','\n').includes(b.bookPrompt));
   const html=b.bookSpread({leaf:'notes',tileId:3});
   assert.ok(html.includes(b.bookPrompt));
   assert.ok(html.includes('What was I trying to protect when I became angry?'));

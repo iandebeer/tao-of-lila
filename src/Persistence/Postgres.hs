@@ -33,6 +33,7 @@ module Persistence.Postgres
   )
 where
 
+import Domain.Koan (centralKoan)
 import Control.Exception (Exception, bracket, bracket_, throwIO, try)
 import Control.Monad (unless)
 import Data.Int (Int64)
@@ -111,7 +112,11 @@ migrate store = withStore store $ \connection -> withTransaction connection $ do
   _ <- execute_ connection "ALTER TABLE game_sessions DROP CONSTRAINT IF EXISTS game_sessions_current_state_id_check"
   _ <- execute_ connection "ALTER TABLE game_sessions ADD CONSTRAINT game_sessions_current_state_id_check CHECK (current_state_id BETWEEN 0 AND 72)"
   _ <- execute_ connection "ALTER TABLE game_sessions ALTER COLUMN current_state_id SET DEFAULT 0"
+  _ <- execute_ connection "CREATE TABLE IF NOT EXISTS persona_diaries (persona_id INTEGER PRIMARY KEY REFERENCES personas(id) ON DELETE CASCADE, personal_question TEXT NOT NULL DEFAULT '', bookmark JSONB NOT NULL DEFAULT '{}'::jsonb)"
   _ <- execute_ connection "CREATE TABLE IF NOT EXISTS diary_entries (id BIGSERIAL PRIMARY KEY, persona_id INTEGER NOT NULL REFERENCES personas(id) ON DELETE CASCADE, event_id INTEGER REFERENCES game_events(id) ON DELETE CASCADE, position INTEGER NOT NULL CHECK(position BETWEEN 0 AND 72), question TEXT NOT NULL DEFAULT '', reflection TEXT NOT NULL DEFAULT '', created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now())"
+  -- Retain the earliest meaningful legacy diary question; never import the universal koan.
+  _ <- execute_ connection "INSERT INTO persona_diaries(persona_id,personal_question) SELECT DISTINCT ON (persona_id) persona_id,question FROM diary_entries WHERE btrim(question)<>'' AND question NOT LIKE '%before I become%' ORDER BY persona_id,created_at,id ON CONFLICT(persona_id) DO NOTHING"
+
   _ <- execute_ connection "CREATE TABLE IF NOT EXISTS vortex_travels (id BIGSERIAL PRIMARY KEY, persona_id INTEGER NOT NULL REFERENCES personas(id) ON DELETE CASCADE, game_event_id INTEGER UNIQUE REFERENCES game_events(id) ON DELETE CASCADE, from_state_id INTEGER NOT NULL CHECK(from_state_id BETWEEN 1 AND 72), to_state_id INTEGER NOT NULL CHECK(to_state_id BETWEEN 1 AND 72), created_at TIMESTAMPTZ NOT NULL DEFAULT now())"
   PersonaSchema.migratePersonas connection
   Analytics.migrateAnalytics connection
@@ -361,7 +366,7 @@ loadCasting :: Connection -> JourneyState -> IO CastingState
 loadCasting connection journey = loadCastingMaybe connection journey >>= maybe freshCastingState pure
 
 resolveState :: DomainData -> Int -> LeelaState
-resolveState _ 0 = LeelaState 0 "Before the board" "“I am,” before I become what I was." "Awaiting the first casting"
+resolveState _ 0 = LeelaState 0 "Before the board" centralKoan "Awaiting the first casting"
 resolveState domain requestedId =
   case filter ((== requestedId) . stateId) (leelaStates domain) of
     state : _ -> state

@@ -494,3 +494,25 @@ it clears journey content and activity while retaining accounts and credentials.
 A `preview_activity_resets` receipt commits with the deletion and makes the
 release key idempotent across restarts. It does not alter domain transformations
 or introduce a reset command into the public API.
+
+## Iteration 2 diary boundaries
+
+`persona_diaries` stores one enduring `personal_question` and an independent
+JSON diary bookmark (selected reflection, scroll position and focused field).
+The existing revision-checked workflow, casting and board state remain the game
+bookmark. Diary writes never advance those game facts. Persona creation time stays
+on the persona, and the optional custom `diaryTitle` uses the existing versioned
+persona attribute record independently of `personaName`.
+
+The additive migration copies the earliest nonempty legacy diary question when
+no enduring question exists, excluding the universal koan. It preserves every
+historical entry. New reflections are created only by `reflection-add`, with an
+explicit owned event and/or Leela position; they are never attached to an unrelated
+future casting. Legacy diary commands remain available for compatibility.
+`personal-question`, `diary-bookmark` and `diary-delete` share the existing ownership,
+transaction and revision guards. The journey projection adds `diary` metadata.
+
+`Domain.Koan` and the browser's `bookshop-prompt.js` are the authoritative wording
+within their respective runtimes; `scripts/iteration2-contract-test.mjs` verifies
+they agree. Card flips, keyboard actions and horizontal browsing remain presentation
+only. Native vertical scrolling and reflection forms do not flip cards.

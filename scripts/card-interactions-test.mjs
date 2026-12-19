@@ -18,23 +18,20 @@ assert.ok(lines.indexOf('Line 1')<lines.indexOf('Line 4'));assert.ok(lines.index
 assert.match(lines,/lang="zh"/);assert.match(lines,/Legge/);
 assert.doesNotMatch(cardShell({id:'quiet',title:'Quiet',front:'art',back:'text'}),/Read text|card-tools/);
 assert.match(cardShell({id:'x',title:'<unsafe>',front:'front',back:'back'}),/&lt;unsafe&gt;/);
-// Real event handlers, including vertical-axis lock and trackpad momentum.
-const handlers={},front={hidden:false},back={hidden:true},control={setAttribute(){},focus(){}},prose={clientHeight:100,scrollBy(){}};
-const card={querySelector:s=>({'[data-card-front]':front,'[data-card-back]':back,'[data-card-flip]':control,'.card-prose':prose}[s]),contains:()=>false};
-const surface={clientWidth:400,closest:()=>card};
-const root={addEventListener:(name,fn)=>handlers[name]=fn,activeElement:null};
-globalThis.document={activeElement:null};
+// Real delegated handlers: single click, keyboard, selection-safe reverse, swipe browse.
+const handlers={},front={hidden:false},back={hidden:true};let browses=[];
+const surface={closest:s=>s==='[data-card-surface]'?surface:s==='[data-card]'?card:null};
+const card={dataset:{card:'leela-4'},querySelector:s=>({'[data-card-front]':front,'[data-card-back]':back,'[data-card-surface]':surface}[s]),dispatchEvent:e=>browses.push(e.detail)};
+globalThis.CustomEvent=class{constructor(type,options){this.detail=options.detail;}};
+const root={addEventListener:(name,fn)=>handlers[name]=fn};
 installCardGestures(root);
-const target={closest:s=>s==='[data-card-surface]'?surface:s==='[data-card]'?card:null};
-handlers.touchstart({target,touches:[{clientX:120,clientY:20}]});handlers.touchend({target,changedTouches:[{clientX:20,clientY:25}]});assert.equal(back.hidden,false);
-handlers.touchstart({target,touches:[{clientX:20,clientY:25}]});handlers.touchend({target,changedTouches:[{clientX:120,clientY:30}]});assert.equal(back.hidden,true);
-const wheel=(dx,dy)=>handlers.wheel({target,deltaX:dx,deltaY:dy,deltaMode:0,preventDefault(){}});
-wheel(0,30);wheel(-120,1);assert.equal(back.hidden,true,'vertical gesture stays scrolling');
-// New surface starts a separate gesture without waiting for wall clock.
-const other={clientWidth:400,closest:()=>card},wheelTarget={closest:s=>s==='[data-card-surface]'?other:null};
-handlers.wheel({target:wheelTarget,deltaX:100,deltaY:1,deltaMode:0,preventDefault(){}});assert.equal(back.hidden,false);
-handlers.wheel({target:wheelTarget,deltaX:200,deltaY:1,deltaMode:0,preventDefault(){}});assert.equal(back.hidden,false,'momentum cannot flip back');
-console.log('ok - 59 Wind/Water order, stable trigram IDs, bilingual bottom-up line sources, touch direction, vertical lock and trackpad momentum');
+const target={closest:s=>s==='[data-card-surface]'?surface:s==='[data-card]'?card:s==='[data-card-front]'?front:null};
+handlers.click({target});assert.equal(back.hidden,false,'single click reveals text');
+handlers.keydown({target:surface,key:'Enter',preventDefault(){}});assert.equal(back.hidden,true);
+handlers.touchstart({target,touches:[{clientX:120,clientY:20}]});handlers.touchend({target,changedTouches:[{clientX:20,clientY:25}]});assert.deepEqual(browses,[{id:'leela-4',direction:1}]);assert.equal(back.hidden,true,'swipe browses without flipping');
+handlers.touchstart({target,touches:[{clientX:20,clientY:20}]});handlers.touchmove({touches:[{clientX:21,clientY:60}]});handlers.touchend({target,changedTouches:[{clientX:120,clientY:70}]});assert.equal(browses.length,1,'vertical scrolling never browses');
+assert.equal(handlers.wheel,undefined,'native trackpad scrolling is not intercepted');
+console.log('ok - single tap and keyboard flip, horizontal swipe browsing, native vertical scrolling');
 const deck=JSON.parse(readFileSync('app/public/journey/deck-assets.json'));
 assert.equal(Object.keys(deck.states).length,72);
 for(const path of Object.values(deck.states))assert.ok(existsSync('app/public'+path),path);

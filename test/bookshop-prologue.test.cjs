@@ -12,10 +12,10 @@ test('approved narration and dialogue retain their page order',async()=>{
     ['There was no one inside. Just one book on the shelf, and a bell on the counter.'],
     ['I rang the bell. An old man in a monk’s robes appeared.','What can I do for you, fellow traveller?'],
     ['You only have one book on your shelf. May I have a look at it?','You may.'],
-    ['I opened the book and read the first page.','“I am,”<br>before I become what I was.'],
+    ['I opened the book and read the first page.','“I am”,<br>before I become,<br>what I was.'],
     ['Is that a question or a statement?','That is for you to find out, my friend. Ponder it and hold it in your mind as you go through the book.'],
     ['The old man looked at me and smiled.','This book holds the answer to the question everyone is searching for.','You can read it through your own eyes, through the eyes of someone from history, or through the eyes of a character you imagine.'],
-    ['A red cloth ribbon hung from the bottom of the book.','Leave the ribbon where you stop. When you come back, start there.'],
+    ['A red cloth ribbon hung from the bottom of the book.','The ribbon is left where you stopped. When you come back, you will start from there.'],
     ['I turned the page. It asked whose eyes I would read through.','Private','My own perspective','Historical','Someone from history','Fictional','An imagined character'],
   ];
   assert.equal(b.panelCount,expected.length);

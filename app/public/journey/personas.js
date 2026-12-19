@@ -1,5 +1,6 @@
-import {esc,createParagraphRenderer} from './text.js?v=16f5bd08bc3c2770';
-import {personaAttributesSummary,personaFieldsMarkup} from './persona-fields.js?v=16f5bd08bc3c2770';
+import {diaryTitle} from './persona-fields.js?v=58133713928b7f4c';
+import {esc,createParagraphRenderer} from './text.js?v=58133713928b7f4c';
+import {personaAttributesSummary,personaFieldsMarkup} from './persona-fields.js?v=58133713928b7f4c';
 
 export const availablePersonas=personas=>personas.filter(p=>!p.personaArchived);
 export const personaEntryRoute=()=> 'personas';
@@ -11,7 +12,7 @@ export function personaAvatar(avatar,name){
 }
 export function personaCards(personas,selected){
   const people=availablePersonas(personas);
-  return `<section class="persona-selection"><div class="page-head"><h1>Your diaries</h1></div><div class="diary-shelf">${people.map(p=>`<article class="shelf-diary ${selected===p.personaId?'selected':''}"><button type="button" class="diary-cover" data-persona="${p.personaId}" aria-label="Select ${esc(p.personaName)}’s diary">${personaAvatar(p.personaAvatar,p.personaName)}<span>${esc(p.personaName)}</span><span>Diary</span></button><button class="secondary" data-edit-persona="${p.personaId}">Edit persona</button><button type="button" class="secondary remove-diary" data-remove-diary="${p.personaId}" aria-label="Remove diary for ${esc(p.personaName)}">Remove diary</button><details><summary>Manage diary</summary><a href="#" data-persona-audit="${p.personaId}">Inspect saved history</a><button class="secondary" data-archive-persona="${p.personaId}">Archive persona</button></details></article>`).join('')}<button type="button" class="diary-cover new-diary" data-action="create-persona"><span class="new-diary-mark">?</span><span>New diary</span></button></div><div class="actions"><button class="secondary" data-action="private-casting">Do a private casting</button></div></section>`;
+  return `<section class="persona-selection"><div class="page-head"><h1>Your diaries</h1></div><div class="diary-shelf">${people.map(p=>`<article class="shelf-diary ${selected===p.personaId?'selected':''}"><button type="button" class="diary-cover" data-persona="${p.personaId}" aria-label="Select ${esc(p.personaName)}’s diary">${personaAvatar(p.personaAvatar,p.personaName)}<span>${esc(diaryTitle(p))}</span></button><button class="secondary" data-edit-persona="${p.personaId}">Edit persona</button><button type="button" class="secondary remove-diary" data-remove-diary="${p.personaId}" aria-label="Remove diary for ${esc(p.personaName)}">Remove diary</button><details><summary>Manage diary</summary><a href="#" data-persona-audit="${p.personaId}">Inspect saved history</a><button class="secondary" data-archive-persona="${p.personaId}">Archive persona</button></details></article>`).join('')}<button type="button" class="diary-cover new-diary" data-action="create-persona"><span class="new-diary-mark">?</span><span>New diary</span></button></div><div class="actions"><button class="secondary" data-action="private-casting">Do a private casting</button></div></section>`;
 }
 export function personaForm(persona,avatar,kind){
   const label=({Fictional:'Character name',Historical:'Historical person’s name',Private:'Your name or chosen name'})[kind]||'Name';

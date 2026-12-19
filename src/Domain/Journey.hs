@@ -55,6 +55,10 @@ allowedStage action stage = case action of
   "acknowledge" -> stage `elem` ["result", "interpretation", "reflection", "movement"]
   "vortex" -> stage `elem` ["vortex", "progress", "question"]
   "tile-note" -> stage `elem` ["progress", "question", "casting"]
+  "personal-question" -> True
+  "diary-bookmark" -> True
+  "diary-delete" -> True
+  "reflection-add" -> True
   "diary-new" -> True
   "diary-save" -> True
   "entry-note" -> True

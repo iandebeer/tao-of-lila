@@ -28,10 +28,10 @@ for(const paint of Object.values(leelaFooterArt)){
 for(let id=1;id<=72;id++){
  const html=leelaCard(catalog,id,null,experience.tileControls(id));
  const actual=[...html.matchAll(/data-vortex-destination="(\d+)"/g)].map(m=>Number(m[1]));
- assert.deepEqual(actual,transitions.has(id)&&experience.tileControls(id).unlocked?[transitions.get(id)]:[],`tile ${id}: only unlocked origins show a vortex`);
+ assert.deepEqual(actual,transitions.has(id)&&experience.tileControls(id).kind==='vortex'?[transitions.get(id)]:[],`tile ${id}: only unlocked origins show a vortex`);
  assert.match(html,/leela-footer-mask/,'baked footer is covered');
- assert.equal(html.includes('aria-label="Locked tile"'),!experience.tileControls(id).unlocked);
- assert.equal(html.includes('class="leela-cast-control"'),experience.tileControls(id).unlocked&&!transitions.has(id));
+ assert.equal(html.includes('aria-label="Unvisited tile:'),!experience.tileControls(id).unlocked);
+ assert.equal(html.includes('class="leela-cast-control"'),experience.tileControls(id).unlocked&&experience.tileControls(id).kind!=='vortex');
  assert.ok(!(html.includes('class="leela-cast-control"')&&html.includes('class="leela-vortex ')),'one footer action, never both');
 }
 for(let id=1;id<=9;id++)assert.ok(!transitions.has(id),'first row has no outgoing snake or ladder');

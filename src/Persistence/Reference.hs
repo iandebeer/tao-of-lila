@@ -2,6 +2,7 @@
 module Persistence.Reference
   ( migrateReferences, installReferenceLibrary, loadCastingReferences ) where
 
+import Domain.Koan (centralKoan)
 import Control.Exception (throwIO)
 import Control.Monad (forM_, unless)
 import Data.Text (Text)
@@ -49,7 +50,7 @@ installReferenceLibrary connection library = do
 loadCastingReferences :: Connection -> Int -> Int -> Int -> IO (Text, LeelaState, [(Int, HexagramText)], [SourceTranslation])
 loadCastingReferences connection 0 primary resulting = do
   (version, _, hexes, _) <- loadCastingReferences connection 1 primary resulting
-  pure (version, LeelaState 0 "Before the board" "“I am,” before I become what I was." "Awaiting entry", hexes, [])
+  pure (version, LeelaState 0 "Before the board" centralKoan "Awaiting entry", hexes, [])
 loadCastingReferences connection tile primary resulting = do
   versions <- query_ connection "SELECT version FROM reference_active WHERE singleton=1" :: IO [Only Text]
   version <- case versions of

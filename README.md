@@ -688,3 +688,6 @@ refuses to start with this reset option.
 Preview accounts without diaries enter the street scene after login or refresh,
 then continue through the first-visit Bookshop introduction. Accounts with new
 diaries continue to use the returning Bookshop.
+
+Iteration 2 preview changes, the UX discrepancy register, validation and remaining
+review limitations are recorded in [the implementation report](docs/iteration-2-implementation.md).

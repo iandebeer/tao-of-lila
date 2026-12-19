@@ -3,6 +3,7 @@ module Persistence.Persona
   ( listPersonas, getPersona, createPersona, updatePersona, selectPersona
   , archivePersona, deleteDiary, personaHistory, rejectTheme, recordEvidence, questionContext, loadPersona, proposeQuestion, monkContext
   ) where
+import Domain.Koan (centralKoan)
 import Control.Exception (throwIO)
 import Data.Aeson (Value (..), Result (..), fromJSON, object, (.=))
 import qualified Data.Aeson.KeyMap as KM
@@ -139,11 +140,11 @@ rejectTheme store user ident theme = withStore store $ \c -> withTransaction c $
 -- prose, event questions/journals or the workflow’s private note fields here.
 monkContext :: Store -> User -> IO Value
 monkContext store user = case userPersonaId user of
-  Nothing -> pure (object ["koan" .= ("“I am,” before I become what I was." :: Text)])
+  Nothing -> pure (object ["koan" .= centralKoan])
   Just ident -> withStore store $ \connection -> do
     persona <- loadPersona connection user ident
     rows <- query connection "SELECT jsonb_build_object('position',s.current_state_id,'workflow', jsonb_build_object('stage',w.document->'workflowStage','casting',w.document->'workflowCasting'),'history',(SELECT jsonb_agg(f) FROM (SELECT e.from_state_id,e.to_state_id,e.casting_result FROM game_events e WHERE e.game_session_id=s.id ORDER BY e.id DESC LIMIT 8) f)) FROM game_sessions s LEFT JOIN journey_workflows w ON w.persona_id=s.persona_id WHERE s.persona_id=? AND s.user_id=?" (ident,userId user) :: IO [Only (PG.Aeson Value)]
-    pure (object ["koan" .= ("“I am,” before I become what I was." :: Text),"persona" .= personaPrompt persona,"game" .= [withVortexFact v | Only (PG.Aeson v) <- rows]])
+    pure (object ["koan" .= centralKoan,"persona" .= personaPrompt persona,"game" .= [withVortexFact v | Only (PG.Aeson v) <- rows]])
 
 -- The pending departure is a recorded game fact, separate from diary prose.
 withVortexFact :: Value -> Value

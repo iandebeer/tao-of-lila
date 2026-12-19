@@ -110,3 +110,5 @@ summary { cursor: pointer; min-height: 36px; font-size: .82rem; color: #684c32; 
   .leaf { animation: settle .2s ease-out; }
   @keyframes settle { from { opacity: .75; } to { opacity: 1; } }
 }
+
+#prompt{white-space:pre-line;text-align:center;overflow-wrap:anywhere;max-width:100%}

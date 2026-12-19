@@ -1,4 +1,4 @@
-import {esc} from './text.js?v=16f5bd08bc3c2770';
+import {esc} from './text.js?v=58133713928b7f4c';
 
 // Structured narrative attributes use the existing PersonaAttribute domain
 // boundary. No attribute is inferred from a Player, a name, or another field.
@@ -16,14 +16,16 @@ export function currentPersonaAttributes(persona){
   for(const attribute of [...(persona?.personaInitialAttributes||[]),...(persona?.personaEvolvingAttributes||[])])values.set(attribute.attributeName,attribute);
   return [...values.values()];
 }
+const diaryField={name:'diaryTitle',label:'Diary title (optional)',type:'text',help:'Leave blank to use the persona’s name. Maximum 200 characters.'};
+export const diaryTitle=persona=>currentPersonaAttributes(persona).find(a=>a.attributeName==='diaryTitle')?.attributeValue?.trim() || `${persona?.personaName||'Your'}’s Diary`;
 const fictionFields=[
   {name:'bookTitle',label:'Book title (optional)',type:'text',help:'Leave blank for a character of your own.'},
   {name:'bookAuthor',label:'Author (optional)',type:'text',help:'Who wrote the book?'}
 ];
 function fieldsFor(kind){
-  if(kind==='Fictional')return [...fictionFields,...personaFields];
-  if(kind==='Private')return personaFields.filter(f=>['sex','age','place'].includes(f.name));
-  return personaFields;
+  if(kind==='Fictional')return [diaryField,...fictionFields,...personaFields];
+  if(kind==='Private')return [diaryField,...personaFields.filter(f=>['sex','age','place'].includes(f.name))];
+  return [diaryField,...personaFields];
 }
 export function personaFieldsMarkup(persona,kind){
   const attributes=currentPersonaAttributes(persona);
@@ -37,6 +39,11 @@ export function personaFieldsMarkup(persona,kind){
   }).join('')}</div></fieldset>`;
 }
 export function bindPersonaFields(document){
+  (document.querySelectorAll?.('#persona-form [maxlength]')||[]).forEach(input=>{
+    const counter=document.createElement('small');counter.className='character-counter';counter.id=input.id+'-counter';
+    input.insertAdjacentElement('afterend',counter);input.setAttribute('aria-describedby',`${input.getAttribute('aria-describedby')||''} ${counter.id}`.trim());
+    const update=()=>counter.textContent=`${input.value.length}/${input.maxLength}`;input.addEventListener('input',update);update();
+  });
   for(const field of personaFields.filter(f=>f.custom)){
     const select=document.querySelector(`#persona-${field.name}`);if(!select)continue;
     select.addEventListener('change',()=>{
