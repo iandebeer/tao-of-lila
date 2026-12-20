@@ -18,6 +18,15 @@ for(const site of ['reading-site','landing-site']) {
   await access(resolve(out,'robots.txt'));
   await access(resolve(out,'sitemap.xml'));
 }
+const pamphlet='Dao-of-Leela-The-Bookshop-Pamphlet.pdf';
+const reading=resolve(root,'web/reading-site/dist');
+const intro=await readFile(resolve(reading,'introduction/index.html'),'utf8');
+assert(intro.includes('href="/introduction/'+pamphlet+'"'),'Introduction must link to the illustrated PDF');
+assert.match(intro,/This is the only book I have/);
+assert.match(intro,/before I become,/);
+const publishedPdf=await readFile(resolve(reading,'introduction',pamphlet));
+assert.equal(publishedPdf.subarray(0,5).toString(),'%PDF-');
+assert.deepEqual(publishedPdf,await readFile(resolve(root,'docs',pamphlet)));
 const landing=await readFile(resolve(root,'web/landing-site/dist/index.html'),'utf8');
 assert.match(landing,/href="https:\/\/play\.leela\.day\/journey\/"/);
 assert.match(landing,/href="https:\/\/read\.leela\.day\/"/);

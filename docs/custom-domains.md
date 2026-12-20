@@ -24,12 +24,15 @@ References: [Railway custom domains](https://docs.railway.com/networking/domains
 ## Reading site
 
 Source: `web/reading-site/`. The build reads `docs/user-manual.md` and
-`docs/introduction-pamphlet.md`, copies the interface diagram, and generates a
-home page, document pages, print styles, sitemap, 404 page and cache headers.
-It has no runtime JavaScript, account, model calls or database connection.
+`docs/introduction-pamphlet.md`, copies the interface diagram and the approved illustrated
+`docs/Dao-of-Leela-The-Bookshop-Pamphlet.pdf`, and generates the home page,
+document pages, print styles, sitemap, 404 page and cache headers.
+The introduction page links to the exact four-page PDF and provides its accessible
+text transcript. It has no account, model calls or database connection.
 Only these reading materials are published; the Category of Tao book is not yet
-included. Existing generated PDFs under `output/` are not published because they
-precede the updated text; use the reading pages' browser print/save-as-PDF output.
+included. Other generated PDFs under `output/` are not published. Run
+`python3 scripts/build-pamphlet.py` to copy the canonical pamphlet to the historical
+local output path.
 
 ```sh
 npm ci --prefix web/reading-site

@@ -285,7 +285,7 @@ an O(1) lookup table.
 
 ## More Docs
 
-- [Introduction and promotional pamphlet](docs/introduction-pamphlet.md): the invitation, experience and prototype scope.
+- [Introduction and promotional pamphlet](docs/introduction-pamphlet.md): an invitation to the bookshop ([illustrated PDF](docs/Dao-of-Leela-The-Bookshop-Pamphlet.pdf)).
 - [User manual](docs/user-manual.md): Persona creation, a first encounter, recovery and troubleshooting.
 - [Developer manual](docs/developer-manual.md): concepts mapped to Haskell, tables, routes and workflow transitions.
 
