@@ -64,8 +64,9 @@ files and deployment notes remain for provenance and rollback reference.
   controls. The Tile 32/monk browser flow passed contextual invocation from Leela
   and both I Ching faces, saved dialogue, diary passages and position restoration.
 - The preceding implementation passed Railway’s live card, release-identity and
-  AI monk-to-diary verifiers. New main-release verifiers must be attached to the
-  final main deployment and the reset receipt must be checked in its startup log.
+  AI monk-to-diary verifiers. The final release is checked by deployed verifiers
+  and original-password login with cleared persona/dialogue state. Account reset
+  counts are not inferred from buffered startup output.
 
 Deployment identifiers and live host verification are recorded in the completed
 release receipt below. No unverified remote account counts are reported.
@@ -113,13 +114,15 @@ links to Play without forwarding account credentials or bodies.
   `88d29fec-12b4-4096-8206-cbf9bf9ff3cd` and
   `4939c406-c9f1-46be-8e71-05061ca02e9e` also passed.
 - The former `https://leela.day/preview` entry was verified to return 308 to
-  `https://play.leela.day/`. Native `/preview` routes no longer serve a second
-  game. Non-GET redirects use 303 to avoid client resubmission of old bodies.
+  `https://play.leela.day/`. The final non-GET redirect was also checked live and
+  returned 303. Native `/preview` routes no longer serve a second game. The
+  redirect Worker source is commit `565a6a2`; it does not replay old bodies.
 - No DNS record or public certificate changed. The old production database was
   neither cleared nor used by the final game. The retained preview registrations
   stayed in place; no password export or cross-database merge was performed.
 
-Operational note: preserve the release receipt and reset key. Do not issue a new
+Operational note: the legacy-named database is now the live account database;
+do not treat it as disposable preview data. Preserve the release receipt and reset key. Do not issue a new
 reset key during routine deployment. New personas and journeys started after
 this launch must survive restarts.
 
