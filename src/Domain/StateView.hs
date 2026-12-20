@@ -154,7 +154,14 @@ validateStateCatalog catalog
 -- Page selections choose canonical material; they never override recorded game facts.
 monkPageReferences :: StateCatalog -> Value -> Value
 monkPageReferences catalog scene = object
-  [ "tile" .= (tile >>= lookupStateView catalog)
+  [ "boardFramework" .= object
+      [ "stateCount" .= length (stateViews catalog), "rows" .= (8 :: Int), "columns" .= (9 :: Int)
+      , "numbering" .= ("Alternating directions from the bottom; first row left to right." :: Text)
+      , "rowFrameworks" .= [object ["row" .= rowNumber b,"chakra" .= chakraName b,"theme" .= planeTheme b,"context" .= rowContext b] | s <- stateViews catalog, stateId (identity s) `mod` 9 == 1, Just b <- [boardContext s]]
+      , "centralAxis" .= [object ["tile" .= stateId (identity s),"name" .= stateName (identity s),"reduction" .= numericReduction b] | s <- stateViews catalog, Just b <- [boardContext s], centralColumn b]
+      , "sourceBoundary" .= ("This is Johari’s modern 72-square framework, one of several historical board traditions. The eight-by-nine layout is a fact of this board; do not invent a universal ancient reason for it. Rainbow colours are a modern convention. The eighth row is beyond the seven chakras, not a universally recognised eighth chakra. Central-axis arithmetic does not prescribe a destiny." :: Text)
+      ]
+  , "tile" .= (tile >>= lookupStateView catalog)
   , "primary" .= primary, "resulting" .= (resulting >>= lookupHexagramView catalog)
   , "upperTrigram" .= (primary >>= lookupTrigramView catalog . upperBinary)
   , "lowerTrigram" .= (primary >>= lookupTrigramView catalog . lowerBinary)

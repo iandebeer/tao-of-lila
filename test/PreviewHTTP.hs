@@ -48,7 +48,7 @@ checkPreviewHTTP = do
   catalog <- loadStateCatalog "data/state-views.json" >>= either fail pure
   let pageFacts = API.monkPageReferences catalog (object ["view" .= object ["tileId" .= (32 :: Int), "primary" .= (42 :: Int), "resulting" .= (21 :: Int)]])
       wire = LBS.unpack (encode pageFacts)
-  unless (all (\term -> T.pack term `T.isInfixOf` T.pack wire) ["Anahata","textJudgmentChinese","textImageChinese","upperTrigram","lowerTrigram","nuclear","Mahar-loka"])
+  unless (all (\term -> T.pack term `T.isInfixOf` T.pack wire) ["Anahata","Ajna","Beyond the chakras","centralAxis","rowFrameworks","textJudgmentChinese","textImageChinese","upperTrigram","lowerTrigram","nuclear","Mahar-loka"])
     (fail "Monk page context must include canonical tile and bilingual casting sources")
   let realApp=previewRouter (API.app "app/public" library domain catalog (newStore "") disabledContemplationModel)
   mapM_ (\path -> check realApp defaultRequest {pathInfo="preview":path} status200)

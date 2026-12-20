@@ -29,7 +29,8 @@ The preview-only authenticated `GET /monk` returns the selected persona’s late
 100 saved exchanges; `?before=ID` retrieves earlier exchanges. `POST /monk` retains
 the existing scene/question contract and saves successful exchanges. Structured
 scene fields include `personaId`, `view` (tile, binary casting pair, changing lines,
-role, event and originating screen), and recent conversation. `draftPersona: true`
+role, event and originating screen), and recent conversation. A compact eight-row
+framework and central-axis reference support board questions in dialogue. `draftPersona: true`
 uses unsaved creation context without attaching it to an existing diary.
 
 The pure `Domain.StateView.monkPageReferences` resolves canonical tile metadata,
