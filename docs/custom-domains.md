@@ -135,6 +135,11 @@ Provider reference: [Cloudflare Direct Upload with CI](https://developers.cloudf
 ## Main launch — 20 December 2026
 
 The latest release promotes the former preview app/database pair to preserve the
-preview registrations. `play.leela.day` is to be attached to the promoted app;
-see [main launch](main-launch-2026-12-20.md) for the exact service IDs and reset.
-The earlier CNAME target above describes the superseded production service.
+preview registrations. `play.leela.day` keeps its established CNAME and routes
+through the existing Play service to the promoted app; see
+[main launch](main-launch-2026-12-20.md) for the exact service IDs and reset.
+
+The final public entry keeps the existing CNAME and certificate. The Play service
+uses `deployment/main-gateway/Dockerfile` to forward to the promoted application;
+no DNS record change is needed. The old production database is not used by this
+gateway.

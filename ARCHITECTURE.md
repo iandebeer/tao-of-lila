@@ -538,3 +538,8 @@ The illustrated journey workflow is the main-origin default. An explicit
 promoted database while preserving registrations and credentials. The existing
 transactional receipt prevents later restarts from clearing new activity. See
 [main launch](docs/main-launch-2026-12-20.md).
+
+The public Play host may use `deployment/main-gateway/` as a TLS-verifying
+imperative gateway to the promoted application. It owns no domain state and
+never reads a database. The game engine, accounts and reset receipt remain in
+the promoted application; the existing public domain and certificate stay put.

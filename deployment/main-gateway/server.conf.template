@@ -1,0 +1,31 @@
+# The public Play entry uses the promoted account database through its app.
+# This gateway has no database, persona, casting or interpretation logic.
+server {
+    listen __LEELA_PORT__;
+    server_name _;
+    access_log off;
+    error_log /dev/stderr warn;
+    client_max_body_size 16m;
+
+    location / {
+        proxy_pass https://preview-web-preview-e7b45785.up.railway.app;
+        proxy_http_version 1.1;
+        proxy_set_header Host preview-web-preview-e7b45785.up.railway.app;
+        proxy_set_header Connection "";
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_connect_timeout 15s;
+        proxy_read_timeout 180s;
+        proxy_send_timeout 180s;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_ssl_server_name on;
+        proxy_ssl_name preview-web-preview-e7b45785.up.railway.app;
+        proxy_ssl_verify on;
+        proxy_ssl_verify_depth 4;
+        proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+        proxy_redirect https://preview-web-preview-e7b45785.up.railway.app/ /;
+        proxy_cookie_domain preview-web-preview-e7b45785.up.railway.app play.leela.day;
+    }
+}

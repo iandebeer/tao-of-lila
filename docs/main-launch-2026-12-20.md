@@ -28,9 +28,10 @@ castings, diary entries, monk dialogue and associated activity, and clears perso
 selection on saved sessions. Existing passwords continue to work. Browser storage
 is origin-specific, so a player may need to sign in at the main address.
 
-The former production app/database are not the source of retained accounts.
-Keep them unchanged until the main host cutover has been verified. Do not route
-players back to those unrelated registrations as an application rollback.
+The former production database is not the source of retained accounts and stays
+unchanged. After the promoted app is healthy, the existing Play service becomes
+a gateway to it. Do not route players back to the unrelated old production
+registrations as an application rollback.
 Railway managed backups were unavailable because this workspace is not on Pro;
 no managed backup was created.
 
@@ -67,3 +68,20 @@ files and deployment notes remain for provenance and rollback reference.
 
 Deployment identifiers, account-reset counts and live host verification will be
 recorded after the cutover completes.
+
+## Stable public entry
+
+The existing Play service keeps its custom domain, CNAME and certificate. Its
+`deployment/main-gateway/Dockerfile` runs a small Nginx gateway to the promoted
+application at its existing Railway HTTPS origin. Upstream certificates and host
+names are verified; request bodies and authentication headers are forwarded only
+to that fixed application origin. The gateway does not read the old production
+database or run game logic. `nginx -t` validates the configuration during image
+build and startup. The gateway’s health check reaches the application’s health
+endpoint, so an unavailable upstream cannot pass as a healthy game.
+
+This keeps one active account/journey engine and avoids a DNS cutover. The old
+production database remains untouched and is no longer the game’s data source.
+The internal Railway origin retains its legacy hostname. The retired preview
+Worker is published from its existing tracked branch and redirects old preview
+links to Play without forwarding account credentials or bodies.
