@@ -566,10 +566,11 @@ all 72+64+8 fronts, binary identity, responsive variants and content hashes.
 The supplied pack’s metadata is retained in `docs/web-assets-source/`.
 
 
-The preview at `https://leela.day/preview` opens directly, without a Cloudflare
-login or invitation code. Testers use the app’s normal sign-in/create-account
-form. The preview service and database remain separate from production; see
-[direct preview entry](docs/restricted-preview.md#direct-public-preview-entry--12-december-2026).
+The main game uses `https://play.leela.day/`. The former preview is retired.
+The 20 December release retains the preview registrations and resets personas and
+journeys once, so returning players begin at the bookshop. See
+[main launch](docs/main-launch-2026-12-20.md) for the account-preservation and
+cutover procedure. Earlier preview notes are historical.
 
 A borderless information “i” and the persona pictogram align above the tile’s
 left and right corners, matching the monk and diary pictograms below. Illustrated cards lead the flow: Leela → casting → primary hexagram → die →
@@ -692,7 +693,7 @@ diaries continue to use the returning Bookshop.
 Iteration 2 preview changes, the UX discrepancy register, validation and remaining
 review limitations are recorded in [the implementation report](docs/iteration-2-implementation.md).
 
-### Leela knowledge and contextual dialogue preview
+### Leela knowledge and contextual dialogue
 
 The 72 approved cards now carry subtle SVG chakra/plane emblems and an enriched,
 scrollable reverse. Source provenance distinguishes the Johari framework,

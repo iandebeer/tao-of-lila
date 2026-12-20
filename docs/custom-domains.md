@@ -131,3 +131,10 @@ node scripts/check-static-sites.mjs
 ```
 
 Provider reference: [Cloudflare Direct Upload with CI](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/).
+
+## Main launch — 20 December 2026
+
+The latest release promotes the former preview app/database pair to preserve the
+preview registrations. `play.leela.day` is to be attached to the promoted app;
+see [main launch](main-launch-2026-12-20.md) for the exact service IDs and reset.
+The earlier CNAME target above describes the superseded production service.

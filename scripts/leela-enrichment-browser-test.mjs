@@ -21,7 +21,7 @@ try{
  await api(`/personas/${p.personaId}/select`,'POST');await api('/journey-session');
  assert.ok((await api('/state-views')).stateViews[31].boardContext.planeRelation);
  console.log('CHECK fixture');psql(`UPDATE game_sessions SET current_state_id=32 WHERE persona_id=${p.personaId}; UPDATE journey_workflows SET document=jsonb_set(document,'{workflowFrom}','32') WHERE persona_id=${p.personaId}; INSERT INTO monk_exchanges(persona_id,scene,question,answer) VALUES (${p.personaId},'{"view":{"tileId":32}}','What does balance mean?','A labeled offline reflection on understanding opposing demands.');`);
- await page.evaluate(t=>sessionStorage.setItem('leela-preview-token',t),token);
+ await page.evaluate(({t,key})=>sessionStorage.setItem(key,t),{t:token,key:new URL(base).pathname.startsWith('/preview')?'leela-preview-token':'tao-journey-token'});
  await page.goto(base+'/journey/#tile');await page.reload();
  console.log('CHECK tile',await page.title());await page.locator('[data-card="leela-32"] .card-front-art').evaluate(img=>img.decode());
  await page.screenshot({path:'/tmp/leela-knowledge32-front.png',fullPage:true});

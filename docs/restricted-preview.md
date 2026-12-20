@@ -1,5 +1,9 @@
 # Leela preview
 
+**Retired for the main launch, 20 December 2026.** See
+[main launch](main-launch-2026-12-20.md). The following records describe the
+historical preview and are not instructions to retain a parallel public game.
+
 **Current entry, 12 December 2026:** Ian requested removal of both upfront gates.
 `https://leela.day/preview` opens the app directly, with normal app account sign-in
 and registration. Cloudflare Access uses a preview-scoped Everyone/Bypass policy;

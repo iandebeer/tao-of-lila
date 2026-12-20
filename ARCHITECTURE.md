@@ -525,10 +525,16 @@ classified provenance without becoming an input to movement. The pure
 `Domain.StateView.monkPageReferences` resolves page selections into canonical
 Leela and bilingual I Ching material, including a nuclear hexagram.
 
-The preview-only monk router reads and saves persona-owned exchanges independently
+The authenticated monk router reads and saves persona-owned exchanges independently
 of journey commands. `GET /monk?before=ID` pages saved dialogue; `POST /monk` uses
 account AI consent, rejects stale persona selections and preserves the distinction
 between recorded facts and untrusted page/conversation input. The additive
 `monk_exchanges` table cascades with diary/persona deletion. Selected answers use
 the existing `reflection-add` command. See
 [knowledge iteration](docs/leela-knowledge-iteration.md) for sources and limits.
+
+The illustrated journey workflow is the main-origin default. An explicit
+`LEELA_MAIN_LAUNCH_RESET` release key can clear persona/journey content in the
+promoted database while preserving registrations and credentials. The existing
+transactional receipt prevents later restarts from clearing new activity. See
+[main launch](docs/main-launch-2026-12-20.md).

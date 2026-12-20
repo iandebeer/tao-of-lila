@@ -7,5 +7,3 @@ routes = [
   { pattern = "leela.day/preview", zone_name = "leela.day" },
   { pattern = "leela.day/preview/*", zone_name = "leela.day" }
 ]
-[vars]
-PREVIEW_ORIGIN = "https://preview-web-preview-e7b45785.up.railway.app"

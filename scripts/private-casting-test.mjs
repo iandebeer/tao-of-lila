@@ -1,3 +1,4 @@
+// Legacy fallback handlers remain a fixture; the main default is covered by browser acceptance.
 import assert from 'node:assert/strict';
 // Browser storage exists for the shared auth adapter; private casting must never write it.
 globalThis.localStorage={getItem:()=>null,setItem(){throw Error('Private cast persisted');}};
@@ -62,7 +63,7 @@ const appTransport={authenticated:true,async request(path,method,body){
 const appFactory=()=>createPrivateCasting({transport:appTransport,mount:options=>({dispose(){},async next(){await options.advance(initial);}})});
 const location={get hash(){return hash;},set hash(value){hash=value.startsWith('#')?value:`#${value}`;}};
 const context=vm.createContext({createExperience:()=>({reset(){},bind(){},async flush(){},async handle(){return false;},hasEdits:()=>false,position:()=>1,tileControls:()=>({unlocked:true,action:'direct-cast',label:'Begin casting'}),browseBar:()=>'',offboard:()=>'',diary:()=>'',monk:()=>''}),companions:()=>'',icon:()=>'',previewPrefix:'',installBookTurns:()=>()=>{},appPath:p=>p,createPrivateCasting:appFactory,personaCards,personaEntryRoute,availablePersonas,api:appTransport,journey:{},createInterpretationFlow:()=>({}),installDiaryGestures:()=>()=>{},horizontalFlip:()=>null,document:{body:{dataset:{}},querySelector:node,querySelectorAll:()=>[],addEventListener(type,fn){handlers[type]=fn;}},location,preview:false,window:{scrollTo(){}},addEventListener(){},queueMicrotask,setTimeout,clearTimeout,loadAssets:async()=>{},fetch:async()=>({json:async()=>[]}),splashMarkup:()=>'',bindSplashTerms:()=>()=>{},bindPersonaFields(){},installStateViewer(){},action,esc});
-const source=readFileSync('app/public/journey/app.js','utf8').replace(/^import .*;\n/gm,'');
+const source=readFileSync('app/public/journey/app.js','utf8').replace(/^import .*;\n/gm,'').replace('const illustratedJourney=true;','const illustratedJourney=false;');
 await vm.runInContext(`(async()=>{${source}\n})()`,context);
 assert.match(node('main').innerHTML,/Do a private casting/);
 const click=async action=>{handlers.click({target:{closest:()=>({dataset:{action}})}});await new Promise(resolve=>setImmediate(resolve));};

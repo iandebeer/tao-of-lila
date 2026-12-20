@@ -9,12 +9,13 @@ RUN npm run build && npm run build:journey
 # Regenerate the shared catalogue from canonical seeds for every deployment.
 WORKDIR /opt/tao-of-lila
 COPY scripts/build-state-catalog.mjs ./scripts/build-state-catalog.mjs
-COPY data/leela.json data/state-view-metadata.json ./data/
+COPY data/leela.json data/state-view-metadata.json data/leela-knowledge.json ./data/
 COPY data/references/library.json ./data/references/library.json
 COPY app/public/journey/hexagram-labels.json ./app/public/journey/hexagram-labels.json
 RUN node scripts/build-state-catalog.mjs
 COPY scripts/version-web-assets.mjs ./scripts/version-web-assets.mjs
 RUN node scripts/version-web-assets.mjs
+RUN rm -f app/public/assets/leela/states/*.png app/public/assets/splash/*.png
 
 FROM docker.io/library/haskell:9.10.3-slim-bookworm AS build
 

@@ -1,3 +1,4 @@
+// Legacy fallback handlers remain a fixture; the main default is covered by browser acceptance.
 import {diaryCover,installDiaryGestures,latestReading} from '../app/public/journey/diary.js';
 import {horizontalFlip} from '../app/public/journey/card-shell.js';
 import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from '../app/public/journey/personas.js';
@@ -8,7 +9,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {createInterpretationFlow} from '../app/public/journey/interpretation-flow.js';
 import {diaryTitle,personaFieldsMarkup,bindPersonaFields,readPersonaFields,personaAttributesSummary} from '../app/public/journey/persona-fields.js';
-const source=readFileSync('app/public/journey/app.js','utf8').replace(/^import .*;\n/gm,'');
+const source=readFileSync('app/public/journey/app.js','utf8').replace(/^import .*;\n/gm,'').replace('const illustratedJourney=true;','const illustratedJourney=false;');
 for(const [mode,count,avatarMode] of [['signup',0,'skip'],['login',0,'fail'],['login',1,'accept'],['login',2,'unaccepted'],['login',2,'regenerate']]){
   const nodes=new Map(),requests=[],people=Array.from({length:count},(_,i)=>({personaId:i+1,personaName:`Existing ${i+1}`,personaThemes:[]}));
   let selected=null, savedBody=null, generated=0;

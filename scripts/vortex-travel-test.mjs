@@ -32,7 +32,7 @@ try{
  UPDATE journey_workflows SET document=jsonb_set(${quoted(workflow)},'{workflowEventId}',to_jsonb(event.id)) FROM event WHERE persona_id=${p.personaId};
  COMMIT;`;
  execFileSync(process.env.LEELA_PSQL||'psql',[database,'-X','-v','ON_ERROR_STOP=1','-q','-c',sql]);
- await page.evaluate(t=>sessionStorage.setItem('leela-preview-token',t),token);
+ await page.evaluate(({t,key})=>sessionStorage.setItem(key,t),{t:token,key:new URL(base).pathname.startsWith('/preview')?'leela-preview-token':'tao-journey-token'});
  await page.goto(base+'/journey/#interpretation');await page.reload();
  await page.getByRole('button',{name:'Activate move 1',exact:true}).click();
  const vortex=page.locator('[data-card="leela-10"] [data-action="travel-vortex"]');await vortex.waitFor();

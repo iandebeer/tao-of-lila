@@ -11,7 +11,7 @@ async function state(){return api('/journey-session');}
 try{
  await page.goto(base+'/journey/');
  token=(await api('/auth/register','POST',{authUsername:username,authPassword:password})).authToken;
- await page.evaluate(t=>sessionStorage.setItem('leela-preview-token',t),token);
+ await page.evaluate(({t,key})=>sessionStorage.setItem(key,t),{t:token,key:new URL(base).pathname.startsWith('/preview')?'leela-preview-token':'tao-journey-token'});
  await page.goto(base+'/journey/#bookshelf');await page.reload();
  console.log('CHECK: prologue');
  await page.locator('[data-book-page="1"]').waitFor();
@@ -105,9 +105,9 @@ try{
  // Reload/login preserves independent bookmarks and actual game position.
  await page.locator('.journey-menu summary').click();await page.locator('[data-action="logout"]').click();
  await page.goto(base+'/journey/#login');await page.locator('#username').fill(username);await page.locator('#password').fill(password);await page.locator('#auth button[type=submit]').click();
- await page.locator('[data-remove-diary]').waitFor();token=await page.evaluate(()=>sessionStorage.getItem('leela-preview-token'));
+ await page.locator('[data-remove-diary]').waitFor();token=await page.evaluate(key=>sessionStorage.getItem(key),new URL(base).pathname.startsWith('/preview')?'leela-preview-token':'tao-journey-token');
 
- await page.evaluate(t=>sessionStorage.setItem('leela-preview-token',t),token);
+ await page.evaluate(({t,key})=>sessionStorage.setItem(key,t),{t:token,key:new URL(base).pathname.startsWith('/preview')?'leela-preview-token':'tao-journey-token'});
  data=await state();assert.equal(data.game.gameCurrentState.stateId,position);assert.equal(data.diary.personal_question,'What remains open?');
  await page.goto(base+'/journey/#bookshelf');await page.reload();await page.locator('[data-remove-diary]').waitFor();
  assert.ok(await page.getByText('Notes on becoming',{exact:true}).isVisible());

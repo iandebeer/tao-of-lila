@@ -26,11 +26,17 @@ main = do
   previewMode <- lookupEnv "LEELA_PREVIEW"
   previewEnabled <- case previewMode of
     Just "1" -> pure True
+    Just "0" -> pure False
     Nothing -> pure False
-    _ -> fail "LEELA_PREVIEW must be unset or 1"
-  resetKey <- lookupEnv "LEELA_PREVIEW_ACTIVITY_RESET"
+    _ -> fail "LEELA_PREVIEW must be unset, 0 or 1"
+  rawResetKey <- lookupEnv "LEELA_PREVIEW_ACTIVITY_RESET"
+  mainResetKey <- lookupEnv "LEELA_MAIN_LAUNCH_RESET"
+  let resetKey = case rawResetKey of Just "" -> Nothing; other -> other
   case (previewEnabled, resetKey) of
     (False, Just _) -> fail "LEELA_PREVIEW_ACTIVITY_RESET requires LEELA_PREVIEW=1"
+    _ -> pure ()
+  case (previewEnabled, mainResetKey) of
+    (True, Just _) -> fail "LEELA_MAIN_LAUNCH_RESET requires main mode"
     _ -> pure ()
   port <- resolvePort
   loaded <- loadDomainData "data"
@@ -53,10 +59,17 @@ main = do
         Just key -> do
           outcome <- resetPreviewActivities store (T.pack key)
           putStrLn ("Preview activity reset " <> key <> ": " <> show outcome)
+      case mainResetKey of
+        Nothing -> pure ()
+        Just key -> do
+          -- The promoted database retains its existing name and accounts.
+          -- The reset refuses other databases and records an atomic release receipt.
+          outcome <- resetPreviewActivities store (T.pack key)
+          putStrLn ("Main launch journey reset " <> key <> ": " <> show outcome)
       withStore store (\connection -> installReferenceLibrary connection library)
       config <- resolveOpenAIConfig
       model <- maybe (pure disabledContemplationModel) openAIContemplationModel config
-      monk <- if previewEnabled then traverse openAIMonk config else pure Nothing
+      monk <- traverse openAIMonk config
       putStrLn ("The Tao of Leela API listening on port " <> show port)
       origin <- lookupEnv "ADMIN_ORIGIN"
       setupToken <- lookupEnv "ADMIN_SETUP_TOKEN"
@@ -64,9 +77,9 @@ main = do
         Nothing -> pure Nothing
         Just value | validOrigin (T.pack value) -> pure (Just (AdminConfig (T.pack value) (T.pack (maybe "" id setupToken))))
         _ -> fail "ADMIN_ORIGIN must be a lowercase HTTPS origin without a path or port"
-      let publicApp = app "app/public" library domain stateCatalog store model
+      let publicApp = monkRouter stateCatalog store monk (app "app/public" library domain stateCatalog store model)
       run port (case previewEnabled of
-        True -> previewRouter (monkRouter stateCatalog store monk publicApp)
+        True -> previewRouter publicApp
         False -> adminRouter admin store "app/admin" publicApp)
 
 resolvePort :: IO Int
