@@ -30,6 +30,15 @@ assert.deepEqual(publishedPdf,await readFile(resolve(root,'docs',pamphlet)));
 const landing=await readFile(resolve(root,'web/landing-site/dist/index.html'),'utf8');
 assert.match(landing,/href="https:\/\/play\.leela\.day\/journey\/"/);
 assert.match(landing,/href="https:\/\/read\.leela\.day\/"/);
-const artwork='assets/splash/a_richly_detailed_ornate_fantasy_chinese_taoist_i.png';
-assert.deepEqual(await readFile(resolve(root,'web/landing-site/dist',artwork)),await readFile(resolve(root,'app/public',artwork)));
-console.log('Static pages, local links, Leela spelling, destination links and shared splash artwork verified.');
+assert.match(landing,/<strong>Play Leela<\/strong>/);
+assert.match(landing,/<strong>Reading Room<\/strong>/);
+assert.match(landing,/srcset="\/assets\/mountain-path-480\.webp 480w, \/assets\/mountain-path-960\.webp 960w"/);
+for (const width of [480,960]) {
+  const asset=`assets/mountain-path-${width}.webp`;
+  const source=await readFile(resolve(root,'web/landing-site',asset));
+  const published=await readFile(resolve(root,'web/landing-site/dist',asset));
+  assert.equal(source.subarray(8,12).toString(),'WEBP');
+  assert(source.length<=(width===480?65:175)*1024,`Landing artwork ${width} is over its size budget`);
+  assert.deepEqual(published,source);
+}
+console.log('Static pages, local links, Leela spelling, destination links and responsive landing artwork verified.');
