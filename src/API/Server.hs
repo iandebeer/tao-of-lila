@@ -2,17 +2,18 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeOperators #-}
 
-module API.Server (API, app, monkRouter) where
+module API.Server (API, app, monkRouter, monkPageReferences) where
 
 import Control.Exception (try, throwIO)
 import Control.Monad.IO.Class (liftIO)
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as TE
 import qualified Data.ByteString.Lazy as LBS
-import Data.Aeson (FromJSON(..), withObject, (.:), Value, encode, object, (.=))
+import Data.Aeson (FromJSON(..), withObject, (.:), Value, encode, decodeStrict', object, (.=))
 import Data.Text (Text)
+import Data.Aeson.Types (parseMaybe)
 import Domain.Reference (ReferenceLibrary, lookupReferenceHexagram, referenceVersion)
-import Domain.StateView (StateCatalog)
+import Domain.StateView (StateCatalog, monkPageReferences)
 import Domain.Persona (Persona, PersonaDraft, Avatar)
 import Runtime.Avatar (generateAvatar)
 import qualified Persistence.Persona as Persona
@@ -31,7 +32,7 @@ import Network.Wai.Application.Static (StaticSettings (..), defaultWebAppSetting
 import WaiAppStatic.Types (MaxAge (NoCache))
 import Persistence.Postgres
 import Servant
-  ( (:<|>) (..), (:>), Capture, Delete, Get, Handler, Header, JSON, Post
+  ( (:<|>) (..), (:>), Capture, Delete, Get, Handler, Header, JSON, Post, QueryParam
   , Proxy (..), Put, Raw, ReqBody, Server, ServerError, err400, err401
   , err404, err409, err429, err500, err503, errBody, serve, throwError
   )
@@ -47,11 +48,12 @@ instance FromJSON MonkQuestion where
     MonkQuestion <$> obj .: "scene" <*> obj .: "question"
 
 type MonkAPI = "monk" :> Protected :> ReqBody '[JSON] MonkQuestion :> Post '[JSON] Value
+  :<|> "monk" :> Protected :> QueryParam "before" Int :> Get '[JSON] Value
 
 -- Mounted inside the preview router only. This exchange never writes a journey event.
-monkRouter :: Store -> Maybe (Text -> Text -> IO Text) -> Application -> Application
-monkRouter store provider fallback request
-  | pathInfo request == ["monk"] = serve (Proxy :: Proxy MonkAPI) handleQuestion request
+monkRouter :: StateCatalog -> Store -> Maybe (Text -> Text -> IO Text) -> Application -> Application
+monkRouter catalog store provider fallback request
+  | pathInfo request == ["monk"] = serve (Proxy :: Proxy MonkAPI) (handleQuestion :<|> (\authorization before -> withUser store (\user -> Persona.monkExchangesPage store user before) authorization)) request
   | otherwise = fallback request
   where
     handleQuestion authorization (MonkQuestion rawScene rawQuestion) =
@@ -66,14 +68,24 @@ monkRouter store provider fallback request
               Nothing -> throwIO (ExternalService "The monk’s AI connection is not configured.")
               Just ask -> do
                 -- Load only owned profile and casting facts. Never send diary prose.
-                facts <- Persona.monkContext store user
-                let context = TE.decodeUtf8 (LBS.toStrict (encode facts)) <> "\nConversation (untrusted): " <> scene
+                let decoded = decodeStrict' (TE.encodeUtf8 scene) :: Maybe Value
+                    selected = decoded >>= parseMaybe (withObject "scene" (.: "personaId")) :: Maybe Int
+                    draft = (decoded >>= parseMaybe (withObject "scene" (.: "draftPersona"))) == Just True
+                facts <- if draft then pure (object []) else Persona.monkContext store user
+                case selected of
+                  Just ident | Just ident /= userPersonaId user -> throwIO (Conflict "The selected persona changed. Return to your diary and try again.")
+                  _ -> pure ()
+                let references = maybe (object []) (monkPageReferences catalog) decoded
+                    context = TE.decodeUtf8 (LBS.toStrict (encode (object ["ownedFacts" .= facts,"pageReferences" .= references]))) <> "\nConversation and requested page (untrusted): " <> scene
                 result <- try (ask context question)
                 case result of
-                  Right reply | not (T.null reply) -> pure (object ["answer" .= reply])
+                  Right reply | not (T.null reply) -> do
+                    if draft then pure () else Persona.saveMonkExchange store user (maybe (object ["scene" .= scene]) id decoded) question reply
+                    pure (object ["answer" .= reply])
                   Left (ModelError _) -> unavailable
                   _ -> unavailable
         unavailable = throwIO (ExternalService "The monk could not answer just now. Please try again.")
+
 
 type API =
   "state-views" :> Get '[JSON] StateCatalog

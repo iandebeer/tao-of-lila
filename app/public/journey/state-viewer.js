@@ -1,9 +1,9 @@
-import {castingPictogram} from './pictograms.js?v=dcf526c6f571af61';
-import {leelaFooterArt} from './leela-footer-art.js?v=dcf526c6f571af61';
-import {setArtwork,responsiveArtwork} from './art-assets.js?v=dcf526c6f571af61';
-import {appPath} from './paths.js?v=dcf526c6f571af61';
-import {cardShell,installCardGestures} from './card-shell.js?v=dcf526c6f571af61';
-import {esc,paragraphs,createParagraphRenderer} from './text.js?v=dcf526c6f571af61';
+import {castingPictogram,monkPictogram} from './pictograms.js?v=89b96bccb35f7955';
+import {leelaFooterArt} from './leela-footer-art.js?v=89b96bccb35f7955';
+import {setArtwork,responsiveArtwork} from './art-assets.js?v=89b96bccb35f7955';
+import {appPath} from './paths.js?v=89b96bccb35f7955';
+import {cardShell,installCardGestures} from './card-shell.js?v=89b96bccb35f7955';
+import {esc,paragraphs,createParagraphRenderer} from './text.js?v=89b96bccb35f7955';
 
 export function safeAsset(path){return typeof path==='string' && /^\/assets\/[a-zA-Z0-9_./-]+$/.test(path) && !path.includes('..')?path:null;}
 export function imageMarkup(path,alt){const safe=safeAsset(path);return safe?`<img class="state-art" src="${esc(appPath(safe))}" alt="${esc(alt)}" loading="lazy">`:'';}
@@ -43,14 +43,20 @@ export function trigramMarkup(t,position){
   if(!t)return '<p>Trigram details are not yet available.</p>';
   return `<section class="trigram-field" style="--state-hue:${colour(t.trigramVisual)}"><p class="eyebrow">${esc(position)}</p><div class="trigram-mark"><span lang="zh">${esc(t.trigramChinese)}</span>${lineFigure(t.trigramBinary,3)}</div><h3>${esc(t.trigramPinyin)} · ${esc(t.naturalImage)}</h3>${artwork(t.trigramVisual)}${imageMarkup(t.animalImageAsset,t.animal)}<dl class="association-labels"><div><dt>Family</dt><dd>${esc(t.family)}</dd></div><div><dt>Animal</dt><dd>${esc(t.animal)}</dd></div>${t.trigramVisual.element?`<div><dt>Five Phase · later correspondence</dt><dd>${esc(t.trigramVisual.element)}</dd></div>`:''}<div><dt>Earlier Heaven</dt><dd>${esc(t.earlierHeavenDirection)}</dd></div><div><dt>Later Heaven</dt><dd>${esc(t.laterHeavenDirection)}</dd></div></dl></section>`;
 }
+// Simplified lotus emblems are original SVGs, not reproductions of ritual diagrams.
+export function chakraSymbol(board){
+  if(!board)return '';
+  const petals=board.chakraPetals;
+  const shape=petals?Array.from({length:petals},(_,i)=>`<ellipse cx="20" cy="9" rx="3" ry="6" transform="rotate(${i*360/petals} 20 20)"/>`).join(''):'<circle cx="20" cy="20" r="15"/><path d="M20 7v26M7 20h26M11 11l18 18M11 29l18-18"/>';
+  return `<svg class="chakra-symbol" viewBox="0 0 40 40" role="img" aria-label="${esc(board.chakraName)} · ${esc(board.planeTheme)}" style="color:${esc(board.accentColor)}"><g fill="none" stroke="currentColor" stroke-width="1.25">${shape}<circle cx="20" cy="20" r="7"/>${board.rowNumber===4?'<path d="m20 13 6 10H14zM20 27l-6-10h12z"/>':''}</g></svg>`;
+}
 function leelaReferenceMarkup(catalog,id,activeTransition={},personaName=''){
   const view=stateById(catalog,id);if(!view)throw Error('This tile is not in the state catalogue.');
-  const prose=createParagraphRenderer();
-  const s=view.identity,v=view.visualIdentity,ref=view.traditionalReference,t=ref?.transition;
+  const prose=createParagraphRenderer(),s=view.identity,ref=view.traditionalReference,t=ref?.transition,b=view.boardContext;
   const target=t?stateById(catalog,t.destination)?.traditionalReference:null;
   const activeTarget=['snake','ladder'].includes(activeTransition.type)?stateById(catalog,activeTransition.destination):null;
-  const activePreview=activeTarget?`<section class="state-transition"><p class="eyebrow">Game transition preview · ${activeTransition.type==='snake'?'↓ Snake':'↑ Arrow / ladder'}</p><p>Landing on ${s.stateId} pauses here for exploration. Activate its vortex to travel to ${activeTarget.identity.stateId} · ${esc(activeTarget.identity.stateName)}.</p><p>Exploring this information does not enter either state.</p>${stateControl(activeTarget.identity.stateId,'Explore the transition destination')}</section>`:'';
-  return `<div class="state-atmosphere" style="--state-hue:${colour(v)}"><p class="eyebrow">Leela · Tile ${s.stateId}</p><h2 id="state-view-title">${esc(s.stateName)}</h2>${activePreview}${referenceLinks(catalog,id,personaName)}${v.symbol?`<p class="state-symbol">${esc(v.symbol)}</p>`:''}<div class="state-lead prose">${prose(s.stateDescription)}</div>${v.element?`<p>Element · ${esc(v.element)}</p>`:''}<section><h3>Meaning and reflection</h3><small>Original Dao of Leela commentary on traditional square names.</small><div class="prose">${prose(view.canonicalInterpretation||'An expanded description has not yet been curated for this tile.')}</div></section>${ref?`<section class="reference-state"><p class="eyebrow">Traditional square reference</p><h3>${esc(ref.sanskritName)} · ${esc(ref.englishName)}</h3><div class="prose">${paragraphs(ref.coreMeaning)}</div><div class="prose">${paragraphs(ref.traditionalInterpretation)}</div>${t?`<div class="state-transition"><p class="eyebrow">${t.transitionType==='snake'?'↓ Snake · descent':'↑ Arrow / ladder · ascent'}</p><p>This reference connects ${s.stateId} to ${t.destination}. Explore this tile before activating its vortex to travel.</p><h3>${esc(target?.sanskritName)} · ${esc(target?.englishName)}</h3><div class="prose">${prose(personaName?t.transitionInterpretation.replace(/the Persona’s/g,()=>`${personaName}’s`):t.transitionInterpretation)}</div>${stateControl(t.destination,`Explore destination ${t.destination}`)}</div>`:''}<small>Opening these references does not move ${esc(personaName||'your Persona')}. After landing on an origin, explore it and activate its vortex to travel.</small></section>`:''}<section class="viewer-reflection"><h3>Personal inquiry</h3><p>How does this state meet ${esc(personaName?`${personaName}’s`:'the Persona’s')} situation? Reference descriptions stay stable; a contextual interpretation can offer another perspective.</p></section></div>`;
+  const activePreview=activeTarget?`<section class="state-transition"><p>Game transition preview · ${esc(activeTransition.type)} to ${activeTarget.identity.stateId} · ${esc(activeTarget.identity.stateName)}. Exploring this information does not enter either state.</p>${stateControl(activeTarget.identity.stateId,'Explore the transition destination')}</section>`:'';
+  return `<div class="state-atmosphere" style="--state-hue:${b?.accentColor||colour(view.visualIdentity)}"><header><p class="eyebrow">Leela · Tile ${s.stateId}</p><h2 id="state-view-title">${esc(s.stateName)}</h2>${ref?`<p>${esc(ref.sanskritName)} · ${esc(ref.englishName)}</p>`:''}${b?`<p class="chakra-heading">${chakraSymbol(b)}<span>${esc(b.chakraName)}<br>Row ${b.rowNumber} of 8 · ${esc(b.planeTheme)}</span></p>`:''}</header>${activePreview}<section><h3>The state</h3>${prose(ref?.coreMeaning||s.stateDescription)}</section><section><h3>Traditional context</h3><small>Johari interpretative framework · original summary</small><p>${esc(b?.traditionalContext||'Traditional names are retained; explanations are editorial summaries.')}</p><div class="prose">${prose(view.canonicalInterpretation||ref?.traditionalInterpretation||s.stateDescription)}</div><small>Dao of Leela commentary; not a quotation from an ancient text.</small></section>${b?`<section><h3>Chakra and plane</h3><p>${esc(b.rowContext)}</p><p>${esc(b.planeRelation)}</p><small>Contemporary Dao of Leela relationship to this row.</small><small>Seven chakra associations follow the Johari framework. Colour and simplified emblems are a modern visual convention.</small></section>${b.symbolicContext?`<section><h3>Symbolic and numerological significance</h3><p>${esc(b.symbolicContext)}</p></section>`:''}`:''}${t?`<section class="state-transition"><h3>Transitions</h3><p>${t.transitionType==='snake'?'↓ Snake · descent':'↑ Arrow / ladder · ascent'} · ${s.stateId} → ${t.destination} · ${esc(target?.englishName)}</p><div class="prose">${prose(t.transitionInterpretation)}</div><small>Original philosophical interpretation of the reference connection. Descent is an invitation to revisit experience, not a judgment of the player.</small>${stateControl(t.destination,`Explore destination ${t.destination}`)}</section>`:''}${referenceLinks(catalog,id,personaName)}<section class="viewer-reflection"><h3>Personal reflection</h3><small>Contemporary Dao of Leela inquiry · not a traditional quotation or AI reading</small><p>${esc(b?.contemporaryInquiry||`How does ${ref?.englishName||s.stateName} meet ${personaName?personaName+'’s':'your persona’s'} circumstances? What becomes clearer if you stay with it?`)}</p></section>${b?`<details><summary>Sources and provenance</summary><p>${esc(b.verificationStatus)}</p>${b.provenance.map(p=>`<p><strong>${esc(p.kind)}</strong> · ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>`:esc(p.title)}<br><small>${esc(p.scope)}</small></p>`).join('')}</details>`:''}</div>`;
 }
 export function hexagramSources(text, selection){
   if(!text)return '';
@@ -77,7 +83,7 @@ function reflectionForm(context,tileId=null){return `<form class="tile-reflectio
 function encounterText(context,part){
   if(!context)return '';
   if(!context.interpretation)return context.eventId?`<section><h3>Persona-specific interpretation</h3>${context.aiConsent===false?'<p>AI interpretation is optional. Enable AI in account settings if you want a personal reading.</p>':`<p role="status">${context.pending?'Preparing your reading…':esc(context.error||'Request a reading for this persona and their saved question.')}</p><button type="button" data-action="generate" ${context.pending?'disabled':''}>${context.error?'Retry interpretation':'Request interpretation'}</button>`}</section>`:'';
-  return `<section><p class="eyebrow">Saved interpretation</p>${interpretationMarkup(context.interpretation[part]||context.interpretation.context)}</section>`;
+  return `<section><p class="eyebrow">AI-generated personal interpretation · saved for this persona and encounter</p>${interpretationMarkup(context.interpretation[part]||context.interpretation.context)}</section>`;
 }
 const lockIcon='<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="14" width="18" height="15" rx="2"/><path d="M11 14V9a5 5 0 0 1 10 0v5M16 20v4"/></svg>';
 export function leelaFront(catalog,id,title,controls=null){
@@ -98,13 +104,13 @@ export function leelaFront(catalog,id,title,controls=null){
     else control=`<button type="button" class="leela-cast-control" data-action="${esc(controls.action)}" aria-label="${esc(controls.label)}" title="${esc(controls.label)}">${castingPictogram}</button>`;
   }else if(controls)control=`<span class="leela-lock-control" role="img" aria-label="Unvisited tile: land here to unlock journey actions; reference text is available">${lockIcon}</span>`;
   else if(transition)control=`<button type="button" class="leela-vortex ${transition.transitionType}" data-view-state="${transition.destination}" aria-label="Explore vortex destination ${transition.destination}">${vortexFace}</button>`;
-  return `<div class="leela-illustrated-front">${image}${mask}<div class="leela-live-footer">${control}</div></div>`;
+  return `<div class="leela-illustrated-front">${image}${mask}<span class="leela-chakra-overlay">${chakraSymbol(view?.boardContext)}</span><div class="leela-live-footer">${control}</div></div>`;
 }
 
 export function leelaCard(catalog,id,context=null,controls=null){
   const view=stateById(catalog,id);if(!view)return '<p role="status">Loading tile…</p>';
   const title=`${id} · ${view.identity.stateName}`;
-  return cardShell({id:`leela-${id}`,title,front:leelaFront(catalog,id,title,controls),back:encounterText(context,'context')+leelaReferenceMarkup(catalog,id,{},context?.persona).replace('id="state-view-title"','')+reflectionForm(context,id)});
+  return cardShell({id:`leela-${id}`,title,front:leelaFront(catalog,id,title,controls),back:leelaReferenceMarkup(catalog,id,{},context?.persona).replace('id="state-view-title"','')+encounterText(context,'context')+reflectionForm(context,id)});
 }
 export function leelaMarkup(catalog,id,transition={},personaName='',controls=null){
   const view=stateById(catalog,id);if(!view)throw Error('This tile is not in the state catalogue.');
@@ -134,11 +140,14 @@ export function changingLineMarkup(catalog,selection,context=null){
 
 // Native dialog keeps keyboard focus inside the information layer. Opening or
 // closing it never changes hashes, saves a draft, or advances the ceremony.
-export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=>'',getEncounter=()=>null,getLeelaControls=()=>null}={}){
-  let catalogPromise,dialog,opener,request=0,currentSelection=null,activeEncounter=null;
+export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=>'',getEncounter=()=>null,getLeelaControls=()=>null,canAskMonk=()=>false}={}){
+  let catalogPromise,dialog,opener,request=0,currentSelection=null,activeEncounter=null,suspended=false;
   installCardGestures();
-  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=dcf526c6f571af61':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
+  const load=loadCatalog||(()=>catalogPromise??=(fetch(preview?'./state-views.json?v=89b96bccb35f7955':appPath('/state-views')).then(r=>{if(!r.ok)throw Error('State information could not be loaded. Please try again.');return r.json();}).catch(error=>{catalogPromise=null;throw error;})));
   const close=()=>dialog?.close();
+  document.addEventListener('monk-suspend-view',()=>{if(dialog?.open){suspended=true;dialog.close();}});
+  document.addEventListener('monk-restore-view',()=>{if(suspended&&dialog){suspended=false;dialog.showModal();dialog.querySelector('[data-action="consult-monk"]')?.focus();}});
+  document.addEventListener('monk-discard-view',()=>{if(suspended&&dialog){suspended=false;dialog.remove();dialog=null;}});
   document.addEventListener('click',async event=>{
     // Resolve the card's real button so text, artwork and padding all open
     // the same view, with keyboard focus returning to an accessible control.
@@ -149,11 +158,11 @@ export function installStateViewer({preview=false,loadCatalog,getPersonaName=()=
     event.preventDefault();
     if(!dialog){
       opener=button;currentSelection=null;activeEncounter=button.closest('[data-current-encounter]')?getEncounter():null;dialog=document.createElement('dialog');dialog.className='state-viewer';dialog.setAttribute('aria-labelledby','state-view-title');
-      dialog.innerHTML='<div class="state-toolbar"><span>DAO OF LEELA · STATE VIEW</span><button type="button" data-close-view aria-label="Close state view">Close ×</button></div><div class="state-view-content"></div>';
+      dialog.innerHTML=`<div class="state-toolbar"><span>DAO OF LEELA · STATE VIEW</span>${canAskMonk()?`<button type="button" class="companion-pictogram" data-action="consult-monk" aria-label="Ask the monk" title="Ask the monk">${monkPictogram}</button>`:''}<button type="button" data-close-view aria-label="Close state view">Close ×</button></div><div class="state-view-content"></div>`;
       if(globalThis.LeelaScreenInfo)dialog.querySelector('.state-toolbar').insertAdjacentHTML('afterbegin',globalThis.LeelaScreenInfo.buttonMarkup('state-view'));
       document.body.append(dialog);
       dialog.querySelector('[data-close-view]').addEventListener('click',close);
-      dialog.addEventListener('close',()=>{request++;dialog.remove();dialog=null;if(opener?.isConnected)opener.focus({preventScroll:true});});
+      dialog.addEventListener('close',()=>{if(suspended)return;request++;dialog.remove();dialog=null;if(opener?.isConnected)opener.focus({preventScroll:true});});
       dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
       dialog.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.hidden=true;},true);
       dialog.addEventListener('card-browse',async e=>{

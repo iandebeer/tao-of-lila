@@ -2,7 +2,7 @@
 module Main (main) where
 import Control.Exception (SomeException, bracket, finally, try, throwIO)
 import Control.Concurrent (forkIO, newEmptyMVar, putMVar, takeMVar, threadDelay)
-import Data.IORef (newIORef, atomicModifyIORef', readIORef)
+import Data.IORef (newIORef, atomicModifyIORef', readIORef, modifyIORef', writeIORef)
 import Interpretation.ContemplationModel (ContemplationModel(..))
 import Control.Monad (unless, foldM)
 import qualified Data.ByteString.Char8 as B
@@ -28,6 +28,13 @@ import Engine.Game (boardTransitions, transitionAt)
 import Persistence.Postgres
 import qualified Persistence.Persona as P
 import qualified Persistence.Journey as J
+import qualified API.Server as API
+import Domain.StateView (loadStateCatalog)
+import qualified Data.Text.Encoding as TE
+import Data.ByteString.Builder (toLazyByteString)
+import Network.HTTP.Types (status200, status404, status409, status500)
+import Network.Wai (defaultRequest, Request(..), responseLBS, responseToStream)
+import Network.Wai.Internal (ResponseReceived(..))
 import System.Environment (lookupEnv)
 
 main :: IO ()
@@ -340,6 +347,61 @@ acceptance store = do
   assert "monk excludes independent diary and event prose" (all (\value -> not (T.pack value `T.isInfixOf` T.pack contextWire)) ["Private optional question","Private reflection","Edited after casting","A separate reflection","Before casting"])
   deniedContext <- try (P.monkContext store (User 999 "unrelated" (Just (personaId writer)))) :: IO (Either StoreError Value)
   assert "monk context rejects another account’s persona" (case deniedContext of Left (NotFound _) -> True; _ -> False)
+  let scene = object ["view" .= object ["tileId" .= (32 :: Int),"eventId" .= eventId]]
+  P.saveMonkExchange store player scene "What does this mean?" "A labeled test reflection."
+  savedConversation <- P.monkExchanges store player
+  assert "monk exchange persists for its persona" ("A labeled test reflection." `T.isInfixOf` T.pack (LBS.unpack (encode savedConversation)))
+  siblingConversation <- P.monkExchanges store ub
+  assert "monk conversations are isolated between personas" (not ("A labeled test reflection." `T.isInfixOf` T.pack (LBS.unpack (encode siblingConversation))))
+  deniedConversation <- try (P.monkExchanges store (User 999 "unrelated" (Just (personaId writer)))) :: IO (Either StoreError Value)
+  assert "another account cannot retrieve monk conversations" (case deniedConversation of Left (NotFound _) -> True; _ -> False)
+  deniedSave <- try (P.saveMonkExchange store (User 999 "unrelated" (Just (personaId writer))) scene "Forged" "Wrong owner") :: IO (Either StoreError ())
+  assert "another account cannot save monk conversations" (case deniedSave of Left (NotFound _) -> True; _ -> False)
+  catalog <- loadStateCatalog "data/state-views.json" >>= either fail pure
+  beforeConsent <- getAccountPreferences store player
+  _ <- setAccountPreferences store player (AccountPreferences True)
+  _ <- P.selectPersona store owner (authToken loggedIn) (personaId writer)
+  captured <- newIORef ""
+  let fixture context _ = writeIORef captured context >> pure "HTTP fixture: a possibility for contemplation."
+      monkApp = API.monkRouter catalog store (Just fixture) (\_ respond -> respond (responseLBS status404 [] ""))
+      callMonk method body = do
+        chunks <- newIORef (LBS.toStrict (encode body))
+        output <- newIORef (status500,LBS.empty)
+        let request = defaultRequest {requestMethod=method,pathInfo=["monk"],requestHeaders=[("Authorization","Bearer "<>TE.encodeUtf8 (authToken loggedIn)),("Content-Type","application/json")],requestBody=atomicModifyIORef' chunks (\chunk -> (B.empty,chunk))}
+        _ <- monkApp request $ \response -> do
+          let (status,_,withBody)=responseToStream response
+          bytes <- newIORef LBS.empty
+          withBody $ \stream -> stream (\builder -> modifyIORef' bytes (<>toLazyByteString builder)) (pure ())
+          content <- readIORef bytes
+          writeIORef output (status,content)
+          pure ResponseReceived
+        readIORef output
+      contextBody ident = object ["scene" .= TE.decodeUtf8 (LBS.toStrict (encode (object ["personaId" .= ident,"view" .= object ["tileId" .= (32::Int),"primary" .= (42::Int),"resulting" .= (21::Int)]]))),"question" .= ("What does this mean?" :: T.Text)]
+  (sent,_) <- callMonk "POST" (contextBody (personaId writer))
+  assert "explicit monk question succeeds over authenticated HTTP" (sent==status200)
+  prompt <- readIORef captured
+  assert "monk provider receives tile, chakra, bilingual texts and trigrams" (all (`T.isInfixOf` prompt) ["Anahata","Mahar-loka","textJudgmentChinese","textImageChinese","upperTrigram","nuclear"])
+  assert "monk provider does not receive private diary prose" (not ("Private reflection" `T.isInfixOf` prompt))
+  (fetched,body) <- callMonk "GET" Null
+  assert "HTTP monk response persists and can be revisited" (fetched==status200 && "HTTP fixture:" `T.isInfixOf` T.pack (LBS.unpack body))
+  writeIORef captured ""
+  (stale,_) <- callMonk "POST" (contextBody (personaId writer+10000))
+  notSent <- readIORef captured
+  assert "stale persona question is rejected before model invocation" (stale==status409 && T.null notSent)
+  withStore store $ \c -> do
+    _ <- execute c "INSERT INTO monk_exchanges(persona_id,scene,question,answer) SELECT ?, '{}'::jsonb, 'Paging fixture', 'Earlier dialogue remains reachable' FROM generate_series(1,100)" (Only (personaId writer))
+    pure ()
+  newestPage <- P.monkExchanges store player
+  let member key (Object fields) = maybe Null id (KM.lookup key fields)
+      member _ _ = Null
+      values v = case fromJSON (member "exchanges" v) :: Result [Value] of Success xs -> xs; _ -> []
+      firstId = case values newestPage of
+        x:_ -> case fromJSON (member "id" x) :: Result Int of Success ident -> Just ident; _ -> Nothing
+        [] -> Nothing
+  assert "monk history is bounded and exposes an earlier page" (length (values newestPage)==100 && member "hasMore" newestPage==Bool True)
+  olderPage <- P.monkExchangesPage store player firstId
+  assert "earlier monk conversations remain accessible without overlap" (not (null (values olderPage)) && all (`notElem` values newestPage) (values olderPage))
+  _ <- setAccountPreferences store player beforeConsent
   loaded <- J.getJourney store domain player
   assert "book edits survive reload" (loaded == reflected)
   withStore store $ \c -> do

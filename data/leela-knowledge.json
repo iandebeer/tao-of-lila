@@ -1,0 +1,194 @@
+{
+  "version": "leela-knowledge-1",
+  "sources": [
+    {
+      "id": "johari",
+      "kind": "interpretative-framework",
+      "title": "Harish Johari · Leela: The Game of Self-Knowledge (1993); The Yoga of Snakes and Arrows (2007)",
+      "url": "https://www.sanatansociety.com/hinduism_books/hb_leela_karma.htm",
+      "scope": "Seven chakra planes and a plane beyond; modern Johari framework, not proof of Vedic origin. Row themes follow the edition contents. No copyrighted commentary reproduced."
+    },
+    {
+      "id": "johari-contents",
+      "kind": "bibliographic-cross-check",
+      "title": "Harish Johari · published edition and row contents",
+      "url": "https://www.simonandschuster.com/books/The-Yoga-of-Snakes-and-Arrows/Harish-Johari/9781594771781",
+      "scope": "Publisher edition identity and excerpt; row headings cross-checked with Sanatan Society’s edition contents. Full Sanskrit edition collation remains open."
+    },
+    {
+      "id": "schmidt-madsen",
+      "kind": "historical-scholarship",
+      "title": "Jacob Schmidt-Madsen · Games of Knowledge: Jain Bāzī (2021), p. 18",
+      "url": "https://www.soas.ac.uk/sites/default/files/2022-11/Centre%20of%20Jaina%20Studies%20Newsletter%20Issue%2016%20-%20June%202021.pdf",
+      "scope": "Historical board variants, Jain and Vaishnava settings and possible subtle-body antecedents; origins remain uncertain."
+    },
+    {
+      "id": "tile32-cross-check",
+      "kind": "secondary-cross-check",
+      "title": "Mahar loka · square 32",
+      "url": "https://leela-online.com/en/board/cell/mahar_loka",
+      "scope": "Balance, heart-plane and central axis only; original summary, no reproduced commentary."
+    },
+    {
+      "id": "project",
+      "kind": "contemporary-synthesis",
+      "title": "Dao of Leela editorial framework",
+      "url": null,
+      "scope": "Original summaries; arithmetic is verifiable structure, not evidence of a destiny. Rainbow colours and simplified SVG lotus emblems are modern visual conventions."
+    },
+    {
+      "id": "johari-row-contents",
+      "kind": "bibliographic-cross-check",
+      "title": "Sanatan Society · Leela contents",
+      "url": "https://www.sanatansociety.com/hinduism_books/hb_leela_karma_contents.htm",
+      "scope": "Eight published row headings. Preview row 5, 6 and 8 themes use contemporary wording."
+    }
+  ],
+  "rows": [
+    {
+      "rowNumber": 1,
+      "chakraName": "Muladhara",
+      "accentColor": "#9d3835",
+      "planeTheme": "Fundamentals of being",
+      "chakraPetals": 4,
+      "rowContext": "Grounding, embodiment and the conditions of experience."
+    },
+    {
+      "rowNumber": 2,
+      "chakraName": "Svadhisthana",
+      "accentColor": "#a45c28",
+      "planeTheme": "Realm of fantasy",
+      "chakraPetals": 6,
+      "rowContext": "Desire, imagination and the worlds we project."
+    },
+    {
+      "rowNumber": 3,
+      "chakraName": "Manipura",
+      "accentColor": "#9b7928",
+      "planeTheme": "Theatre of karma",
+      "chakraPetals": 10,
+      "rowContext": "Action, consequence and the uses of personal power."
+    },
+    {
+      "rowNumber": 4,
+      "chakraName": "Anahata",
+      "accentColor": "#49734e",
+      "planeTheme": "Attaining balance",
+      "chakraPetals": 12,
+      "rowContext": "The heart as a meeting place of feeling, understanding and relationship."
+    },
+    {
+      "rowNumber": 5,
+      "chakraName": "Vishuddha",
+      "accentColor": "#426d91",
+      "planeTheme": "Human development",
+      "chakraPetals": 16,
+      "rowContext": "Expression, discernment and becoming responsible for what we know."
+    },
+    {
+      "rowNumber": 6,
+      "chakraName": "Ajna",
+      "accentColor": "#595781",
+      "planeTheme": "Penance and insight",
+      "chakraPetals": 2,
+      "rowContext": "Discipline, attention and the possibility of seeing more clearly."
+    },
+    {
+      "rowNumber": 7,
+      "chakraName": "Sahasrara",
+      "accentColor": "#81588c",
+      "planeTheme": "Plane of reality",
+      "chakraPetals": 24,
+      "rowContext": "Awareness beyond habitual identification."
+    },
+    {
+      "rowNumber": 8,
+      "chakraName": "Beyond the chakras",
+      "accentColor": "#93845c",
+      "planeTheme": "Divine planes",
+      "chakraPetals": 0,
+      "rowContext": "Divine planes and the qualities through which experience continues. This row is not a universally recognised eighth chakra."
+    }
+  ],
+  "historicalContext": "Gyan chaupar boards vary across communities and periods. This preview uses Johari’s 72-square interpretative framework; it is not an established original Vedic prescription. Liberation, descent and return are spiritual motifs, not a ranking of the player.",
+  "centralContext": "The central column aligns the board’s loka names as a symbolic axis. Its eight squares are 5, 14, 23, 32, 41, 50, 59 and 68; every one reduces arithmetically to 5. This is a feature of this board, not a universal law.",
+  "tile32": {
+    "traditionalContext": "In Johari’s framework, Mahar Loka is a meeting point between three chakra planes below and three above. Its balance belongs to the heart’s capacity to hold relationship.",
+    "symbolicContext": "Mahar Loka occupies the central column. 3 + 2 = 5; the other central squares also reduce to 5. The alignment gives a visual image of balance. The number alone does not prescribe how to live.",
+    "reflection": "What opposing forces are asking for your attention? Where might understanding their relationship reveal a balance that control alone cannot create?"
+  },
+  "planeRelations": {
+    "1": "Birth draws attention to the bodily and relational conditions in which awareness first takes shape.",
+    "2": "At the level of basic security, illusion can make a familiar appearance feel like the whole of reality.",
+    "3": "Anger brings protective energy into the foundations of experience; noticing its cause may reveal what needs care.",
+    "4": "Greed turns the need for support into a demand to accumulate more than support requires.",
+    "5": "The physical plane places embodiment itself at the centre of this first row.",
+    "6": "Delusion can bind basic needs to assumptions that have not yet been examined.",
+    "7": "Conceit makes a defended identity out of the conditions that support us.",
+    "8": "Avarice holds tightly to what seems to guarantee continuity and safety.",
+    "9": "The sensual plane opens the question of how embodied pleasure meets need and attachment.",
+    "10": "Purification asks what remains when the images feeding desire lose their hold.",
+    "11": "Entertainment shows imagination’s capacity to delight and to distract.",
+    "12": "Envy gives imagined lives the power to diminish the life being lived.",
+    "13": "Nullity may be encountered as a pause in which familiar fantasies no longer provide direction.",
+    "14": "The astral plane stands at the centre of this row’s exploration of imagined and subtle experience.",
+    "15": "Jealousy can make an imagined loss feel present before it has happened.",
+    "16": "Mercy makes room for another person beyond the image we have formed of them.",
+    "17": "Joy opens a possibility of delight without having to possess its cause.",
+    "18": "The realm of fantasy includes joy as well as fear; this square invites attention to the quality of that joy.",
+    "19": "The plane of action names this row’s concern with conduct and consequence.",
+    "20": "Charity puts personal agency in relationship with another’s need.",
+    "21": "Atonement turns recognition of harm into a question about responsible action.",
+    "22": "Dharma asks how action can fit the circumstances rather than merely serve ambition.",
+    "23": "The celestial plane occupies the axis of a row concerned with the effects and aspirations of action.",
+    "24": "Bad company makes the social conditions of action visible: what habits are reinforced here?",
+    "25": "Good company can support the actions one is learning to sustain.",
+    "26": "Sorrow makes room for the cost of action and the limits of personal control.",
+    "27": "Selfless service asks what action becomes when its value is not measured only by personal reward.",
+    "28": "Apt religion asks how a chosen path can support a workable relationship among the demands of life.",
+    "29": "Irreligiosity can be contemplated as a loss of fit between professed values and lived conduct.",
+    "30": "Good tendencies suggest that balance may be supported by habits of attention.",
+    "31": "Sanctity brings a sense of belonging into the search for a less divided life.",
+    "32": "Here the heart-plane holds a meeting point between three chakra rows below and three above. Balance can be explored as relationship rather than a fixed achievement.",
+    "33": "Fragrance invites the heart’s attention to subtle qualities that cannot be grasped by force.",
+    "34": "Taste makes discernment tangible: receiving experience need not mean consuming it without awareness.",
+    "35": "Purgatory gives room to the discomfort involved in seeing what is out of balance.",
+    "36": "Clarity allows competing claims to be seen without immediately choosing a side.",
+    "37": "True knowledge asks whether understanding can be expressed in conduct and relationship.",
+    "38": "Life energy brings attention to the vitality through which expression becomes possible.",
+    "39": "Elimination can be contemplated as releasing what no longer belongs in the life being expressed.",
+    "40": "Circulation invites attention to exchange and connection rather than isolated possession.",
+    "41": "The human plane stands on this row’s axis: understanding is tested in the life one actually lives.",
+    "42": "Fire evokes the energy that can transform experience or exhaust the person carrying it.",
+    "43": "Human birth renews the question of responsibility within the shared human condition.",
+    "44": "Ignorance shows how the limits of understanding shape what can be said and done.",
+    "45": "Right knowledge asks for expression that remains answerable to experience.",
+    "46": "Conscience brings disciplined attention to the difference between seeing clearly and defending an advantage.",
+    "47": "Neutrality asks whether attention can remain open before it settles into judgment.",
+    "48": "The solar plane offers an image for active, clarifying attention within the work of insight.",
+    "49": "The lunar plane offers a complementary image of receptive attention; these are symbolic associations.",
+    "50": "Austerity occupies this row’s axis, inviting a distinction between sustained attention and self-punishment.",
+    "51": "Earth brings the work of insight back to the conditions of ordinary life.",
+    "52": "Violence exposes the possibility that force may replace discernment, even when an aim seems elevated.",
+    "53": "The liquid plane offers an image of responsiveness within the discipline of attention.",
+    "54": "Devotion asks how attention is shaped by what the person most deeply values.",
+    "55": "Egotism can reappear inside a claim to spiritual understanding; the row is no guarantee of immunity.",
+    "56": "Primal vibration offers a symbolic way of considering experience before familiar distinctions settle.",
+    "57": "The gaseous plane invites an image of awareness that is less tightly bounded.",
+    "58": "Radiation offers a symbolic image of what is communicated without being held.",
+    "59": "The plane of reality centres this row’s inquiry into awareness and identification.",
+    "60": "Positive intellect considers how thought can clarify without making itself the final authority.",
+    "61": "Negative intellect asks where thought has become an instrument of division or self-defence.",
+    "62": "Happiness can be met as an experience rather than proof of a final attainment.",
+    "63": "Darkness leaves room for what awareness has not yet recognised; returning is part of contemplation.",
+    "64": "The phenomenal plane keeps manifestation in view even beyond the seven chakra rows.",
+    "65": "Inner space asks what remains available when fixed descriptions become less compelling.",
+    "66": "Bliss can be contemplated without requiring the player to sustain a particular feeling.",
+    "67": "Cosmic good offers a wider horizon of care than the needs of a separate self.",
+    "68": "Cosmic consciousness is the traditional destination in this Johari board; the preview’s engine retains its own established movement rules.",
+    "69": "The absolute plane names a philosophical horizon rather than an additional bodily chakra.",
+    "70": "True nature opens the three final qualities of nature; it is not an achievement badge.",
+    "71": "Activity reminds the contemplator that movement and becoming continue beyond moments of insight.",
+    "72": "Inertia gives the final square a return connection: height on the board need not mean the end of inquiry."
+  }
+}

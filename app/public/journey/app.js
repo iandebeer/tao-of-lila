@@ -1,24 +1,24 @@
-import {normalizeKoan} from './text.js?v=dcf526c6f571af61';
-import {tilePictogram} from './pictograms.js?v=dcf526c6f571af61';
-import {createExperience,companions,icon,returningBookshop} from './experience.js?v=dcf526c6f571af61';
-import {diaryCover,installDiaryGestures,latestReading,diarySelection} from './diary.js?v=dcf526c6f571af61';
-import {horizontalFlip} from './card-shell.js?v=dcf526c6f571af61';
-import {appPath,previewPrefix} from './paths.js?v=dcf526c6f571af61';
-import {createPrivateCasting} from './private-casting.js?v=dcf526c6f571af61';
-import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=dcf526c6f571af61';
-import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=dcf526c6f571af61';
-import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=dcf526c6f571af61';
-import {localStateField} from './local-field.js?v=dcf526c6f571af61';
-import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail,lineFigure} from './state-viewer.js?v=dcf526c6f571af61';
-import {api} from './api.js?v=dcf526c6f571af61';
-import {createInterpretationFlow} from './interpretation-flow.js?v=dcf526c6f571af61';
-import {diaryTitle} from './persona-fields.js?v=dcf526c6f571af61';
-import {journey,preview,scenario} from './service.js?v=dcf526c6f571af61';
-import {scenarios} from './demo.js?v=dcf526c6f571af61';
-import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=dcf526c6f571af61';
-import {mountJourneyCeremony} from './ceremony.js?v=dcf526c6f571af61';
-import {bindMonk,composer,guide,stalks} from './monk.js?v=dcf526c6f571af61';
-import {bookPrompt,panelCount,prologue,bookCover,bookSpread,castPanel,installBookTurns} from './bookshop.js?v=dcf526c6f571af61';
+import {normalizeKoan} from './text.js?v=89b96bccb35f7955';
+import {tilePictogram} from './pictograms.js?v=89b96bccb35f7955';
+import {createExperience,companions,icon,returningBookshop} from './experience.js?v=89b96bccb35f7955';
+import {diaryCover,installDiaryGestures,latestReading,diarySelection} from './diary.js?v=89b96bccb35f7955';
+import {horizontalFlip} from './card-shell.js?v=89b96bccb35f7955';
+import {appPath,previewPrefix} from './paths.js?v=89b96bccb35f7955';
+import {createPrivateCasting} from './private-casting.js?v=89b96bccb35f7955';
+import {availablePersonas,personaEntryRoute,personaCards,personaForm,personaAvatar} from './personas.js?v=89b96bccb35f7955';
+import {splashMarkup,bindSplashTerms,aiDisclosure} from './splash.js?v=89b96bccb35f7955';
+import {bindPersonaFields,readPersonaFields} from './persona-fields.js?v=89b96bccb35f7955';
+import {localStateField} from './local-field.js?v=89b96bccb35f7955';
+import {installStateViewer,stateControl,hexControl,leelaCard,hexagramCard,hexagramThumbnail,lineFigure} from './state-viewer.js?v=89b96bccb35f7955';
+import {api} from './api.js?v=89b96bccb35f7955';
+import {createInterpretationFlow} from './interpretation-flow.js?v=89b96bccb35f7955';
+import {diaryTitle} from './persona-fields.js?v=89b96bccb35f7955';
+import {journey,preview,scenario} from './service.js?v=89b96bccb35f7955';
+import {scenarios} from './demo.js?v=89b96bccb35f7955';
+import {esc,label,action,questionDisplay,hexagram,reading,movement,movementDerivation,artwork,loadAssets} from './components.js?v=89b96bccb35f7955';
+import {mountJourneyCeremony} from './ceremony.js?v=89b96bccb35f7955';
+import {bindMonk,composer,guide,stalks} from './monk.js?v=89b96bccb35f7955';
+import {bookPrompt,panelCount,prologue,bookCover,bookSpread,castPanel,installBookTurns} from './bookshop.js?v=89b96bccb35f7955';
 const main=document.querySelector('main'), nav=document.querySelector('#navigation'), status=document.querySelector('#status');
 const interpretationFlow=createInterpretationFlow(journey);
 const privateCasting=createPrivateCasting();
@@ -28,7 +28,7 @@ let stateCatalog=null, stateCatalogPromise, personaLoading=api.authenticated;
 let data=null, catalog=[], labels={}, draft='', journal='', dirty=false, timer, ceremony, ceremonyComplete=false, busy=false, queue=Promise.resolve();
 let bookPage=0, perspective='', bookLeaf=location.hash.startsWith('#tile')?'tile':'notes', bookSummaries=[], disposeBook=()=>{}, bookTimer;
 const bookEdits=new Map(),disabledControls=new Map();
-const experience=createExperience({getData:()=>data,getPersona:activePersona,command,go,render,request:api.request,getConsent:()=>accountAIConsent,getStage:stage});
+const experience=createExperience({getData:()=>data,getPersona:activePersona,command,go,render,request:api.request,getConsent:()=>accountAIConsent,getStage:stage,getContext:monkViewContext});
 const link=(route,text,secondary=false)=>`<a class="button ${secondary?'secondary':''}" href="#${route}">${text}</a>`;
 const w=()=>data.workflow;
 const heading=(eyebrow,title)=>`<div class="page-head"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1></div>`;
@@ -119,6 +119,19 @@ function auth(signup){return splashMarkup(signup);}function encounter(){
 }
 function castingLines(){const lines=w().workflowCasting?.completedLines||[];return `<div class="casting-lines" aria-label="${lines.length} of six lines cast, bottom first">${Array.from({length:6},(_,i)=>{const line=lines.find(l=>l.lineNumber===i+1);return `<div class="${line?`${line.lineValue%2?'yang':'yin'} ${line.isChanging?'changing':''}`:'uncast'}" aria-label="${line?`Line ${i+1}: ${line.lineValue} · ${esc(line.lineInterpretation)}`:`Line ${i+1}`}" ><span></span><span></span></div>`;}).join('')}</div>`;}
 function tileActions(){return experience.position()===0?`<nav class="journey-actions entry-casting" aria-label="Casting actions">${icon(experience.tileControls(0).action,experience.tileControls(0).label,'casting')}</nav>`:'';}
+function monkViewContext(){
+  const workflow=data?.workflow;
+  const card=document.querySelector('dialog.state-viewer [data-card]')||document.querySelector('main [data-card]');
+  const historical=location.hash.match(/^#(?:saved-reading|diary)\/(\d+)$/);
+  const explicit=historical?data?.history?.find(e=>e.eventId===Number(historical[1])):null;
+  const tileId=card?.dataset.card?.startsWith('leela-')?Number(card.dataset.card.slice(6)):explicit?.from??experience.position();
+  const browsing=tileId!==data?.game?.gameCurrentState?.stateId;
+  const event=explicit||(browsing?data?.history?.find(e=>e.from===tileId):null);
+  const r=event?.casting||(browsing?null:workflow?.workflowCasting?.result);
+  const hex=card?.dataset.card?.startsWith('hexagram-')?Number(card.dataset.card.slice(9)):null;
+  const pair=card?.querySelector('[data-primary]')?.dataset;
+  return {screen:location.hash.slice(1),tileId,eventId:event?.eventId??(browsing?null:workflow?.workflowEventId)??null,...(r?{primary:r.primaryBinaryValue,resulting:r.transformedBinaryValue,changing:r.changingLines,role:hexRole}:{}),...(pair?{primary:Number(pair.primary),resulting:Number(pair.resulting),changing:(pair.changing||'').split(',').filter(Boolean).map(Number),role:pair.role}:{}),...(hex!==null&&!r&&!pair?{primary:hex,resulting:hex,changing:[]}:{}),...(hex!==null?{viewedHexagram:hex}: {})};
+}
 function tileContext(id){
   const current=id===data.game.gameCurrentState.stateId?encounter():null;
   if(current)return current;
@@ -166,7 +179,7 @@ function closedDiary(){const p=activePersona();return p?diaryCover(p,data.histor
 function savedReading(){
   const id=Number(location.hash.split('/')[1]),event=data.history.find(e=>e.eventId===id&&e.interpretation);
   if(!event)return `<section><p>No completed saved reading is available.</p>${buttons(action('diary-cover','Return to diary'))}</section>`;
-  return `<section class="diary-paper"><h1>Saved AI interpretation</h1><p>${esc(event.createdAt?.slice(0,10))} · Encounter ${event.eventId}</p>${questionDisplay(event.question)}${reading(event.interpretation)}${buttons(action('diary-cover','Return to diary'))}</section>`;
+  return `<section class="diary-paper">${companions()}<h1>Saved AI interpretation</h1><p>${esc(event.createdAt?.slice(0,10))} · Encounter ${event.eventId}</p>${questionDisplay(event.question)}${reading(event.interpretation)}${buttons(action('diary-cover','Return to diary'))}</section>`;
 }
 function diary(){
   const p=activePersona(),events=data.history||[],{hasDraft,draft:showDraft,event}=diarySelection(events,stage(),location.hash.split('/')[1]),index=events.indexOf(event);
@@ -352,12 +365,12 @@ function go(route=stage()){
   location.hash=route;render();
 }
 function loadStateInfo(){
-  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=dcf526c6f571af61':appPath('/state-views'))
+  return stateCatalogPromise??=(fetch(preview?'./state-views.json?v=89b96bccb35f7955':appPath('/state-views'))
     .then(response=>{if(response.ok===false)throw Error('Tile references could not be loaded. Please reload to retry.');return response.json();})
     .then(catalog=>{stateCatalog=catalog;return catalog;})
     .catch(error=>{stateCatalogPromise=null;throw error;}));
 }
-async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=dcf526c6f571af61').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);if(stage()==='casting'&&w().workflowCasting?.result)await finishCasting();}
+async function load(){const [projection,hexagrams]=await Promise.all([journey.load(),preview?fetch('./hexagrams.json?v=89b96bccb35f7955').then(r=>r.json()):api.request('/hexagrams'),loadStateInfo()]);catalog=hexagrams;sync(projection,true);if(stage()==='casting'&&w().workflowCasting?.result)await finishCasting();}
 let commandQueue=Promise.resolve();
 function command(action,text=null,visual=null){const pending=commandQueue.catch(()=>{}).then(async()=>{sync(await journey.command(action,text,visual));});commandQueue=pending;return pending;}
 function saveLabel(text){const node=document.querySelector('#save-state');if(node)node.textContent=text;}
@@ -496,13 +509,13 @@ addEventListener('pageshow',e=>{
   if(e.persisted&&!dirty&&!busy&&!document.querySelector('form'))location.reload();
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(data||dirty))void saveDraft().catch(showError);});
-installStateViewer({preview,loadCatalog:loadStateInfo,getPersonaName:selectedPersonaName,getEncounter:()=>data?encounter():null,getLeelaControls:id=>data?experience.tileControls(id):null});
+installStateViewer({preview,loadCatalog:loadStateInfo,getPersonaName:selectedPersonaName,getEncounter:()=>data?encounter():null,getLeelaControls:id=>data?experience.tileControls(id):null,canAskMonk:()=>Boolean(activePersona())});
 await loadAssets();
 if(previewPrefix){
-  try{const response=await fetch('./bookshop-reading.json?v=dcf526c6f571af61');if(!response.ok)throw Error('Reading summaries unavailable');bookSummaries=await response.json();}
+  try{const response=await fetch('./bookshop-reading.json?v=89b96bccb35f7955');if(!response.ok)throw Error('Reading summaries unavailable');bookSummaries=await response.json();}
   catch{status.textContent='Reading summaries could not be loaded. Reload to retry.';}
 }
-try{labels=await fetch('./hexagram-labels.json?v=dcf526c6f571af61').then(r=>r.json());}catch{}
+try{labels=await fetch('./hexagram-labels.json?v=89b96bccb35f7955').then(r=>r.json());}catch{}
 render();
 if(!preview&&api.authenticated){
   const resumeRoute=location.hash.slice(1);

@@ -4,13 +4,15 @@
 -- Stable, read-only information for the viewer and future prompt composition.
 -- These relationships never change a live game's movement rules.
 module Domain.StateView
-  ( VisualIdentity (..), TransitionKind (..), StateTransition (..), TraditionalState (..)
+  ( BoardContext (..), VisualIdentity (..), TransitionKind (..), StateTransition (..), TraditionalState (..)
   , LeelaStateView (..), TrigramView (..), HexagramView (..), StateCatalog (..)
   , loadStateCatalog, validateStateCatalog, lookupStateView, lookupTrigramView
-  , lookupHexagramView, transitionDestination
+  , lookupHexagramView, transitionDestination, monkPageReferences
   ) where
 
-import Data.Aeson (FromJSON (..), ToJSON (..), Value (String), withText, eitherDecodeFileStrict')
+import Data.Aeson (FromJSON (..), ToJSON (..), Value (String), withText, eitherDecodeFileStrict', object, (.=), withObject, (.:))
+import Data.Aeson.Types (parseMaybe)
+import Data.Bits (shiftR, (.&.))
 import Data.List (find, sort)
 import Data.Text (Text)
 import qualified Data.Text as T
@@ -49,9 +51,21 @@ data TraditionalState = TraditionalState
 instance FromJSON TraditionalState
 instance ToJSON TraditionalState
 
+-- Curated reference metadata; never an input to casting or movement.
+data BoardContext = BoardContext
+  { rowNumber :: Int, boardColumn :: Int, chakraName :: Text, accentColor :: Text
+  , planeTheme :: Text, planeRelation :: Text, chakraPetals :: Int, rowContext :: Text
+  , centralColumn :: Bool, numericReduction :: Int, traditionalContext :: Text
+  , symbolicContext :: Maybe Text, contemporaryInquiry :: Maybe Text
+  , provenance :: [Value], verificationStatus :: Text }
+  deriving (Eq, Show, Generic)
+instance FromJSON BoardContext
+instance ToJSON BoardContext
+
 data LeelaStateView = LeelaStateView
   { identity :: LeelaState, canonicalInterpretation :: Maybe Text
-  , visualIdentity :: VisualIdentity, traditionalReference :: Maybe TraditionalState }
+  , visualIdentity :: VisualIdentity, traditionalReference :: Maybe TraditionalState
+  , boardContext :: Maybe BoardContext }
   deriving (Eq, Show, Generic)
 instance FromJSON LeelaStateView
 instance ToJSON LeelaStateView
@@ -108,6 +122,7 @@ validateStateCatalog catalog
   | not (all validHex hexes) = Left "Invalid hexagram structure or King Wen lookup"
   | not (all validTrigram trigrams) = Left "Invalid bottom-to-top trigram lines"
   | not (all validTransition states) = Left "Invalid reference transition"
+  | not (all validBoard states) = Left "Invalid board context"
   | not (all validVisual (map visualIdentity states ++ map trigramVisual trigrams)) = Left "Invalid visual asset or hue"
   | not (all (validAsset . animalImageAsset) trigrams) = Left "Invalid animal asset"
   | otherwise = Right catalog
@@ -115,6 +130,12 @@ validateStateCatalog catalog
     states = stateViews catalog
     trigrams = trigramViews catalog
     hexes = hexagramViews catalog
+    validBoard s = case boardContext s of
+      Nothing -> False
+      Just b -> let n = stateId (identity s); r = (n-1) `div` 9 + 1; offset = (n-1) `mod` 9
+                in rowNumber b == r && boardColumn b == (if odd r then offset+1 else 9-offset)
+                  && centralColumn b == (offset == 4) && numericReduction b == 1+(n-1) `mod` 9
+                  && not (null (provenance b))
     validHex h = binaryToKingWen (binaryValue h) == Just (kingWenNumber h)
       && lowerBinary h == binaryValue h `mod` 8 && upperBinary h == binaryValue h `div` 8
     validTrigram t = linesBottomToTop t == [trigramBinary t `div` (2^bit) `mod` 2 | bit <- [0..2 :: Int]]
@@ -129,3 +150,20 @@ validateStateCatalog catalog
     validVisual v = maybe True (\c -> T.length c == 7 && T.head c == '#' && T.all (`elem` ("0123456789abcdefABCDEF" :: String)) (T.tail c)) (hue v)
       && validAsset (imageAsset v)
     validAsset = maybe True (\p -> "/assets/" `T.isPrefixOf` p && not (".." `T.isInfixOf` p))
+
+-- Page selections choose canonical material; they never override recorded game facts.
+monkPageReferences :: StateCatalog -> Value -> Value
+monkPageReferences catalog scene = object
+  [ "tile" .= (tile >>= lookupStateView catalog)
+  , "primary" .= primary, "resulting" .= (resulting >>= lookupHexagramView catalog)
+  , "upperTrigram" .= (primary >>= lookupTrigramView catalog . upperBinary)
+  , "lowerTrigram" .= (primary >>= lookupTrigramView catalog . lowerBinary)
+  , "nuclear" .= (primary >>= \h -> let b = binaryValue h in lookupHexagramView catalog (((b `shiftR` 1) .&. 7) + 8*((b `shiftR` 2) .&. 7)))
+  , "boundaries" .= ("Leela follows a modern Johari framework with historical variants. I Ching texts are received Chinese with public-domain Legge translations. Connections between traditions are contemporary synthesis, never historical identity. Do not invent source claims or numerology." :: Text)
+  ]
+  where
+    view = parseMaybe (withObject "scene" (.: "view")) scene :: Maybe Value
+    tile = view >>= parseMaybe (withObject "view" (.: "tileId"))
+    binary = view >>= parseMaybe (withObject "view" (.: "primary"))
+    resulting = view >>= parseMaybe (withObject "view" (.: "resulting"))
+    primary = binary >>= lookupHexagramView catalog

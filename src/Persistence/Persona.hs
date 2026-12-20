@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Persistence.Persona
   ( listPersonas, getPersona, createPersona, updatePersona, selectPersona
-  , archivePersona, deleteDiary, personaHistory, rejectTheme, recordEvidence, questionContext, loadPersona, proposeQuestion, monkContext
+  , archivePersona, deleteDiary, personaHistory, rejectTheme, recordEvidence, questionContext, loadPersona, proposeQuestion, monkContext, monkExchanges, monkExchangesPage, saveMonkExchange
   ) where
 import Domain.Koan (centralKoan)
 import Control.Exception (throwIO)
@@ -158,3 +158,23 @@ withVortexFact value@(Object fields) = case KM.lookup "position" fields of
     _ -> value
   _ -> value
 withVortexFact value = value
+
+-- Conversations are persona-owned and never advance a journey or read diary prose.
+monkExchanges :: Store -> User -> IO Value
+monkExchanges store user = monkExchangesPage store user Nothing
+
+monkExchangesPage :: Store -> User -> Maybe Int -> IO Value
+monkExchangesPage store user before = case userPersonaId user of
+  Nothing -> pure (object ["exchanges" .= ([] :: [Value]), "hasMore" .= False])
+  Just ident -> withStore store $ \c -> do
+    _ <- loadPersona c user ident
+    rows <- query c "SELECT to_jsonb(x) FROM (SELECT id,scene,question,answer,created_at FROM monk_exchanges WHERE persona_id=? AND (?::bigint IS NULL OR id<?::bigint) ORDER BY id DESC LIMIT 101) x ORDER BY x.id DESC" (ident,before,before) :: IO [Only (PG.Aeson Value)]
+    pure (object ["exchanges" .= reverse [v | Only (PG.Aeson v) <- take 100 rows], "hasMore" .= (length rows > 100)])
+
+saveMonkExchange :: Store -> User -> Value -> Text -> Text -> IO ()
+saveMonkExchange store user scene question answer = case userPersonaId user of
+  Nothing -> pure ()
+  Just ident -> withStore store $ \c -> withTransaction c $ do
+    _ <- loadPersona c user ident
+    _ <- execute c "INSERT INTO monk_exchanges(persona_id,scene,question,answer) VALUES (?,?,?,?)" (ident,PG.Aeson scene,question,answer)
+    pure ()

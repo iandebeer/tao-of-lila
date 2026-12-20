@@ -691,3 +691,12 @@ diaries continue to use the returning Bookshop.
 
 Iteration 2 preview changes, the UX discrepancy register, validation and remaining
 review limitations are recorded in [the implementation report](docs/iteration-2-implementation.md).
+
+### Leela knowledge and contextual dialogue preview
+
+The 72 approved cards now carry subtle SVG chakra/plane emblems and an enriched,
+scrollable reverse. Source provenance distinguishes the Johari framework,
+historical scholarship, contemporary editorial synthesis and saved AI reflection.
+The preview monk uses the currently viewed tile or casting and saves conversations
+per persona; chosen passages can be kept in the existing diary without moving.
+See [implementation, sources and validation](docs/leela-knowledge-iteration.md).

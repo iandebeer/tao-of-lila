@@ -1,4 +1,4 @@
-import {esc} from './text.js?v=dcf526c6f571af61';
+import {esc} from './text.js?v=89b96bccb35f7955';
 
 // Presentation only. Browsing dispatches an event; it cannot move the persona.
 export function cardShell({id,title,front,back,footer=''}){

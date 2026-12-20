@@ -1,4 +1,4 @@
-import './bookshop-prompt.js?v=dcf526c6f571af61';
+import './bookshop-prompt.js?v=89b96bccb35f7955';
 export const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Text remains escaped; blank lines become paragraphs and single line breaks

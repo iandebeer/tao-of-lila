@@ -3,6 +3,8 @@ module PreviewHTTP (checkPreviewHTTP) where
 
 import API.Preview (previewRouter)
 import qualified API.Server as API
+import Data.Aeson (encode, object, (.=))
+import qualified Data.ByteString.Lazy.Char8 as LBS
 import Data.IORef (newIORef, atomicModifyIORef')
 import Control.Monad (unless)
 import qualified Data.Text as T
@@ -44,6 +46,10 @@ checkPreviewHTTP = do
   domain <- loadDomainData "data" >>= either (fail . show) pure
   library <- loadReferenceLibrary "data/references/library.json" >>= either fail pure
   catalog <- loadStateCatalog "data/state-views.json" >>= either fail pure
+  let pageFacts = API.monkPageReferences catalog (object ["view" .= object ["tileId" .= (32 :: Int), "primary" .= (42 :: Int), "resulting" .= (21 :: Int)]])
+      wire = LBS.unpack (encode pageFacts)
+  unless (all (\term -> T.pack term `T.isInfixOf` T.pack wire) ["Anahata","textJudgmentChinese","textImageChinese","upperTrigram","lowerTrigram","nuclear","Mahar-loka"])
+    (fail "Monk page context must include canonical tile and bilingual casting sources")
   let realApp=previewRouter (API.app "app/public" library domain catalog (newStore "") disabledContemplationModel)
   mapM_ (\path -> check realApp defaultRequest {pathInfo="preview":path} status200)
     [["journey",""],["journey","app.js"],["state-views"]]
@@ -51,7 +57,7 @@ checkPreviewHTTP = do
     [["game"],["personas"],["journey-session"],["account-preferences"]]
   check realApp defaultRequest {pathInfo=["preview","game","casting","new"],requestMethod="POST"} status401
   body <- newIORef "{\"scene\":\"The bell\",\"question\":\"Who is there?\"}"
-  let guarded = previewRouter (API.monkRouter (newStore "") Nothing downstream)
+  let guarded = previewRouter (API.monkRouter catalog (newStore "") Nothing downstream)
   check guarded defaultRequest {pathInfo=["preview","monk"],requestMethod="POST",
     requestHeaders=[("Content-Type","application/json")],
     requestBody=atomicModifyIORef' body (\chunk -> ("",chunk))} status401

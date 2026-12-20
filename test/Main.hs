@@ -106,6 +106,10 @@ main = do
   assert "same seed replays exactly" (complete seeded == complete (Casting.initialCastingStateWithSeed 123456))
   assert "fresh castings produce varied results" (length (nub (map (Casting.result . complete) fresh)) > 1)
   catalog <- SV.loadStateCatalog "data/state-views.json" >>= either fail pure
+  let balance = SV.lookupStateView catalog 32 >>= SV.boardContext
+  assert "tile 32 has heart-plane and central-column metadata" (case balance of Just b -> SV.rowNumber b == 4 && SV.boardColumn b == 5 && SV.chakraName b == "Anahata" && SV.centralColumn b && SV.numericReduction b == 5; _ -> False)
+  assert "all 72 states carry provenance" (all (maybe False (not . null . SV.provenance) . SV.boardContext) (SV.stateViews catalog))
+  assert "top row is beyond seven chakras" (case SV.lookupStateView catalog 68 >>= SV.boardContext of Just b -> SV.rowNumber b == 8 && SV.chakraName b == "Beyond the chakras"; _ -> False)
   assert "all 72 canonical view identities are retrievable" (all (\n -> maybe False ((== n) . stateId . SV.identity) (SV.lookupStateView catalog n)) [1..72])
   assert "invalid tile has no identity" (SV.lookupStateView catalog 73 == Nothing)
   assert "all eight trigrams are retrievable" (all (\n -> maybe False ((== n) . SV.trigramBinary) (SV.lookupTrigramView catalog n)) [0..7])

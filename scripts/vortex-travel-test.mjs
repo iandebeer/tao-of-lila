@@ -26,6 +26,7 @@ try{
  assert.ok(Number.isInteger(p.personaId)&&Number.isInteger(projection.game.gameJourney.journeySessionId));
  const workflow={...projection.workflow,workflowRevision:10,workflowStage:'result',workflowFrom:9,workflowPrevious:1,workflowCasting:cast};
  const sql=`BEGIN;
+ INSERT INTO persona_diaries(persona_id,personal_question) VALUES (${p.personaId},'What can this encounter reveal?') ON CONFLICT(persona_id) DO UPDATE SET personal_question=EXCLUDED.personal_question;
  UPDATE game_sessions SET current_state_id=9,previous_state_id=1 WHERE persona_id=${p.personaId};
  WITH event AS (INSERT INTO game_events(game_session_id,from_state_id,to_state_id,question,journal,casting_result,raw_casting) VALUES (${projection.game.gameJourney.journeySessionId},9,10,'Explicit vortex fixture','',${quoted(cast.result)},${quoted(cast)}) RETURNING id)
  UPDATE journey_workflows SET document=jsonb_set(${quoted(workflow)},'{workflowEventId}',to_jsonb(event.id)) FROM event WHERE persona_id=${p.personaId};
@@ -41,9 +42,9 @@ try{
  const sizes=await page.evaluate(()=>{const orb=document.querySelector('#persona-orb').getBoundingClientRect();const buttons=[...document.querySelectorAll('.companion-pictogram')].map(b=>{const r=b.getBoundingClientRect();return {x:r.x,width:r.width,height:r.height};});return {orb:{width:orb.width,height:orb.height},buttons};});
  assert.equal(sizes.buttons.length,2);for(const b of sizes.buttons){assert.equal(b.width,sizes.orb.width);assert.equal(b.height,sizes.orb.height);}assert.ok(sizes.buttons[0].x<sizes.buttons[1].x);
  assert.equal(await page.locator('.monk-pictogram').count(),1);assert.equal(await page.locator('.diary-pictogram').count(),1);
- const surface=page.locator('[data-card-surface]');await surface.focus();await page.keyboard.press('ArrowLeft');assert.ok(await page.locator('[data-card-back]').isVisible());await page.keyboard.press('ArrowRight');
+ const surface=page.locator('[data-card-surface]');await surface.focus();await page.keyboard.press('Enter');assert.ok(await page.locator('[data-card-back]').isVisible());await page.keyboard.press('Enter');
  await page.getByRole('button',{name:'Persona diary',exact:true}).click();await page.getByRole('button',{name:'Return to your place'}).click();await vortex.waitFor();
- await page.getByRole('button',{name:'Ask the Monk',exact:true}).click();await page.getByRole('button',{name:'Return to your place'}).click();await vortex.waitFor();
+ await page.getByRole('button',{name:'Ask the monk',exact:true}).click();await page.getByRole('button',{name:'Return to your place'}).click();await vortex.waitFor();
  await page.reload();await vortex.waitFor();
  saved=await api('/journey-session');
  await api('/journey-session','POST',{expectedRevision:saved.workflow.workflowRevision,commandPersonaId:p.personaId,commandAction:'begin'},409);
@@ -54,7 +55,9 @@ try{
  await api('/journey-session','POST',{expectedRevision:saved.workflow.workflowRevision,commandPersonaId:p.personaId,commandAction:'vortex'},409);
  await api('/journey-session','POST',{expectedRevision:followed.workflow.workflowRevision,commandPersonaId:p.personaId,commandAction:'vortex'},409);
  await page.locator('[data-card-front] img').evaluate(img=>img.decode());await page.screenshot({path:'/tmp/leela-yellow-casting-mobile.png',fullPage:true});
- assert.equal(await page.locator('[data-browse]').count(),0,'visible left/right browsing arrows are removed');
+ assert.equal(await page.locator('[data-browse]').count(),2,'current preview retains tile browsing arrows');
+ await page.locator('[data-browse="24"]').click();await page.locator('[data-card="leela-24"]').waitFor();assert.equal((await api('/journey-session')).game.gameCurrentState.stateId,23,'browsing does not move the persona');
+ await page.locator('[data-action="current-tile"]').first().click();await castButton.waitFor();
  await page.setViewportSize({width:1280,height:900});await page.screenshot({path:'/tmp/leela-pictograms-desktop.png',fullPage:true});
  await castButton.click();await page.locator('#scene').waitFor();assert.equal((await api('/journey-session')).workflow.workflowStage,'casting');
  assert.deepEqual(failures,[]);

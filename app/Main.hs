@@ -66,7 +66,7 @@ main = do
         _ -> fail "ADMIN_ORIGIN must be a lowercase HTTPS origin without a path or port"
       let publicApp = app "app/public" library domain stateCatalog store model
       run port (case previewEnabled of
-        True -> previewRouter (monkRouter store monk publicApp)
+        True -> previewRouter (monkRouter stateCatalog store monk publicApp)
         False -> adminRouter admin store "app/admin" publicApp)
 
 resolvePort :: IO Int

@@ -114,6 +114,7 @@ migrate store = withStore store $ \connection -> withTransaction connection $ do
   _ <- execute_ connection "ALTER TABLE game_sessions ALTER COLUMN current_state_id SET DEFAULT 0"
   _ <- execute_ connection "CREATE TABLE IF NOT EXISTS persona_diaries (persona_id INTEGER PRIMARY KEY REFERENCES personas(id) ON DELETE CASCADE, personal_question TEXT NOT NULL DEFAULT '', bookmark JSONB NOT NULL DEFAULT '{}'::jsonb)"
   _ <- execute_ connection "CREATE TABLE IF NOT EXISTS diary_entries (id BIGSERIAL PRIMARY KEY, persona_id INTEGER NOT NULL REFERENCES personas(id) ON DELETE CASCADE, event_id INTEGER REFERENCES game_events(id) ON DELETE CASCADE, position INTEGER NOT NULL CHECK(position BETWEEN 0 AND 72), question TEXT NOT NULL DEFAULT '', reflection TEXT NOT NULL DEFAULT '', created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now())"
+  _ <- execute_ connection "CREATE TABLE IF NOT EXISTS monk_exchanges (id BIGSERIAL PRIMARY KEY, persona_id INTEGER NOT NULL REFERENCES personas(id) ON DELETE CASCADE, scene JSONB NOT NULL, question TEXT NOT NULL, answer TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now())"
   -- Retain the earliest meaningful legacy diary question; never import the universal koan.
   _ <- execute_ connection "INSERT INTO persona_diaries(persona_id,personal_question) SELECT DISTINCT ON (persona_id) persona_id,question FROM diary_entries WHERE btrim(question)<>'' AND question NOT LIKE '%before I become%' ORDER BY persona_id,created_at,id ON CONFLICT(persona_id) DO NOTHING"
 

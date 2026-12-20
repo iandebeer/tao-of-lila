@@ -226,3 +226,9 @@ button,a,input,textarea,select{touch-action:manipulation}button{min-height:44px}
 [data-card^="leela-"] [data-card-front]{clip-path:inset(0 round 11% / 7%)}
 
 .question-display p,.book-writing h2{white-space:pre-line;text-align:center;overflow-wrap:anywhere}
+
+/* Knowledge is layered onto the approved deck without changing its dimensions. */
+.leela-chakra-overlay{position:absolute;top:84%;left:15%;width:7.5%;aspect-ratio:1;pointer-events:none;border-radius:50%;background:#fff5dfd9;box-shadow:0 0 0 1px #79623d33}
+.chakra-symbol{display:block;width:100%;height:100%}.chakra-heading{display:flex;align-items:center;gap:.75rem}.chakra-heading .chakra-symbol{width:36px;height:36px;flex:none}.state-atmosphere>header{border-bottom:2px solid var(--state-hue);padding-bottom:.5rem}.consultation-exchanges article{margin:1rem 0}.consultation-exchanges button{min-height:44px}.consultation .context-caption{font-size:.9rem}.koan{text-align:center;white-space:pre-line}.consultation [role=status]{min-height:1.5em}
+
+.consultation-exchanges .comic-bubble{white-space:pre-line;overflow-wrap:anywhere}

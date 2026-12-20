@@ -133,6 +133,8 @@ test-suite persona-persistence
                   , bytestring
                   , text
                   , time
+                  , wai
+                  , http-types
   default-language: Haskell2010
 
 test-suite admin-persistence

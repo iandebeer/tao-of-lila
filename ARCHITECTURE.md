@@ -516,3 +516,19 @@ transaction and revision guards. The journey projection adds `diary` metadata.
 within their respective runtimes; `scripts/iteration2-contract-test.mjs` verifies
 they agree. Card flips, keyboard actions and horizontal browsing remain presentation
 only. Native vertical scrolling and reflection forms do not flip cards.
+
+## Contextual knowledge and monk dialogue
+
+The shared catalogue now carries typed `BoardContext` metadata, built from
+`data/leela-knowledge.json`. It adds row/chakra/plane, central-axis arithmetic and
+classified provenance without becoming an input to movement. The pure
+`Domain.StateView.monkPageReferences` resolves page selections into canonical
+Leela and bilingual I Ching material, including a nuclear hexagram.
+
+The preview-only monk router reads and saves persona-owned exchanges independently
+of journey commands. `GET /monk?before=ID` pages saved dialogue; `POST /monk` uses
+account AI consent, rejects stale persona selections and preserves the distinction
+between recorded facts and untrusted page/conversation input. The additive
+`monk_exchanges` table cascades with diary/persona deletion. Selected answers use
+the existing `reflection-add` command. See
+[knowledge iteration](docs/leela-knowledge-iteration.md) for sources and limits.
