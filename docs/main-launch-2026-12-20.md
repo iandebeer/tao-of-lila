@@ -43,8 +43,9 @@ including returning accounts with no personas. It no longer depends on a
 existing authentication and AI consent checks. The root Dockerfile includes the
 knowledge catalogue input and the same approved WebP delivery as the preview.
 
-The retired preview Worker returns 308 to `https://play.leela.day/`, including old
-API paths, without forwarding credentials or request bodies. It serves no game.
+The retired preview Worker redirects to `https://play.leela.day/`: 308 for
+GET/HEAD and 303 for other methods, so clients do not resubmit old API request
+bodies to the new address. It serves no game.
 Native `/preview` application routes are absent in main mode. Historical preview
 files and deployment notes remain for provenance and rollback reference.
 
@@ -66,8 +67,8 @@ files and deployment notes remain for provenance and rollback reference.
   AI monk-to-diary verifiers. New main-release verifiers must be attached to the
   final main deployment and the reset receipt must be checked in its startup log.
 
-Deployment identifiers, account-reset counts and live host verification will be
-recorded after the cutover completes.
+Deployment identifiers and live host verification are recorded in the completed
+release receipt below. No unverified remote account counts are reported.
 
 ## Stable public entry
 
@@ -85,3 +86,45 @@ production database remains untouched and is no longer the game’s data source.
 The internal Railway origin retains its legacy hostname. The retired preview
 Worker is published from its existing tracked branch and redirects old preview
 links to Play without forwarding account credentials or bodies.
+
+## Completed release receipt
+
+- Application: commit `8ea482fd42c8f1b6211f8d064cdaf44544fc4290`, Railway
+  deployment `b377f50e-2d71-444a-a46a-9d9c6e8d7d65`, status SUCCESS.
+- Public Play entry: gateway commit `81742cfd4b0f5f9933e4e807ea71ad9b52fd53f2`,
+  Railway deployment `08110173-7cab-4309-88fd-3dff3ab048b1`, status SUCCESS.
+  The cloud build reported `nginx.conf syntax is ok`; its application-backed
+  health check passed. Local container validation was unavailable because the
+  local Podman engine was stopped; configuration validation ran in Railway’s
+  actual image build and startup.
+- Release fingerprint served at `https://play.leela.day/journey/release.json`:
+  `104c8e0faad7b6c55d8d755114fa8b2f3dfaef90a73fdb2cb91ed5f5802da017`.
+- The one-time reset is applied to the retained preview account database. A
+  fictional account created before deployment successfully logged in through
+  the normal authentication endpoint with its original password and account ID,
+  unchanged AI preference, no persona selection, no personas and no old monk
+  dialogue. The same checks passed at the public Play address, proving that it
+  uses the retained account base rather than the old production database.
+  No test password was placed in a stored Railway verifier configuration.
+- Railway verifiers `4245478f-d3b2-46b6-a937-6f16debbafa7` and
+  `f5d4ea5b-e7a8-45bd-ad04-0bc576c52345` are VERIFIED. They fetched the live Play
+  release with HTTP 200 and turned its card, finding Muladhara, Traditional
+  context and Personal reflection. Backend verifiers
+  `88d29fec-12b4-4096-8206-cbf9bf9ff3cd` and
+  `4939c406-c9f1-46be-8e71-05061ca02e9e` also passed.
+- The former `https://leela.day/preview` entry was verified to return 308 to
+  `https://play.leela.day/`. Native `/preview` routes no longer serve a second
+  game. Non-GET redirects use 303 to avoid client resubmission of old bodies.
+- No DNS record or public certificate changed. The old production database was
+  neither cleared nor used by the final game. The retained preview registrations
+  stayed in place; no password export or cross-database merge was performed.
+
+Operational note: preserve the release receipt and reset key. Do not issue a new
+reset key during routine deployment. New personas and journeys started after
+this launch must survive restarts.
+
+Historical-content limits remain those in the
+[knowledge iteration](leela-knowledge-iteration.md): a full Sanskrit edition
+collation is still open, and the existing same-day casting behaviour was left
+unchanged. Physical iPhone/Safari acceptance remains a hardware check; phone
+viewport, gesture and accessibility regressions passed in the browser suites.
