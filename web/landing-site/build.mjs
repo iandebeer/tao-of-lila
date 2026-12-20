@@ -3,9 +3,11 @@ import {fileURLToPath} from 'node:url';
 import {resolve, dirname} from 'node:path';
 const here=dirname(fileURLToPath(import.meta.url));
 const root=resolve(here,'../..'), out=resolve(here,'dist');
-const artwork='assets/splash/a_richly_detailed_ornate_fantasy_chinese_taoist_i.png';
-await mkdir(resolve(out,'assets/splash'),{recursive:true});
-await copyFile(resolve(root,'app/public',artwork),resolve(out,artwork));
+await mkdir(resolve(out,'assets'),{recursive:true});
+for (const width of [480,960]) {
+  const artwork=`assets/mountain-path-${width}.webp`;
+  await copyFile(resolve(here,artwork),resolve(out,artwork));
+}
 await copyFile(resolve(here,'index.html'),resolve(out,'index.html'));
 await writeFile(resolve(out,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Cache-Control: public, max-age=0, must-revalidate\n');
 await writeFile(resolve(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: https://leela.day/sitemap.xml\n');
