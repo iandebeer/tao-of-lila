@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {humanDate} from '../app/public/journey/text.js';
+import {unifiedReading,readingProgress} from '../app/public/journey/unified-reading.js';
+import {leelaMarkup,hexagramMarkup,pairSelection} from '../app/public/journey/state-viewer.js';
+const catalog=JSON.parse(readFileSync('data/state-views.json'));
+assert.equal(humanDate('2026-12-24 08:12:34.123456 UTC'),humanDate('2026-12-24T08:12:34.123Z'));
+for(const absent of [undefined,null,'','broken','2026-99-99T12:00:00Z'])assert.equal(humanDate(absent),'Date unavailable');
+const primary=catalog.hexagramViews.find(h=>h.kingWenNumber===21);
+const result={primaryBinaryValue:primary.binaryValue,primaryKingWenNumber:21,transformedBinaryValue:0,transformedKingWenNumber:2,changingLines:[6,2,4],numberChanging:3};
+const response={context:'Shared thought.',primary_hexagram:'Shared thought.\n\nPrimary insight.',changing_lines:['Line 2 invites listening.','Line 4 asks patience.','Line 6 has consequences.'],transformation:'A different way forward.',possible_readings:[],questions_for_contemplation:['What is open?']};
+const html=unifiedReading(catalog,result,response,{question:'Today?'});
+assert.ok(html.indexOf('Primary hexagram')<html.indexOf('id="reading-changing-lines"'));
+assert.ok(html.indexOf('id="reading-changing-lines"')<html.indexOf('id="reading-resulting"'));
+assert.ok(html.indexOf('<h3>Line 2</h3>')<html.indexOf('<h3>Line 4</h3>')&&html.indexOf('<h3>Line 4</h3>')<html.indexOf('Line 6 ·'));
+assert.equal(html.split('Shared thought.').length,2);
+assert.match(html,/deprived of his ears/);assert.match(html,/何校滅耳/);assert.doesNotMatch(html,/his cars/);
+assert.match(html,/data-action="reading-done"/);
+const unchanged=unifiedReading(catalog,{...result,numberChanging:0,changingLines:[]},null);
+assert.match(unchanged,/No changing lines/);assert.doesNotMatch(unchanged,/id="reading-resulting"|Line 2 ·/);
+assert.match(readingProgress(),/role="status" aria-live="polite"/);
+const retry=unifiedReading(catalog,result,null,{error:'Please try again'});assert.match(retry,/role="alert"/);assert.match(retry,/Retry interpretation/);
+const legacy=unifiedReading(catalog,result,{...response,changing_lines:['Lines two and four together invite attention.']});assert.equal(legacy.split('Lines two and four together').length,2);
+for(const tile of catalog.stateViews){const html=leelaMarkup(catalog,tile.identity.stateId);assert.match(html,/chakra-jewel/);assert.match(html,/data-board-info/);assert.doesNotMatch(html,/Gyan chaupar boards vary/);assert.ok(html.includes(tile.boardContext.chakraName));}
+assert.match(hexagramMarkup(catalog,pairSelection(primary.binaryValue,0,[2,4,6])),/data-view-lines/);
+const corpus=JSON.parse(readFileSync('data/references/library.json'));
+assert.match(corpus.referenceHexagrams.find(h=>h.referenceText.textHexagramNumber===21).referenceText.textLeggeLines[5].translationText,/his ears/);
+console.log('PASS reviewer 4: legacy/ISO/missing dates, unified order, changing lines, saved text, errors, bilingual correction and all chakra mappings');

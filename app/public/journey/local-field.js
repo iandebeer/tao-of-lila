@@ -1,6 +1,6 @@
-import {paragraphs} from './text.js?v=1d2d38c97a4a22db';
-import {esc,label,artwork} from './components.js?v=1d2d38c97a4a22db';
-import {stateControl,referenceLinks} from './state-viewer.js?v=1d2d38c97a4a22db';
+import {paragraphs} from './text.js?v=768e3f0aaa6c9d38';
+import {esc,label,artwork} from './components.js?v=768e3f0aaa6c9d38';
+import {stateControl,referenceLinks} from './state-viewer.js?v=768e3f0aaa6c9d38';
 
 // Only the engine's reachable states belong here. The 72-state catalogue is
 // for lookup, never a source from which the client invents possible moves.

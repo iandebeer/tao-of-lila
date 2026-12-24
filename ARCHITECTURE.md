@@ -543,3 +543,30 @@ The public Play host may use `deployment/main-gateway/` as a TLS-verifying
 imperative gateway to the promoted application. It owns no domain state and
 never reads a database. The game engine, accounts and reset receipt remain in
 the promoted application; the existing public domain and certificate stay put.
+
+## Casting annotations and the complete reading
+
+The responsive client presents an optional casting annotation before Begin. New
+clients send `commandText` (including an empty string) on the existing `begin`
+command. `Persistence.Journey` trims it and selects the annotation or the diary's
+enduring question. An omitted/null `commandText` preserves the legacy draft-based
+contract. The enduring diary question is never overwritten by Begin.
+
+Nullable `casting_question_context` JSONB columns on `journey_workflows` and
+`game_events` hold the annotation and enduring-question snapshot. These additive
+columns require no historical rewrite. History exposes `castingQuestionContext`;
+unknown legacy question provenance remains visible conservatively. The immutable
+encounter question remains the actual question supplied to interpretation. The
+provider also receives the saved enduring context and existing central koan.
+
+The complete reading renders the canonical bilingual Image/Judgment, primary
+commentary, actual changing lines in bottom-to-top order and transformation from
+one saved response. New responses identify each line explicitly; combined legacy
+line commentary remains grouped rather than assigned to a line speculatively.
+Opening saved readings does not request interpretation. Loading, retry and Done
+are presentation state; Done never sends a journey command. Completed historical
+results disable the die, while the active result retains its existing move action.
+
+New Persona timestamps use ISO 8601 UTC. The client recognizes the previous
+Haskell `Show UTCTime` representation explicitly; absent legacy dates remain
+unknown. No date or casting is reconstructed from the current clock.
