@@ -3,15 +3,15 @@
 // for an explicit retry; successful readings are retrieved from server storage.
 export function createInterpretationFlow(journey){
   const attempts=new Set();
-  let pending=false,error='';
+  let pending=false,error='',lastKey=null;
   const key=state=>`${state.game.gameJourney.journeyPersonaId}:${state.workflow.workflowEventId}`;
   return {
     get pending(){return pending;},
-    get error(){return error;},
+    get error(){return journey.state&&lastKey===key(journey.state)?error:'';},
     needs(state){return state && state.workflow.workflowStage==='result' && !attempts.has(key(state)) && !pending;},
     async request(){
       if(pending)return journey.state;
-      attempts.add(key(journey.state));pending=true;error='';
+      lastKey=key(journey.state);attempts.add(lastKey);pending=true;error='';
       try{
         if(journey.state.workflow.workflowStage==='result')await journey.command('interpretation');
         if(journey.state.aiConsent!==false&&!journey.state.interpretation)await journey.interpret();

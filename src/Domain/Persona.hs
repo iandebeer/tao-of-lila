@@ -6,8 +6,9 @@ module Domain.Persona
   , PersonaRelationship (..), newPersona, revisePersona, observeTheme, personaPrompt
   ) where
 
-import Data.Aeson (FromJSON, ToJSON, Value (..), encode, object, (.=))
+import Data.Aeson (FromJSON (..), defaultOptions, genericParseJSON, withObject, (.:?), (.!=), ToJSON, Value (..), encode, object, (.=))
 import qualified Data.ByteString.Lazy as LBS
+import qualified Data.Aeson.KeyMap as KM
 import Data.List (nub)
 import Data.Scientific (toBoundedInteger)
 import Data.Text (Text)
@@ -66,7 +67,11 @@ data Persona = Persona
   , personaThemes :: [PersonaTheme], personaInitialContext :: Text, personaContext :: Text
   , personaRevision :: Int, personaArchived :: Bool
   } deriving (Eq, Show, Generic)
-instance FromJSON Persona
+instance FromJSON Persona where
+  parseJSON = withObject "Persona" $ \fields -> do
+    created <- fields .:? "personaCreatedAt" .!= ""
+    updated <- fields .:? "personaUpdatedAt" .!= ""
+    genericParseJSON defaultOptions (Object (KM.insert "personaCreatedAt" (String created) (KM.insert "personaUpdatedAt" (String updated) fields)))
 instance ToJSON Persona
 
 -- A dormant reference boundary, deliberately without interaction mechanics.

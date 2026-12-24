@@ -134,12 +134,24 @@ transition connection domain user workflow command = case commandAction command 
   "begin" -> do
       if transitionAt (workflowFrom workflow) /= Nothing then throwIO (Conflict "Follow the vortex before beginning another casting") else pure ()
       game <- loadGameView connection domain user
-      finalized <- execute connection "UPDATE persona_questions SET player_final_text=?,finalized_at=now() WHERE id=(SELECT id FROM persona_questions WHERE persona_id=? AND finalized_at IS NULL ORDER BY id DESC LIMIT 1)" (workflowQuestion workflow,selectedPersonaId user)
+      -- New clients send an optional annotation; legacy clients retain their saved draft.
+      enduringRows <- query connection "SELECT personal_question FROM persona_diaries WHERE persona_id=?" (Only (selectedPersonaId user)) :: IO [Only T.Text]
+      let enduring = case enduringRows of [Only value] -> value; _ -> workflowQuestion workflow
+          annotation = T.strip (fromMaybe "" (commandText command))
+          actualQuestion = case commandText command of
+            Nothing -> workflowQuestion workflow
+            Just _ -> if T.null annotation then enduring else annotation
+          questionContext = case commandText command of
+            Nothing -> Null
+            Just _ -> object ["annotation" .= annotation, "enduringQuestion" .= enduring]
+      if commandText command /= Nothing && T.null (T.strip actualQuestion) then throwIO (InvalidInput "Save your enduring question before casting") else pure ()
+      _ <- execute connection "UPDATE journey_workflows SET casting_question_context=? WHERE persona_id=?" (PG.Aeson questionContext,selectedPersonaId user)
+      finalized <- execute connection "UPDATE persona_questions SET player_final_text=?,finalized_at=now() WHERE id=(SELECT id FROM persona_questions WHERE persona_id=? AND finalized_at IS NULL ORDER BY id DESC LIMIT 1)" (actualQuestion,selectedPersonaId user)
       if finalized > 0 then pure () else do
-        _ <- execute connection "INSERT INTO persona_questions(persona_id,journey_id,player_final_text,contextual_basis,finalized_at) VALUES (?,?,?,jsonb_build_object('workflow',?::jsonb),now())" (selectedPersonaId user,journeySessionId (gameJourney game),workflowQuestion workflow,PG.Aeson workflow)
+        _ <- execute connection "INSERT INTO persona_questions(persona_id,journey_id,player_final_text,contextual_basis,finalized_at) VALUES (?,?,?,jsonb_build_object('workflow',?::jsonb),now())" (selectedPersonaId user,journeySessionId (gameJourney game),actualQuestion,PG.Aeson workflow)
         pure ()
       casting <- freshCastingState
-      pure workflow {workflowStage = "casting", workflowCasting = Just casting, workflowVisual = Nothing, workflowEventId = Nothing, workflowJournal = ""}
+      pure workflow {workflowQuestion = actualQuestion, workflowStage = "casting", workflowCasting = Just casting, workflowVisual = Nothing, workflowEventId = Nothing, workflowJournal = ""}
   "next" -> do
     casting <- requireCasting workflow
     if Casting.result casting /= Nothing then throwIO (Conflict "Casting is already complete") else pure ()
@@ -165,7 +177,7 @@ transition connection domain user workflow command = case commandAction command 
     rows <- query connection "INSERT INTO game_events (game_session_id, from_state_id, to_state_id, question, journal, casting_result, raw_casting, previous_state_id) VALUES (?, ?, ?, ?, '', ?, ?, ?) RETURNING id" (journeySessionId (gameJourney game), workflowFrom workflow, destination, workflowQuestion workflow, PG.Aeson result, PG.Aeson casting, workflowPrevious workflow) :: IO [Only Int]
     case rows of
       [Only eventId] -> do
-        _ <- execute connection "UPDATE game_events SET tile_note=(SELECT tile_note FROM journey_workflows WHERE persona_id=?), cast_note_snapshot=(SELECT cast_note_snapshot FROM journey_workflows WHERE persona_id=?) WHERE id=?" (selectedPersonaId user, selectedPersonaId user, eventId)
+        _ <- execute connection "UPDATE game_events SET tile_note=w.tile_note, cast_note_snapshot=w.cast_note_snapshot, casting_question_context=w.casting_question_context FROM journey_workflows w WHERE w.persona_id=? AND game_events.id=?" (selectedPersonaId user, eventId)
         -- Reflections carry an explicit event association at creation.
         Analytics.recordEvent connection (userId user) "cast" (Just eventId)
         _ <- execute connection "UPDATE persona_questions SET event_id=? WHERE id=(SELECT id FROM persona_questions WHERE persona_id=? AND finalized_at IS NOT NULL AND event_id IS NULL ORDER BY id DESC LIMIT 1)" (eventId,selectedPersonaId user)
@@ -231,7 +243,7 @@ projection :: Connection -> DomainData -> User -> Workflow -> IO Value
 projection connection domain user workflow = do
   game <- loadGameView connection domain user
   advice <- query connection "SELECT response FROM contemplations WHERE game_event_id = ?" (Only (workflowEventId workflow)) :: IO [Only (PG.Aeson Value)]
-  history <- query connection "SELECT jsonb_build_object('eventId', e.id, 'from', e.from_state_id, 'to', e.to_state_id, 'question', e.question, 'tileNote', e.tile_note, 'journal', e.journal, 'casting', e.casting_result, 'rawCasting', e.raw_casting, 'createdAt', e.created_at, 'interpretation', c.response, 'completed', (e.acknowledged_at IS NOT NULL OR e.id IS DISTINCT FROM ?)) FROM game_events e LEFT JOIN contemplations c ON c.game_event_id = e.id WHERE e.game_session_id = ? ORDER BY e.id DESC" (workflowEventId workflow, journeySessionId (gameJourney game)) :: IO [Only (PG.Aeson Value)]
+  history <- query connection "SELECT jsonb_build_object('eventId', e.id, 'from', e.from_state_id, 'to', e.to_state_id, 'question', e.question, 'castingQuestionContext', e.casting_question_context, 'tileNote', e.tile_note, 'journal', e.journal, 'casting', e.casting_result, 'rawCasting', e.raw_casting, 'createdAt', e.created_at, 'interpretation', c.response, 'completed', (e.acknowledged_at IS NOT NULL OR e.id IS DISTINCT FROM ?)) FROM game_events e LEFT JOIN contemplations c ON c.game_event_id = e.id WHERE e.game_session_id = ? ORDER BY e.id DESC" (workflowEventId workflow, journeySessionId (gameJourney game)) :: IO [Only (PG.Aeson Value)]
   notes <- query connection "SELECT tile_note FROM journey_workflows WHERE persona_id=?" (Only (selectedPersonaId user)) :: IO [Only T.Text]
   questions <- query connection "SELECT to_jsonb(q) FROM persona_questions q WHERE persona_id=? ORDER BY id DESC" (Only (selectedPersonaId user)) :: IO [Only (PG.Aeson Value)]
   diary <- query connection "SELECT to_jsonb(d) FROM persona_diaries d WHERE persona_id=?" (Only (selectedPersonaId user)) :: IO [Only (PG.Aeson Value)]

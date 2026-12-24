@@ -4,18 +4,19 @@ import Control.Exception (SomeException, bracket, finally, try, throwIO)
 import Control.Concurrent (forkIO, newEmptyMVar, putMVar, takeMVar, threadDelay)
 import Data.IORef (newIORef, atomicModifyIORef', readIORef, modifyIORef', writeIORef)
 import Interpretation.ContemplationModel (ContemplationModel(..))
-import Control.Monad (unless, foldM)
+import Control.Monad (unless, foldM, forM_)
 import qualified Data.ByteString.Char8 as B
 import qualified Data.ByteString.Lazy.Char8 as LBS
 import qualified Data.Text as T
+import Data.Time (UTCTime, defaultTimeLocale, parseTimeM)
 import Data.Time.Clock.POSIX (getPOSIXTime)
 import Database.PostgreSQL.Simple
 import Data.String (fromString)
 import qualified Database.PostgreSQL.Simple.Newtypes as PG
 import Data.Aeson.Types (parseMaybe)
-import Data.Aeson (withObject, (.:), encode, Value (..), fromJSON, Result (..), object, (.=))
+import Data.Aeson (withObject, (.:), encode, toJSON, Value (..), fromJSON, Result (..), object, (.=))
 import qualified Data.Aeson.KeyMap as KM
-import Domain.Contemplation (ContemplationResponse (..), ContemplationView, ModelResult(..))
+import Domain.Contemplation (ContemplationContext (..), ContemplationResponse (..), ContemplationView, ModelResult(..))
 import Domain.Game
 import Domain.Journey
 import Domain.Reference
@@ -89,6 +90,12 @@ acceptance store = do
   let profile = [PersonaAttribute "sex" (String "Female") PlayerSpecified [],PersonaAttribute "age" (Number 62) PlayerSpecified [],PersonaAttribute "raceEthnicity" (String "Self-described heritage") PlayerSpecified [],PersonaAttribute "historicalPeriod" (String "Medieval period") PlayerSpecified []]
       draft = PersonaDraft "Constructed scholar" "elderly, fictional" profile "Additional information" Nothing Nothing
   a <- P.createPersona store owner draft
+  assert "new persona creation date is ISO 8601" ((parseTimeM True defaultTimeLocale "%Y-%m-%dT%H:%M:%S%QZ" (T.unpack (personaCreatedAt a)) :: Maybe UTCTime) /= Nothing)
+  case toJSON a of
+    Object fields -> case fromJSON (Object (KM.delete "personaCreatedAt" (KM.delete "personaUpdatedAt" fields))) of
+      Success legacy -> assert "legacy missing dates remain readable without invention" (personaCreatedAt legacy == "" && personaUpdatedAt legacy == "")
+      Error err -> fail err
+    _ -> fail "Expected persona object"
   oneLogin <- login store credentials
   oneUser <- authenticate store (authToken oneLogin)
   assert "login selects the only active persona" (userPersonaId oneUser == Just (personaId a))
@@ -426,6 +433,24 @@ acceptance store = do
   withStore store $ \c -> do
     [Only gone] <- query c "SELECT NOT EXISTS (SELECT FROM game_events WHERE id=?) AND NOT EXISTS (SELECT FROM game_sessions WHERE persona_id=?) AND NOT EXISTS (SELECT FROM persona_audit WHERE persona_id=?) AND NOT EXISTS (SELECT FROM journey_workflows WHERE persona_id=?) AND NOT EXISTS (SELECT FROM persona_questions WHERE persona_id=?)" (eventId,diaryId,diaryId,diaryId,diaryId)
     assert "diary content and history removed" gone
+  -- Each case is a separate off-board journey; no board rules or seeds change.
+  forM_ ["How can I listen today?", "  \n "] $ \annotation -> do
+    person <- P.createPersona store owner draft
+    let player = owner {userPersonaId=Just (personaId person)}
+        expected = if T.null (T.strip annotation) then "What endures?" else T.strip annotation
+    fresh <- J.getJourney store domain player
+    enduringState <- J.commandJourney store domain player (JourneyCommand (revision fresh) (userPersonaId player) "personal-question" (Just "What endures?") Nothing)
+    started <- J.commandJourney store domain player (JourneyCommand (revision enduringState) (userPersonaId player) "begin" (Just annotation) Nothing)
+    assert "annotated casting resumes identically" . (== started) =<< J.getJourney store domain player
+    completed <- foldM (\saved _ -> J.commandJourney store domain player (JourneyCommand (revision saved) (userPersonaId player) "line" Nothing Nothing)) started [1..6::Int]
+    recorded <- J.commandJourney store domain player (JourneyCommand (revision completed) (userPersonaId player) "result" Nothing Nothing)
+    [(ident,actual,PG.Aeson context)] <- withStore store $ \c -> query c "SELECT e.id,e.question,e.casting_question_context FROM game_events e JOIN game_sessions s ON s.id=e.game_session_id WHERE s.persona_id=?" (Only (personaId person)) :: IO [(Int,T.Text,PG.Aeson Value)]
+    assert "actual casting question and separate enduring snapshot persist" (actual == expected && context == object ["annotation" .= T.strip annotation,"enduringQuestion" .= ("What endures?"::T.Text)])
+    [Only original] <- withStore store $ \c -> query c "SELECT personal_question FROM persona_diaries WHERE persona_id=?" (Only (personaId person)) :: IO [Only T.Text]
+    assert "annotation never overwrites enduring question" (original == "What endures?")
+    interpretationContext <- contemplationContext store domain player ident
+    assert "AI gets selected question and enduring context" (contemplationQuestion interpretationContext == expected && maybe False (T.isInfixOf "What endures?") (contemplationPersonaContext interpretationContext))
+    assert "opening saved result creates no repeated casting or event" . (== recorded) =<< J.getJourney store domain player
   beforeLegacy <- P.listPersonas store owner
   withStore store $ \c -> do
     _ <- execute_ c "ALTER TABLE journey_workflows ADD COLUMN user_id INTEGER"

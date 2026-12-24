@@ -59,7 +59,7 @@ try{
  await page.locator('[data-browse="24"]').click();await page.locator('[data-card="leela-24"]').waitFor();assert.equal((await api('/journey-session')).game.gameCurrentState.stateId,23,'browsing does not move the persona');
  await page.locator('[data-action="current-tile"]').first().click();await castButton.waitFor();
  await page.setViewportSize({width:1280,height:900});await page.screenshot({path:'/tmp/leela-pictograms-desktop.png',fullPage:true});
- await castButton.click();await page.locator('#scene').waitFor();assert.equal((await api('/journey-session')).workflow.workflowStage,'casting');
+ await castButton.click();await page.locator('#casting-question').waitFor();await page.getByRole('button',{name:'Begin casting',exact:true}).click();await page.locator('#scene').waitFor();assert.equal((await api('/journey-session')).workflow.workflowStage,'casting');
  assert.deepEqual(failures,[]);
  console.log('PASS: die lands at vortex origin; explore, diary, monk and reload preserve it; fresh casting blocked; one explicit travel reaches destination; yellow casting and equal-size monk/diary pictograms.');
 }catch(error){console.error(page.url(),await page.locator('body').innerText());await page.screenshot({path:'/tmp/leela-vortex-travel-failure.png',fullPage:true});throw error;}finally{await browser.close();}

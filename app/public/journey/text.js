@@ -1,4 +1,4 @@
-import './bookshop-prompt.js?v=1d2d38c97a4a22db';
+import './bookshop-prompt.js?v=768e3f0aaa6c9d38';
 export const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Text remains escaped; blank lines become paragraphs and single line breaks
@@ -25,4 +25,15 @@ export function createParagraphRenderer(alreadyRendered=[]){
 export function normalizeKoan(value){
   const key=String(value??'').replace(/[“”"‘’'.,]/g,'').replace(/\s+/g,' ').trim();
   return key==='I am before I become what I was'?globalThis.LeelaBookshopPrompt:value;
+}
+
+// Old Persona documents used Haskell's Show UTCTime; normalize that known wire
+// format without guessing a timezone or substituting today's date.
+export function humanDate(value, time=false){
+  if(typeof value!=='string'||!value.trim())return 'Date unavailable';
+  let wire=value.trim().replace(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)(\.\d+)? UTC$/, '$1T$2$3Z');
+  wire=wire.replace(/(\.\d{3})\d+(?=Z|[+-]\d\d:\d\d$)/,'$1');
+  if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(wire))return 'Date unavailable';
+  const date=new Date(wire);
+  return Number.isNaN(date.getTime())?'Date unavailable':time?date.toLocaleString():date.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
 }

@@ -37,6 +37,8 @@ import Domain.Koan (centralKoan)
 import Control.Exception (Exception, bracket, bracket_, throwIO, try)
 import Control.Monad (unless)
 import Data.Int (Int64)
+import Data.Aeson (Value, encode)
+import qualified Data.ByteString.Lazy as LBS
 import Crypto.BCrypt (hashPasswordUsingPolicy, slowerBcryptHashingPolicy, validatePassword)
 import Crypto.Random (getRandomBytes)
 import qualified Data.ByteString as BS
@@ -109,6 +111,8 @@ migrate store = withStore store $ \connection -> withTransaction connection $ do
   _ <- execute_ connection "ALTER TABLE journey_workflows ADD COLUMN IF NOT EXISTS cast_note_snapshot TEXT NOT NULL DEFAULT ''"
   _ <- execute_ connection "ALTER TABLE game_events ADD COLUMN IF NOT EXISTS tile_note TEXT NOT NULL DEFAULT ''"
   _ <- execute_ connection "ALTER TABLE game_events ADD COLUMN IF NOT EXISTS cast_note_snapshot TEXT NOT NULL DEFAULT ''"
+  _ <- execute_ connection "ALTER TABLE journey_workflows ADD COLUMN IF NOT EXISTS casting_question_context JSONB"
+  _ <- execute_ connection "ALTER TABLE game_events ADD COLUMN IF NOT EXISTS casting_question_context JSONB"
   _ <- execute_ connection "ALTER TABLE game_sessions DROP CONSTRAINT IF EXISTS game_sessions_current_state_id_check"
   _ <- execute_ connection "ALTER TABLE game_sessions ADD CONSTRAINT game_sessions_current_state_id_check CHECK (current_state_id BETWEEN 0 AND 72)"
   _ <- execute_ connection "ALTER TABLE game_sessions ALTER COLUMN current_state_id SET DEFAULT 0"
@@ -317,8 +321,12 @@ contemplationContext store domain user requestedEventId = do
   persona <- case personaRows of
     [Only (PG.Aeson value)] -> pure value
     _ -> throwIO (NotFound "Persona context for interpretation")
+  questionRows <- withStore store $ \connection -> query connection "SELECT casting_question_context FROM game_events WHERE id=?" (Only requestedEventId) :: IO [Only (Maybe (PG.Aeson Value))]
+  let questionContext = case questionRows of
+        [Only (Just (PG.Aeson value))] -> "\nCasting question context: " <> TE.decodeUtf8 (LBS.toStrict (encode value))
+        _ -> ""
   pure context {contemplationBackgroundSources = Just background, contemplationCorpusVersion = Just version
-    , contemplationPersonaContext = Just (personaPrompt persona)
+    , contemplationPersonaContext = Just (personaPrompt persona <> "\nCentral koan: " <> centralKoan <> questionContext)
     , contemplationPreviousLeelaState = case previous of [Only value] -> resolveState domain <$> value; _ -> Nothing}
 
 contemplationCosts :: Store -> User -> IO CostSummary

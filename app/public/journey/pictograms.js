@@ -1,4 +1,4 @@
-import {appPath} from './paths.js?v=1d2d38c97a4a22db';
+import {appPath} from './paths.js?v=768e3f0aaa6c9d38';
 
 // Native UI artwork, shared by the tile footer and the off-board entry control.
 export const castingPictogram=`<svg class="casting-pictogram" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke-linecap="round"><g stroke="#8b6117" stroke-width="3.4"><path d="m12 4 8 36M18 3l3 38M25 3l-2 38M32 5l-7 35M7 8l15 31M36 9 25 38"/></g><g stroke="#edc74b" stroke-width="2.2"><path d="m12 4 8 36M18 3l3 38M25 3l-2 38M32 5l-7 35M7 8l15 31M36 9 25 38"/></g><path d="M15 24q7 4 14 0M16 27q6 4 12 0" stroke="#754827" stroke-width="3"/></svg>`;

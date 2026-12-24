@@ -1,6 +1,6 @@
-import {diaryTitle} from './persona-fields.js?v=1d2d38c97a4a22db';
-import {esc,createParagraphRenderer} from './text.js?v=1d2d38c97a4a22db';
-import {personaAttributesSummary,personaFieldsMarkup} from './persona-fields.js?v=1d2d38c97a4a22db';
+import {diaryTitle} from './persona-fields.js?v=768e3f0aaa6c9d38';
+import {esc,createParagraphRenderer} from './text.js?v=768e3f0aaa6c9d38';
+import {personaAttributesSummary,personaFieldsMarkup} from './persona-fields.js?v=768e3f0aaa6c9d38';
 
 export const availablePersonas=personas=>personas.filter(p=>!p.personaArchived);
 export const personaEntryRoute=()=> 'personas';

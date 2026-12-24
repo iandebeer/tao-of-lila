@@ -10,7 +10,7 @@ import qualified Data.Aeson.KeyMap as KM
 import Engine.Game (transitionAt, BoardTransition (..))
 import Data.Text (Text)
 import qualified Data.Text as T
-import Data.Time (getCurrentTime)
+import Data.Time (getCurrentTime, formatTime, defaultTimeLocale)
 import Database.PostgreSQL.Simple
 import qualified Database.PostgreSQL.Simple.Newtypes as PG
 import Domain.Game (User (..), GameView (..))
@@ -35,7 +35,7 @@ getPersona store user ident = withStore store $ \c -> loadPersona c user ident
 
 createPersona :: Store -> User -> PersonaDraft -> IO Persona
 createPersona store user draft = withStore store $ \c -> withTransaction c $ do
-  timestamp <- T.pack . show <$> getCurrentTime
+  timestamp <- T.pack . formatTime defaultTimeLocale "%Y-%m-%dT%H:%M:%S%QZ" <$> getCurrentTime
   base <- either (throwIO . InvalidInput) pure (newPersona 0 (Player (userId user)) timestamp draft)
   rows <- query c "INSERT INTO personas(player_id,document) VALUES (?,?) RETURNING id" (userId user, PG.Aeson base) :: IO [Only Int]
   case rows of
@@ -50,7 +50,7 @@ updatePersona :: Store -> User -> Int -> PersonaDraft -> IO Persona
 updatePersona store user ident draft = withStore store $ \c -> withTransaction c $ do
   lockPersona c user ident
   old <- loadPersona c user ident
-  timestamp <- T.pack . show <$> getCurrentTime
+  timestamp <- T.pack . formatTime defaultTimeLocale "%Y-%m-%dT%H:%M:%S%QZ" <$> getCurrentTime
   new <- either (throwIO . Conflict) pure (revisePersona timestamp draft old)
   _ <- execute c "UPDATE personas SET document=? WHERE id=?" (PG.Aeson new,ident)
   pure new
@@ -73,7 +73,7 @@ archivePersona :: Store -> User -> Int -> IO Persona
 archivePersona store user ident = withStore store $ \c -> withTransaction c $ do
   lockPersona c user ident
   old <- loadPersona c user ident
-  timestamp <- T.pack . show <$> getCurrentTime
+  timestamp <- T.pack . formatTime defaultTimeLocale "%Y-%m-%dT%H:%M:%S%QZ" <$> getCurrentTime
   let new = old {personaArchived=True, personaRevision=personaRevision old+1, personaUpdatedAt=timestamp}
   _ <- execute c "UPDATE personas SET archived=TRUE,document=? WHERE id=?" (PG.Aeson new,ident)
   _ <- execute c "UPDATE auth_sessions SET persona_id=NULL WHERE persona_id=?" (Only ident)
@@ -131,7 +131,7 @@ rejectTheme store user ident theme = withStore store $ \c -> withTransaction c $
   lockPersona c user ident
   old <- loadPersona c user ident
   if personaArchived old then throwIO (Conflict "Persona is archived") else pure ()
-  timestamp <- T.pack . show <$> getCurrentTime
+  timestamp <- T.pack . formatTime defaultTimeLocale "%Y-%m-%dT%H:%M:%S%QZ" <$> getCurrentTime
   let new = old {personaThemes=filter ((/=theme) . themeName) (personaThemes old),personaRevision=personaRevision old+1,personaUpdatedAt=timestamp}
   _ <- execute c "UPDATE personas SET document=? WHERE id=?" (PG.Aeson new,ident)
   pure new
